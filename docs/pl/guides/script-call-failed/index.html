@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Błąd „Script call failed” w Sims 4: co znaczy i jak naprawić | Sims 4 Mod Doctor</title>
+<meta name="description" content="The Sims 4 pisze „Script call failed”, gdy sim coś robi albo klikasz przycisk? Wyjaśniamy przyczyny, co zrobić, gdy meble się nie stawiają, i jak znaleźć winny mod.">
+<meta property="og:title" content="Błąd „Script call failed” w Sims 4: co znaczy i jak naprawić">
+<meta property="og:description" content="The Sims 4 pisze „Script call failed”, gdy sim coś robi albo klikasz przycisk? Wyjaśniamy przyczyny, co zrobić, gdy meble się nie stawiają, i jak znaleźć winny mod.">
+<meta property="og:image" content="https://sims4moddoctor.com/img/pl/home.webp">
+<meta property="og:url" content="https://sims4moddoctor.com/pl/guides/script-call-failed/">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://sims4moddoctor.com/pl/guides/script-call-failed/">
+<link rel="icon" href="/img/favicon.png">
+<link rel="alternate" hreflang="ru" href="https://sims4moddoctor.com/guides/script-call-failed/">
+<link rel="alternate" hreflang="en" href="https://sims4moddoctor.com/en/guides/script-call-failed/">
+<link rel="alternate" hreflang="pt-BR" href="https://sims4moddoctor.com/pt/guides/script-call-failed/">
+<link rel="alternate" hreflang="es" href="https://sims4moddoctor.com/es/guides/script-call-failed/">
+<link rel="alternate" hreflang="de" href="https://sims4moddoctor.com/de/guides/script-call-failed/">
+<link rel="alternate" hreflang="fr" href="https://sims4moddoctor.com/fr/guides/script-call-failed/">
+<link rel="alternate" hreflang="pl" href="https://sims4moddoctor.com/pl/guides/script-call-failed/">
+<link rel="alternate" hreflang="it" href="https://sims4moddoctor.com/it/guides/script-call-failed/">
+<link rel="alternate" hreflang="uk" href="https://sims4moddoctor.com/uk/guides/script-call-failed/">
+<link rel="alternate" hreflang="x-default" href="https://sims4moddoctor.com/en/guides/script-call-failed/">
+<script>if(/\.pages\.dev$/.test(location.hostname))location.replace("https://sims4moddoctor.com"+location.pathname+location.search+location.hash)</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf8ff;--bg2:#f3edff;--card:#fff;--ink:#2a2344;--ink2:#5e577c;--line:#ebe4fb;--pink:#ff6fae;--pink2:#ffd2e7;--violet:#8b6cff;--violet2:#e7e0ff;--mint:#3fcf9d;--mint2:#d4f6e9;--sun:#ffc547;--sh:0 10px 30px rgba(110,80,200,.12);--r:22px}
+@media (prefers-color-scheme:dark){:root{--bg:#15121f;--bg2:#1d1830;--card:#221c35;--ink:#f1ecff;--ink2:#b5acd6;--line:#342c4f;--pink2:#4a2440;--violet2:#2f2656;--mint2:#183a30;--sh:0 10px 30px rgba(0,0,0,.35)}}
+*{box-sizing:border-box}
+body{margin:0;font-family:Nunito,system-ui,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;font-size:18px}
+a{color:var(--violet)}
+.wrap{max-width:820px;margin:0 auto;padding:0 20px}
+header.top{position:sticky;top:0;z-index:30;backdrop-filter:blur(12px);background:color-mix(in srgb,var(--bg) 80%,transparent);border-bottom:1px solid var(--line)}
+header.top .wrap{max-width:1160px;display:flex;align-items:center;gap:14px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:18px;text-decoration:none;color:var(--ink)}
+.logo img{width:38px;height:38px;border-radius:50%;box-shadow:0 3px 10px rgba(139,108,255,.35)}
+header.top nav{margin-left:auto;display:flex;gap:18px;align-items:center;font-weight:700}
+header.top nav a.lnk{text-decoration:none;color:var(--ink2)}header.top nav a.lnk:hover{color:var(--violet)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:999px;font-weight:800;text-decoration:none;border:0;font-size:16px;background:linear-gradient(135deg,var(--pink),var(--violet));color:#fff;box-shadow:0 10px 24px rgba(255,111,174,.35)}
+.btn.sm{padding:9px 16px;font-size:14px}
+@media (max-width:640px){header.top nav a.lnk{display:none}}
+.crumbs{font-size:14px;color:var(--ink2);margin:26px 0 0}.crumbs a{color:var(--ink2)}
+h1{font-size:clamp(30px,4.6vw,44px);line-height:1.12;margin:14px 0 12px;font-weight:900;letter-spacing:-.3px}
+.lead{font-size:20px;color:var(--ink2);margin:0 0 8px}
+.meta{font-size:14px;color:var(--ink2);margin-bottom:26px}
+article h2{font-size:27px;line-height:1.2;margin:38px 0 10px;font-weight:900}
+article h3{font-size:21px;margin:26px 0 8px}
+article p,article li{color:var(--ink)}
+article li{margin:6px 0}
+article code{background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:1px 7px;font-size:.88em;word-break:break-word}
+article .tip,article .warn{border-radius:18px;padding:14px 18px;margin:18px 0;border:1px solid var(--line)}
+article .tip{background:var(--mint2)}article .warn{background:var(--pink2)}
+article .tip p,article .warn p{margin:0}
+article table{width:100%;border-collapse:collapse;margin:16px 0;font-size:16px}
+article th,article td{border:1px solid var(--line);padding:8px 10px;text-align:left;overflow-wrap:anywhere}article th{background:var(--bg2)}
+.cta{background:linear-gradient(135deg,var(--violet2),var(--pink2));border-radius:28px;padding:28px;margin:44px 0 10px;display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center}
+.cta img{width:96px;height:96px;border-radius:50%;border:4px solid #fff;box-shadow:var(--sh)}
+.cta h2{margin:0 0 6px;font-size:24px}.cta p{margin:0 0 14px;color:var(--ink2)}.cta .note{font-size:13px;margin:10px 0 0}
+@media (max-width:600px){.cta{grid-template-columns:1fr;text-align:center}.cta img{margin:0 auto}}
+article details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 18px;margin:10px 0}
+article summary{font-weight:800;cursor:pointer}article details p{margin:10px 0 2px}
+article figure{margin:20px 0}article figure img{max-width:100%;height:auto;border-radius:16px;border:1px solid var(--line);box-shadow:var(--sh)}
+article figcaption{font-size:14px;color:var(--ink2);margin-top:6px}
+.related{margin:34px 0}.related h2{font-size:22px}
+.cards{display:grid;gap:14px}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;box-shadow:var(--sh);text-decoration:none;color:var(--ink)}
+.card b{display:block;font-size:19px;margin-bottom:4px}.card span{color:var(--ink2);font-size:15.5px}
+.card:hover b{color:var(--violet)}
+.langs{font-size:15px;color:var(--ink2);margin:26px 0}
+footer{padding:40px 0 60px;color:var(--ink2);font-size:14px;text-align:center}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Błąd „Script call failed”: co znaczy i jak naprawić","description":"The Sims 4 pisze „Script call failed”, gdy sim coś robi albo klikasz przycisk? Wyjaśniamy przyczyny, co zrobić, gdy meble się nie stawiają, i jak znaleźć winny mod.","inLanguage":"pl","datePublished":"2026-12-04","dateModified":"2026-12-04","image":"https://sims4moddoctor.com/img/pl/home.webp","mainEntityOfPage":"https://sims4moddoctor.com/pl/guides/script-call-failed/","author":{"@type":"Organization","@id":"https://sims4moddoctor.com/#org","name":"Sims 4 Mod Doctor","url":"https://sims4moddoctor.com/"},"publisher":{"@type":"Organization","@id":"https://sims4moddoctor.com/#org","name":"Sims 4 Mod Doctor","url":"https://sims4moddoctor.com/","logo":{"@type":"ImageObject","url":"https://sims4moddoctor.com/img/favicon.png"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Strona główna","item":"https://sims4moddoctor.com/pl/"},{"@type":"ListItem","position":2,"name":"Poradniki","item":"https://sims4moddoctor.com/pl/guides/"},{"@type":"ListItem","position":3,"name":"Błąd „Script call failed”: co znaczy i jak naprawić"}]},{"@type":"FAQPage","url":"https://sims4moddoctor.com/pl/guides/script-call-failed/","inLanguage":"pl","mainEntity":[{"@type":"Question","name":"Błąd pojawia się tylko, gdy sim używa jednego przedmiotu.","acceptedAnswer":{"@type":"Answer","text":"Najpewniej winny jest ten przedmiot (jeśli pochodzi z moda albo CC) albo mod, który dodaje do niego działania. Usuń przedmiot i sprawdź. Jeśli przedmiot jest z gry, szukaj moda, który zmienia takie przedmioty."}},{"@type":"Question","name":"Czy błąd może zepsuć zapis?","acceptedAnswer":{"@type":"Answer","text":"Jeden taki błąd zwykle nie, ale jeśli sypią się ciągle, zapis może „zapamiętać” zepsute działania. Zapisuj pod nową nazwą, dopóki nie znajdziesz przyczyny."}},{"@type":"Question","name":"Czy „Napraw” w EA app pomaga?","acceptedAnswer":{"@type":"Answer","text":"Jeśli uszkodzone są pliki samej gry — tak. Jeśli winny jest mod, naprawa nic nie zmieni, bo mody leżą w „Dokumentach”, a nie w folderze gry."}}]}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="/pl/"><img src="/img/avatar_channel.webp" alt="">Sims 4 Mod Doctor</a>
+  <nav><a class="lnk" href="/pl/guides/">Wszystkie poradniki</a><a class="btn sm" href="https://apps.microsoft.com/detail/9NVDN0L32K43">⬇ Pobierz</a></nav>
+</div></header>
+<main class="wrap">
+<div class="crumbs"><a href="/pl/">Strona główna</a> › <a href="/pl/guides/">Poradniki</a> › Błąd „Script call failed”: co znaczy i jak naprawić</div>
+<article>
+<h1>Błąd „Script call failed”: co znaczy i jak naprawić</h1>
+<p class="lead">Komunikat „Script call failed” (wywołanie skryptu nie powiodło się) znaczy, że działanie nie wykonało się z powodu błędu w skrypcie. Zwykle winny jest mod albo CC, ale czasem świeży patch samej gry.</p>
+<div class="meta">Zaktualizowano: 4 grudnia 2026</div>
+<h2>Kiedy się pojawia</h2>
+<ul>
+<li>gdy klikasz przedmiot albo sima i wybierasz działanie;</li>
+<li>przy kupowaniu przedmiotu, przeprowadzce, zapisie;</li>
+<li>w trybie budowania, w katalogu albo przy używaniu przedmiotu z moda.</li>
+</ul>
+<p>Działanie się wtedy nie wykonuje. Czasem sim zamiera (<a href="../game-freezes/">jak go zresetować</a>).</p>
+
+<h2>Częste przyczyny</h2>
+<ul>
+<li><b>przestarzałe mody skryptowe</b> po aktualizacji gry — najczęstsza przyczyna;</li>
+<li><b>zepsute lub przestarzałe CC</b>, zwłaszcza przedmioty ze specjalnymi działaniami;</li>
+<li><b>mody zmieniające interfejs</b> i duże mody z mnóstwem funkcji;</li>
+<li><b>uszkodzone pliki gry</b>;</li>
+<li><b>błąd samej gry</b>: zdarza się i zupełnie bez modów, zwykle zaraz po patchu. Wtedy pomaga tylko poprawka od EA.</li>
+</ul>
+
+<h2>Co robić krok po kroku</h2>
+<ol>
+<li><b>Zapamiętaj, co dokładnie robił sim albo ty</b>, gdy pojawił się błąd: to podpowie, który mod sprawdzić.</li>
+<li><b>Zajrzyj do pliku z błędem.</b> Usuń stare pliki <code>lastException*.txt</code> z folderu <code>Dokumenty\Electronic Arts\The Sims 4</code>, powtórz działanie i otwórz nowy plik. Często jest w nim wprost nazwa moda (<a href="../lastexception/">jak czytać</a>). Jeśli masz MCCC, to samo jest w jego <code>mc_lastexception.html</code> (<a href="../mccc-error/">o błędach MCCC</a>).</li>
+<li><b>Zaktualizuj mody skryptowe</b> (pliki <code>.ts4script</code>) do wersji pod obecny patch.</li>
+<li><b>Sprawdź bez modów.</b> Przenieś folder Mods na pulpit i usuń <code>localthumbcache.package</code>. Błąd zniknął — szukaj winowajcy <a href="../find-broken-mod-50-50/">metodą 50/50</a>.</li>
+<li><b>Błąd jest i bez modów?</b> Napraw grę w EA app („Biblioteka” → The Sims 4 → „⋯” → „Napraw”) i zajrzyj na forum EA: może to znany błąd patcha.</li>
+</ol>
+
+<h2>Jak pomoże program</h2>
+<p><b>Sims 4 Mod Doctor</b> przy darmowym sprawdzaniu modów znajduje przestarzałe mody skryptowe i uszkodzone pliki. Czyta świeże błędy gry, MCCC i Better Exceptions i pokazuje, który mod się w nich pojawia. Znalezionego winowajcę można odłożyć do kwarantanny i przywrócić jednym przyciskiem. Jeśli z błędu nic nie wynika, wyszukiwanie 50/50 samo chowa połówki modów: za darmo ręcznie, a w PRO automatycznie, z uruchamianiem gry.</p>
+
+<h2>Częste pytania</h2>
+<details><summary>Błąd pojawia się tylko, gdy sim używa jednego przedmiotu.</summary><p>Najpewniej winny jest ten przedmiot (jeśli pochodzi z moda albo CC) albo mod, który dodaje do niego działania. Usuń przedmiot i sprawdź. Jeśli przedmiot jest z gry, szukaj moda, który zmienia takie przedmioty.</p></details>
+<details><summary>Czy błąd może zepsuć zapis?</summary><p>Jeden taki błąd zwykle nie, ale jeśli sypią się ciągle, zapis może „zapamiętać” zepsute działania. Zapisuj pod nową nazwą, dopóki nie znajdziesz przyczyny.</p></details>
+<details><summary>Czy „Napraw” w EA app pomaga?</summary><p>Jeśli uszkodzone są pliki samej gry — tak. Jeśli winny jest mod, naprawa nic nie zmieni, bo mody leżą w „Dokumentach”, a nie w folderze gry.</p></details>
+</article>
+<div class="cta"><img src="/img/avatar_channel.webp" alt=""><div>
+  <h2>Niech Doktor Moddi sprawdzi to za ciebie</h2><p>Sims 4 Mod Doctor za darmo sprawdzi folder Mods, znajdzie uszkodzone, przestarzałe i zdublowane pliki i przeniesie je do kwarantanny. Wszystko, co usunięte, wraca jednym kliknięciem.</p>
+  <a class="btn" href="https://apps.microsoft.com/detail/9NVDN0L32K43">⬇ Pobierz za darmo</a>
+  <p class="note">Windows 10/11 · w Microsoft Store · sprawdzanie modów za darmo na zawsze</p>
+</div></div>
+
+<div class="related"><h2>Więcej poradników</h2><div class="cards"><a class="card" href="/pl/guides/mccc-error/"><b>Błąd MCCC: co znaczy okno z błędem i jak znaleźć winowajcę</b><span>W grze wyskoczyło okno MCCC z błędem i plikiem mc_lastexception.html? Wyjaśniamy, co znaczy, jak znaleźć winny mod i dlaczego zwykle nie zawinił sam MCCC.</span></a><a class="card" href="/pl/guides/lastexception/"><b>Pliki LastException: co to jest i jak znaleźć dzięki nim zepsuty mod</b><span>W folderze The Sims 4 pojawiły się pliki lastException.txt? Co to jest, jak je przeczytać bez programowania i jak dzięki nim znaleźć zepsuty mod.</span></a><a class="card" href="/pl/guides/find-broken-mod-50-50/"><b>Jak znaleźć zepsuty mod metodą 50/50</b><span>Gra się wywala, a nie wiadomo, który mod zawinił? Metoda 50/50 znajdzie zepsuty mod nawet wśród tysięcy plików w 10–12 uruchomień. Krok po kroku.</span></a><a class="card" href="/pl/guides/mods-broken-after-patch/"><b>Wyszedł patch i mody padły: co robić</b><span>Wyszedł patch i gra się wywala albo mody nie działają? Krok po kroku: co sprawdzić, które mody odłożyć najpierw i jak wszystko odzyskać bez strat.</span></a></div></div>
+<div class="langs">Ten poradnik w innych językach: <a href="/guides/script-call-failed/" hreflang="ru">Русский</a> · <a href="/en/guides/script-call-failed/" hreflang="en">English</a> · <a href="/pt/guides/script-call-failed/" hreflang="pt-BR">Português</a> · <a href="/es/guides/script-call-failed/" hreflang="es">Español</a> · <a href="/de/guides/script-call-failed/" hreflang="de">Deutsch</a> · <a href="/fr/guides/script-call-failed/" hreflang="fr">Français</a> · <a href="/it/guides/script-call-failed/" hreflang="it">Italiano</a> · <a href="/uk/guides/script-call-failed/" hreflang="uk">Українська</a></div>
+</main>
+<footer><div class="wrap">
+  © Sims 4 Mod Doctor · <a href="/pl/">Strona główna</a> · <a href="/pl/guides/">Poradniki</a> · <a href="https://github.com/leva000111/Sims4ModDoctor-App">Program na GitHubie</a> · <a href="https://t.me/sims4moddoctor">Kanał</a> · <a href="https://t.me/sims4moddoctor_chat">Społeczność</a><br>
+  Sims 4 Mod Doctor to niezależny program, niepowiązany z Electronic Arts. The Sims to znak towarowy Electronic Arts Inc.
+</div></footer>
+</body>
+</html>

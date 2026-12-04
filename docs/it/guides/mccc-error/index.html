@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Errore MCCC in The Sims 4: «MC Command Center detected an error» | Sims 4 Mod Doctor</title>
+<meta name="description" content="Ti è comparsa la finestra arancione di MCCC con l&#x27;errore e il file mc_lastexception.html? Cosa significa e come trovare la mod colpevole.">
+<meta property="og:title" content="Errore MCCC in The Sims 4: «MC Command Center detected an error»">
+<meta property="og:description" content="Ti è comparsa la finestra arancione di MCCC con l&#x27;errore e il file mc_lastexception.html? Cosa significa e come trovare la mod colpevole.">
+<meta property="og:image" content="https://sims4moddoctor.com/img/it/home.webp">
+<meta property="og:url" content="https://sims4moddoctor.com/it/guides/mccc-error/">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://sims4moddoctor.com/it/guides/mccc-error/">
+<link rel="icon" href="/img/favicon.png">
+<link rel="alternate" hreflang="ru" href="https://sims4moddoctor.com/guides/mccc-error/">
+<link rel="alternate" hreflang="en" href="https://sims4moddoctor.com/en/guides/mccc-error/">
+<link rel="alternate" hreflang="pt-BR" href="https://sims4moddoctor.com/pt/guides/mccc-error/">
+<link rel="alternate" hreflang="es" href="https://sims4moddoctor.com/es/guides/mccc-error/">
+<link rel="alternate" hreflang="de" href="https://sims4moddoctor.com/de/guides/mccc-error/">
+<link rel="alternate" hreflang="fr" href="https://sims4moddoctor.com/fr/guides/mccc-error/">
+<link rel="alternate" hreflang="pl" href="https://sims4moddoctor.com/pl/guides/mccc-error/">
+<link rel="alternate" hreflang="it" href="https://sims4moddoctor.com/it/guides/mccc-error/">
+<link rel="alternate" hreflang="uk" href="https://sims4moddoctor.com/uk/guides/mccc-error/">
+<link rel="alternate" hreflang="x-default" href="https://sims4moddoctor.com/en/guides/mccc-error/">
+<script>if(/\.pages\.dev$/.test(location.hostname))location.replace("https://sims4moddoctor.com"+location.pathname+location.search+location.hash)</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf8ff;--bg2:#f3edff;--card:#fff;--ink:#2a2344;--ink2:#5e577c;--line:#ebe4fb;--pink:#ff6fae;--pink2:#ffd2e7;--violet:#8b6cff;--violet2:#e7e0ff;--mint:#3fcf9d;--mint2:#d4f6e9;--sun:#ffc547;--sh:0 10px 30px rgba(110,80,200,.12);--r:22px}
+@media (prefers-color-scheme:dark){:root{--bg:#15121f;--bg2:#1d1830;--card:#221c35;--ink:#f1ecff;--ink2:#b5acd6;--line:#342c4f;--pink2:#4a2440;--violet2:#2f2656;--mint2:#183a30;--sh:0 10px 30px rgba(0,0,0,.35)}}
+*{box-sizing:border-box}
+body{margin:0;font-family:Nunito,system-ui,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;font-size:18px}
+a{color:var(--violet)}
+.wrap{max-width:820px;margin:0 auto;padding:0 20px}
+header.top{position:sticky;top:0;z-index:30;backdrop-filter:blur(12px);background:color-mix(in srgb,var(--bg) 80%,transparent);border-bottom:1px solid var(--line)}
+header.top .wrap{max-width:1160px;display:flex;align-items:center;gap:14px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:18px;text-decoration:none;color:var(--ink)}
+.logo img{width:38px;height:38px;border-radius:50%;box-shadow:0 3px 10px rgba(139,108,255,.35)}
+header.top nav{margin-left:auto;display:flex;gap:18px;align-items:center;font-weight:700}
+header.top nav a.lnk{text-decoration:none;color:var(--ink2)}header.top nav a.lnk:hover{color:var(--violet)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:999px;font-weight:800;text-decoration:none;border:0;font-size:16px;background:linear-gradient(135deg,var(--pink),var(--violet));color:#fff;box-shadow:0 10px 24px rgba(255,111,174,.35)}
+.btn.sm{padding:9px 16px;font-size:14px}
+@media (max-width:640px){header.top nav a.lnk{display:none}}
+.crumbs{font-size:14px;color:var(--ink2);margin:26px 0 0}.crumbs a{color:var(--ink2)}
+h1{font-size:clamp(30px,4.6vw,44px);line-height:1.12;margin:14px 0 12px;font-weight:900;letter-spacing:-.3px}
+.lead{font-size:20px;color:var(--ink2);margin:0 0 8px}
+.meta{font-size:14px;color:var(--ink2);margin-bottom:26px}
+article h2{font-size:27px;line-height:1.2;margin:38px 0 10px;font-weight:900}
+article h3{font-size:21px;margin:26px 0 8px}
+article p,article li{color:var(--ink)}
+article li{margin:6px 0}
+article code{background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:1px 7px;font-size:.88em;word-break:break-word}
+article .tip,article .warn{border-radius:18px;padding:14px 18px;margin:18px 0;border:1px solid var(--line)}
+article .tip{background:var(--mint2)}article .warn{background:var(--pink2)}
+article .tip p,article .warn p{margin:0}
+article table{width:100%;border-collapse:collapse;margin:16px 0;font-size:16px}
+article th,article td{border:1px solid var(--line);padding:8px 10px;text-align:left;overflow-wrap:anywhere}article th{background:var(--bg2)}
+.cta{background:linear-gradient(135deg,var(--violet2),var(--pink2));border-radius:28px;padding:28px;margin:44px 0 10px;display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center}
+.cta img{width:96px;height:96px;border-radius:50%;border:4px solid #fff;box-shadow:var(--sh)}
+.cta h2{margin:0 0 6px;font-size:24px}.cta p{margin:0 0 14px;color:var(--ink2)}.cta .note{font-size:13px;margin:10px 0 0}
+@media (max-width:600px){.cta{grid-template-columns:1fr;text-align:center}.cta img{margin:0 auto}}
+article details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 18px;margin:10px 0}
+article summary{font-weight:800;cursor:pointer}article details p{margin:10px 0 2px}
+article figure{margin:20px 0}article figure img{max-width:100%;height:auto;border-radius:16px;border:1px solid var(--line);box-shadow:var(--sh)}
+article figcaption{font-size:14px;color:var(--ink2);margin-top:6px}
+.related{margin:34px 0}.related h2{font-size:22px}
+.cards{display:grid;gap:14px}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;box-shadow:var(--sh);text-decoration:none;color:var(--ink)}
+.card b{display:block;font-size:19px;margin-bottom:4px}.card span{color:var(--ink2);font-size:15.5px}
+.card:hover b{color:var(--violet)}
+.langs{font-size:15px;color:var(--ink2);margin:26px 0}
+footer{padding:40px 0 60px;color:var(--ink2);font-size:14px;text-align:center}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Errore MCCC: cosa significa la finestra e come trovare il colpevole","description":"Ti è comparsa la finestra arancione di MCCC con l'errore e il file mc_lastexception.html? Cosa significa e come trovare la mod colpevole.","inLanguage":"it","datePublished":"2026-12-04","dateModified":"2026-12-04","image":"https://sims4moddoctor.com/img/it/home.webp","mainEntityOfPage":"https://sims4moddoctor.com/it/guides/mccc-error/","author":{"@type":"Organization","@id":"https://sims4moddoctor.com/#org","name":"Sims 4 Mod Doctor","url":"https://sims4moddoctor.com/"},"publisher":{"@type":"Organization","@id":"https://sims4moddoctor.com/#org","name":"Sims 4 Mod Doctor","url":"https://sims4moddoctor.com/","logo":{"@type":"ImageObject","url":"https://sims4moddoctor.com/img/favicon.png"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://sims4moddoctor.com/it/"},{"@type":"ListItem","position":2,"name":"Guide","item":"https://sims4moddoctor.com/it/guides/"},{"@type":"ListItem","position":3,"name":"Errore MCCC: cosa significa la finestra e come trovare il colpevole"}]},{"@type":"FAQPage","url":"https://sims4moddoctor.com/it/guides/mccc-error/","inLanguage":"it","mainEntity":[{"@type":"Question","name":"Si può disattivare la notifica di errore di MCCC?","acceptedAnswer":{"@type":"Answer","text":"Secondo le FAQ ufficiali di MCCC no, un'impostazione così non esiste. L'autore ritiene che altrimenti i giocatori spegnerebbero le notifiche e darebbero a MCCC la colpa degli errori altrui. La strada giusta è trovare la mod rotta e aggiornarla o toglierla. Poi la finestra smette di comparire."}},{"@type":"Question","name":"Quindi MCCC è rotto e va cancellato?","acceptedAnswer":{"@type":"Answer","text":"Di solito no. La finestra grande e quadrata segnala un errore in un'altra mod, nel CC o nel gioco stesso. Cancellare MCCC è come buttare via l'allarme antincendio: l'incendio resta. La colpa è di MCCC stesso solo nel caso della notifica piccola e rettangolare, e allora aiuta aggiornarlo."}},{"@type":"Question","name":"L'errore compare, ma il gioco funziona. Posso ignorarlo?","acceptedAnswer":{"@type":"Answer","text":"A volte l'errore è innocuo, ma spesso è un segnale precoce che una mod non lavora bene. Può rovinare il salvataggio senza che te ne accorga. Non sovrascrivere un salvataggio importante finché non trovi la causa: salva con un nome nuovo."}},{"@type":"Question","name":"Che differenza c'è tra mc_lastexception.html e lastException.txt?","acceptedAnswer":{"@type":"Answer","text":"lastException.txt lo scrive il gioco nella cartella di The Sims 4. mc_lastexception.html è il rapporto di MCCC, nella sua cartella dentro Mods, comodo da leggere nel browser. Di solito raccontano lo stesso errore."}}]}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="/it/"><img src="/img/avatar_channel.webp" alt="">Sims 4 Mod Doctor</a>
+  <nav><a class="lnk" href="/it/guides/">Tutte le guide</a><a class="btn sm" href="https://apps.microsoft.com/detail/9NVDN0L32K43">⬇ Scarica</a></nav>
+</div></header>
+<main class="wrap">
+<div class="crumbs"><a href="/it/">Home</a> › <a href="/it/guides/">Guide</a> › Errore MCCC: cosa significa la finestra e come trovare il colpevole</div>
+<article>
+<h1>Errore MCCC: cosa significa la finestra e come trovare il colpevole</h1>
+<p class="lead">MC Command Center (MCCC) mostra una finestra quando nel gioco succede un errore di script. Molti pensano che si sia rotto MCCC, ma nella maggior parte dei casi sta solo segnalando il guaio di qualcun altro: una mod vecchia, un CC rotto o un errore del gioco stesso.</p>
+<div class="meta">Aggiornato il: 4 dicembre 2026</div>
+<h2>Cosa significa questa finestra</h2>
+<p>Dalla versione 3.5.0 MCCC tiene d'occhio il registro degli errori del gioco. Appena nel gioco c'è un'eccezione (un errore nel codice del gioco o di una mod), MCCC mostra una notifica. Secondo l'autore di MCCC, gli errori non li crea MCCC: li segnala soltanto.</p>
+<p>MCCC ha due tipi di notifica:</p>
+<ul>
+<li><b>piccola e rettangolare</b> — un errore nel codice di MCCC stesso. I dettagli finiscono in <code>mc_cmd_center.log</code>, accanto ai file di MCCC. Questo errore vale la pena mostrarlo all'autore di MCCC;</li>
+<li><b>grande e quadrata</b> — un errore da un'altra parte (in un'altra mod, nel CC o nel gioco stesso). Quasi sempre i colpevoli sono mod vecchie o rotte.</li>
+</ul>
+
+<h2>Dove si trova il file con l'errore</h2>
+<p>Di solito nella finestra c'è scritto dove è stato registrato l'errore, per esempio «script error logged to mc_lastexception.html file in the MCCC folder». Vuol dire che il file è nella <b>cartella di MCCC dentro Mods</b>: <code>Documenti\Electronic Arts\The Sims 4\Mods\&lt;cartella MCCC&gt;\mc_lastexception.html</code>.</p>
+<p>Aprilo nel browser (doppio clic). Dentro, per ogni errore, trovi il tipo, la descrizione e la traccia (StackTrace). Inoltre il gioco stesso scrive i normali file <code>lastException.txt</code> nella cartella <code>Documenti\Electronic Arts\The Sims 4</code>: <a href="../lastexception/">come leggerli</a>.</p>
+<div class="tip"><p>Il file <code>mc_lastexception.html</code> accumula gli errori e col tempo cresce. Puoi cancellarlo: al prossimo errore MCCC ne creerà uno nuovo, con dentro solo il problema fresco.</p></div>
+
+<h2>Come capire quale mod è la colpevole</h2>
+<ol>
+<li>Trova nel file la voce più recente (per data e ora).</li>
+<li>Guarda le righe della traccia. Se compare il nome di una cartella o di un file di un'altra mod, per esempio <code>Mods\NomeAutore\…</code> o <code>.ts4script</code>, quella mod è la sospettata numero uno.</li>
+<li>Se nella traccia ci sono solo file del gioco, una mod può aver rotto qualcosa «per mano d'altri». In quel caso aiuta la ricerca con il metodo 50/50 (più sotto).</li>
+<li>Un tipo <code>NullReferenceException</code> o <code>AttributeError</code> dopo una patch recente spesso significa che la mod è vecchia. È un indizio, non una diagnosi certa.</li>
+</ol>
+
+<h2>Cosa fare, passo dopo passo</h2>
+<ol>
+<li><b>Aggiorna MCCC</b>: tutti i suoi file della stessa versione, dal sito ufficiale deaderpool-mccc.com. La versione di MCCC non deve essere più vecchia di quella del gioco.</li>
+<li><b>Aggiorna o togli le mod</b> indicate nel file dell'errore. Dopo una patch dai un'occhiata alle pagine degli autori: gli aggiornamenti spesso escono nei primi giorni.</li>
+<li><b>Prova solo con MCCC.</b> Lascia in Mods solo MCCC e sposta temporaneamente le altre mod sul desktop. Se l'errore non c'è, la colpa è di un'altra mod. Rimettile a metà per volta con il <a href="../find-broken-mod-50-50/">metodo 50/50</a>.</li>
+<li>Se l'errore c'è anche senza le altre mod, prova il gioco senza nessuna mod. Se l'errore resta, è un errore del gioco stesso. Ripara il gioco dall'EA app («Ripara»).</li>
+<li>Non hai trovato la causa? Chiedi nel Discord di MCCC, canale <b>#error_support</b>, e allega il file dell'errore più recente.</li>
+</ol>
+
+<h2>Come capire l'errore in un minuto</h2>
+<p><b>Sims 4 Mod Doctor</b> legge <code>mc_lastexception.html</code> dalla cartella di MCCC, i normali <code>lastException.txt</code> e i rapporti di Better Exceptions. Lo fa con il <b>controllo delle mod gratuito</b>. Il programma mostra quale mod è citata nell'errore, lo spiega in parole semplici e propone di mettere la colpevole in quarantena. Da lì la riporti indietro con un solo pulsante. I vecchi rapporti già risolti il programma li distingue da quelli nuovi, così non ti metti a rincorrere errori del passato.</p>
+<p>Se dal testo dell'errore il colpevole non si vede, ti aiuta la ricerca 50/50 gratuita, fatta a mano, oppure la ricerca automatica della versione PRO: avvia da sola il gioco e prova le metà delle mod.</p>
+
+<h2>Domande frequenti</h2>
+<details><summary>Si può disattivare la notifica di errore di MCCC?</summary><p>Secondo le FAQ ufficiali di MCCC no, un'impostazione così non esiste. L'autore ritiene che altrimenti i giocatori spegnerebbero le notifiche e darebbero a MCCC la colpa degli errori altrui. La strada giusta è trovare la mod rotta e aggiornarla o toglierla. Poi la finestra smette di comparire.</p></details>
+<details><summary>Quindi MCCC è rotto e va cancellato?</summary><p>Di solito no. La finestra grande e quadrata segnala un errore in un'altra mod, nel CC o nel gioco stesso. Cancellare MCCC è come buttare via l'allarme antincendio: l'incendio resta. La colpa è di MCCC stesso solo nel caso della notifica piccola e rettangolare, e allora aiuta aggiornarlo.</p></details>
+<details><summary>L'errore compare, ma il gioco funziona. Posso ignorarlo?</summary><p>A volte l'errore è innocuo, ma spesso è un segnale precoce che una mod non lavora bene. Può rovinare il salvataggio senza che te ne accorga. Non sovrascrivere un salvataggio importante finché non trovi la causa: salva con un nome nuovo.</p></details>
+<details><summary>Che differenza c'è tra mc_lastexception.html e lastException.txt?</summary><p><code>lastException.txt</code> lo scrive il gioco nella cartella di The Sims 4. <code>mc_lastexception.html</code> è il rapporto di MCCC, nella sua cartella dentro Mods, comodo da leggere nel browser. Di solito raccontano lo stesso errore.</p></details>
+</article>
+<div class="cta"><img src="/img/avatar_channel.webp" alt=""><div>
+  <h2>Lascia che il Dottor Moddi controlli per te</h2><p>Sims 4 Mod Doctor controlla gratis la tua cartella Mods, trova file rotti, obsoleti e doppi e li mette in quarantena. Tutto ciò che viene tolto torna con un clic.</p>
+  <a class="btn" href="https://apps.microsoft.com/detail/9NVDN0L32K43">⬇ Scarica gratis</a>
+  <p class="note">Windows 10/11 · su Microsoft Store · il controllo delle mod è gratis per sempre</p>
+</div></div>
+
+<div class="related"><h2>Altre guide</h2><div class="cards"><a class="card" href="/it/guides/lastexception/"><b>File LastException: cosa sono e come usarli per trovare la mod rotta</b><span>Nella cartella di The Sims 4 sono comparsi file lastException.txt? Ti spieghiamo cosa sono, come leggerli senza saper programmare e come trovare la mod rotta.</span></a><a class="card" href="/it/guides/find-broken-mod-50-50/"><b>Come trovare la mod rotta con il metodo 50/50</b><span>Il gioco crasha e non sai quale mod è la colpevole? Il metodo 50/50 trova la mod rotta anche tra migliaia di file in 10–12 avvii. Passo passo, con esempi.</span></a><a class="card" href="/it/guides/mods-broken-after-patch/"><b>È uscita una patch e le mod si sono rotte: cosa fare</b><span>È uscita una patch e il gioco crasha o le mod non vanno? Passo passo: cosa controllare, quali mod togliere per prime e come rimettere tutto senza perdite.</span></a><a class="card" href="/it/guides/script-call-failed/"><b>Errore «Script call failed»: cosa significa e come risolvere</b><span>The Sims 4 mostra «Script call failed» quando un Sim fa qualcosa o premi un pulsante? Ti spieghiamo le cause e come trovare la mod che lo provoca.</span></a></div></div>
+<div class="langs">Questa guida in altre lingue: <a href="/guides/mccc-error/" hreflang="ru">Русский</a> · <a href="/en/guides/mccc-error/" hreflang="en">English</a> · <a href="/pt/guides/mccc-error/" hreflang="pt-BR">Português</a> · <a href="/es/guides/mccc-error/" hreflang="es">Español</a> · <a href="/de/guides/mccc-error/" hreflang="de">Deutsch</a> · <a href="/fr/guides/mccc-error/" hreflang="fr">Français</a> · <a href="/pl/guides/mccc-error/" hreflang="pl">Polski</a> · <a href="/uk/guides/mccc-error/" hreflang="uk">Українська</a></div>
+</main>
+<footer><div class="wrap">
+  © Sims 4 Mod Doctor · <a href="/it/">Home</a> · <a href="/it/guides/">Guide</a> · <a href="https://github.com/leva000111/Sims4ModDoctor-App">Programma su GitHub</a> · <a href="https://t.me/sims4moddoctor">Canale</a> · <a href="https://t.me/sims4moddoctor_chat">Community</a><br>
+  Sims 4 Mod Doctor è un programma indipendente, non affiliato a Electronic Arts. The Sims è un marchio di Electronic Arts Inc.
+</div></footer>
+</body>
+</html>

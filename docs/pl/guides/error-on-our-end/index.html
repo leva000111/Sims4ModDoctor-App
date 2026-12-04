@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>„An error on our end caused the launch to fail” w Sims 4 (EA app) | Sims 4 Mod Doctor</title>
+<meta name="description" content="EA app pisze „An error on our end caused the launch to fail” przy uruchamianiu Sims 4? Przyczyny: cache EA app, mody, uszkodzone pliki. Rozwiązanie krok po kroku.">
+<meta property="og:title" content="„An error on our end caused the launch to fail” w Sims 4 (EA app)">
+<meta property="og:description" content="EA app pisze „An error on our end caused the launch to fail” przy uruchamianiu Sims 4? Przyczyny: cache EA app, mody, uszkodzone pliki. Rozwiązanie krok po kroku.">
+<meta property="og:image" content="https://sims4moddoctor.com/img/pl/home.webp">
+<meta property="og:url" content="https://sims4moddoctor.com/pl/guides/error-on-our-end/">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://sims4moddoctor.com/pl/guides/error-on-our-end/">
+<link rel="icon" href="/img/favicon.png">
+<link rel="alternate" hreflang="ru" href="https://sims4moddoctor.com/guides/error-on-our-end/">
+<link rel="alternate" hreflang="en" href="https://sims4moddoctor.com/en/guides/error-on-our-end/">
+<link rel="alternate" hreflang="pt-BR" href="https://sims4moddoctor.com/pt/guides/error-on-our-end/">
+<link rel="alternate" hreflang="es" href="https://sims4moddoctor.com/es/guides/error-on-our-end/">
+<link rel="alternate" hreflang="de" href="https://sims4moddoctor.com/de/guides/error-on-our-end/">
+<link rel="alternate" hreflang="fr" href="https://sims4moddoctor.com/fr/guides/error-on-our-end/">
+<link rel="alternate" hreflang="pl" href="https://sims4moddoctor.com/pl/guides/error-on-our-end/">
+<link rel="alternate" hreflang="it" href="https://sims4moddoctor.com/it/guides/error-on-our-end/">
+<link rel="alternate" hreflang="uk" href="https://sims4moddoctor.com/uk/guides/error-on-our-end/">
+<link rel="alternate" hreflang="x-default" href="https://sims4moddoctor.com/en/guides/error-on-our-end/">
+<script>if(/\.pages\.dev$/.test(location.hostname))location.replace("https://sims4moddoctor.com"+location.pathname+location.search+location.hash)</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf8ff;--bg2:#f3edff;--card:#fff;--ink:#2a2344;--ink2:#5e577c;--line:#ebe4fb;--pink:#ff6fae;--pink2:#ffd2e7;--violet:#8b6cff;--violet2:#e7e0ff;--mint:#3fcf9d;--mint2:#d4f6e9;--sun:#ffc547;--sh:0 10px 30px rgba(110,80,200,.12);--r:22px}
+@media (prefers-color-scheme:dark){:root{--bg:#15121f;--bg2:#1d1830;--card:#221c35;--ink:#f1ecff;--ink2:#b5acd6;--line:#342c4f;--pink2:#4a2440;--violet2:#2f2656;--mint2:#183a30;--sh:0 10px 30px rgba(0,0,0,.35)}}
+*{box-sizing:border-box}
+body{margin:0;font-family:Nunito,system-ui,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;font-size:18px}
+a{color:var(--violet)}
+.wrap{max-width:820px;margin:0 auto;padding:0 20px}
+header.top{position:sticky;top:0;z-index:30;backdrop-filter:blur(12px);background:color-mix(in srgb,var(--bg) 80%,transparent);border-bottom:1px solid var(--line)}
+header.top .wrap{max-width:1160px;display:flex;align-items:center;gap:14px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:18px;text-decoration:none;color:var(--ink)}
+.logo img{width:38px;height:38px;border-radius:50%;box-shadow:0 3px 10px rgba(139,108,255,.35)}
+header.top nav{margin-left:auto;display:flex;gap:18px;align-items:center;font-weight:700}
+header.top nav a.lnk{text-decoration:none;color:var(--ink2)}header.top nav a.lnk:hover{color:var(--violet)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:999px;font-weight:800;text-decoration:none;border:0;font-size:16px;background:linear-gradient(135deg,var(--pink),var(--violet));color:#fff;box-shadow:0 10px 24px rgba(255,111,174,.35)}
+.btn.sm{padding:9px 16px;font-size:14px}
+@media (max-width:640px){header.top nav a.lnk{display:none}}
+.crumbs{font-size:14px;color:var(--ink2);margin:26px 0 0}.crumbs a{color:var(--ink2)}
+h1{font-size:clamp(30px,4.6vw,44px);line-height:1.12;margin:14px 0 12px;font-weight:900;letter-spacing:-.3px}
+.lead{font-size:20px;color:var(--ink2);margin:0 0 8px}
+.meta{font-size:14px;color:var(--ink2);margin-bottom:26px}
+article h2{font-size:27px;line-height:1.2;margin:38px 0 10px;font-weight:900}
+article h3{font-size:21px;margin:26px 0 8px}
+article p,article li{color:var(--ink)}
+article li{margin:6px 0}
+article code{background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:1px 7px;font-size:.88em;word-break:break-word}
+article .tip,article .warn{border-radius:18px;padding:14px 18px;margin:18px 0;border:1px solid var(--line)}
+article .tip{background:var(--mint2)}article .warn{background:var(--pink2)}
+article .tip p,article .warn p{margin:0}
+article table{width:100%;border-collapse:collapse;margin:16px 0;font-size:16px}
+article th,article td{border:1px solid var(--line);padding:8px 10px;text-align:left;overflow-wrap:anywhere}article th{background:var(--bg2)}
+.cta{background:linear-gradient(135deg,var(--violet2),var(--pink2));border-radius:28px;padding:28px;margin:44px 0 10px;display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center}
+.cta img{width:96px;height:96px;border-radius:50%;border:4px solid #fff;box-shadow:var(--sh)}
+.cta h2{margin:0 0 6px;font-size:24px}.cta p{margin:0 0 14px;color:var(--ink2)}.cta .note{font-size:13px;margin:10px 0 0}
+@media (max-width:600px){.cta{grid-template-columns:1fr;text-align:center}.cta img{margin:0 auto}}
+article details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 18px;margin:10px 0}
+article summary{font-weight:800;cursor:pointer}article details p{margin:10px 0 2px}
+article figure{margin:20px 0}article figure img{max-width:100%;height:auto;border-radius:16px;border:1px solid var(--line);box-shadow:var(--sh)}
+article figcaption{font-size:14px;color:var(--ink2);margin-top:6px}
+.related{margin:34px 0}.related h2{font-size:22px}
+.cards{display:grid;gap:14px}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;box-shadow:var(--sh);text-decoration:none;color:var(--ink)}
+.card b{display:block;font-size:19px;margin-bottom:4px}.card span{color:var(--ink2);font-size:15.5px}
+.card:hover b{color:var(--violet)}
+.langs{font-size:15px;color:var(--ink2);margin:26px 0}
+footer{padding:40px 0 60px;color:var(--ink2);font-size:14px;text-align:center}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"„An error on our end caused the launch to fail”: Sims 4 nie uruchamia się z EA app","description":"EA app pisze „An error on our end caused the launch to fail” przy uruchamianiu Sims 4? Przyczyny: cache EA app, mody, uszkodzone pliki. Rozwiązanie krok po kroku.","inLanguage":"pl","datePublished":"2026-12-04","dateModified":"2026-12-04","image":"https://sims4moddoctor.com/img/pl/home.webp","mainEntityOfPage":"https://sims4moddoctor.com/pl/guides/error-on-our-end/","author":{"@type":"Organization","@id":"https://sims4moddoctor.com/#org","name":"Sims 4 Mod Doctor","url":"https://sims4moddoctor.com/"},"publisher":{"@type":"Organization","@id":"https://sims4moddoctor.com/#org","name":"Sims 4 Mod Doctor","url":"https://sims4moddoctor.com/","logo":{"@type":"ImageObject","url":"https://sims4moddoctor.com/img/favicon.png"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Strona główna","item":"https://sims4moddoctor.com/pl/"},{"@type":"ListItem","position":2,"name":"Poradniki","item":"https://sims4moddoctor.com/pl/guides/"},{"@type":"ListItem","position":3,"name":"„An error on our end caused the launch to fail”: Sims 4 nie uruchamia się z EA app"}]},{"@type":"FAQPage","url":"https://sims4moddoctor.com/pl/guides/error-on-our-end/","inLanguage":"pl","mainEntity":[{"@type":"Question","name":"Błąd pojawił się u wszystkich po aktualizacji. Co robić?","acceptedAnswer":{"@type":"Answer","text":"Jeśli to znany błąd EA, zostaje czekać na poprawkę. Obserwuj dział problemów technicznych na forum EA. W międzyczasie sprawdź mody: po aktualizacjach często psują się jednocześnie."}}]}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="/pl/"><img src="/img/avatar_channel.webp" alt="">Sims 4 Mod Doctor</a>
+  <nav><a class="lnk" href="/pl/guides/">Wszystkie poradniki</a><a class="btn sm" href="https://apps.microsoft.com/detail/9NVDN0L32K43">⬇ Pobierz</a></nav>
+</div></header>
+<main class="wrap">
+<div class="crumbs"><a href="/pl/">Strona główna</a> › <a href="/pl/guides/">Poradniki</a> › „An error on our end caused the launch to fail”: Sims 4 nie uruchamia się z EA app</div>
+<article>
+<h1>„An error on our end caused the launch to fail”: Sims 4 nie uruchamia się z EA app</h1>
+<p class="lead">Klikasz „Graj” w EA app, a zamiast gry — „An error on our end caused the launch to fail” albo „Failed to launch game”. Czasem to znany błąd po aktualizacji, czasem cache EA app albo mody.</p>
+<div class="meta">Zaktualizowano: 4 grudnia 2026</div>
+<h2>Co wiadomo</h2>
+<ul>
+<li>EA już uznawała taki błąd za znany problem po jednej z aktualizacji.</li>
+<li>Na forum EA jest wątek-ostrzeżenie, w którym na początek radzą <b>sprawdzić mody</b>. Ale błąd zdarza się też zupełnie bez modów.</li>
+</ul>
+
+<h2>Co robić</h2>
+<ol>
+<li><b>Zrestartuj komputer</b> i spróbuj jeszcze raz.</li>
+<li><b>Wyczyść cache EA app</b>: w menu EA app wybierz „Pomoc” → „Odzyskiwanie aplikacji” (App Recovery) → „Wyczyść cache”. Zaloguj się ponownie.</li>
+<li><b>Napraw grę</b>: „Biblioteka” → The Sims 4 → „⋯” → „Napraw”.</li>
+<li><b>Sprawdź bez modów</b>: przenieś <code>Mods</code> na pulpit i usuń <code>localthumbcache.package</code>. Jeśli gra ruszyła, znajdź winowajcę <a href="../find-broken-mod-50-50/">metodą 50/50</a>.</li>
+<li><b>Czysty folder</b>: zmień nazwę <code>Dokumenty\Electronic Arts\The Sims 4</code> na <code>The Sims 4_old</code> i uruchom.</li>
+<li>Zainstaluj EA app ponownie, a jeśli nie pomogło — grę. Zapisy leżą w „Dokumentach”, ale kopię i tak zrób.</li>
+</ol>
+<div class="tip"><p>Niektórzy gracze piszą, że pomógł im parametr uruchamiania <code>-dx9</code> (w EA app: właściwości gry → zaawansowane opcje uruchamiania). EA tego nie potwierdzała, więc to eksperyment, a nie rozwiązanie.</p></div>
+
+<h2>Jak pomoże program</h2>
+<p><b>Sims 4 Mod Doctor</b> za darmo sprawdza mody i znajduje uszkodzone i przestarzałe pliki, czyści cache gry jednym przyciskiem i pomaga szukać winowajcy metodą 50/50. Przycisk „Graj” uruchamia grę przez EA app albo Steam po szybkim sprawdzeniu modów.</p>
+
+<h2>Częste pytania</h2>
+<details><summary>Błąd pojawił się u wszystkich po aktualizacji. Co robić?</summary><p>Jeśli to znany błąd EA, zostaje czekać na poprawkę. Obserwuj dział problemów technicznych na forum EA. W międzyczasie sprawdź mody: po aktualizacjach często psują się jednocześnie.</p></details>
+</article>
+<div class="cta"><img src="/img/avatar_channel.webp" alt=""><div>
+  <h2>Niech Doktor Moddi sprawdzi to za ciebie</h2><p>Sims 4 Mod Doctor za darmo sprawdzi folder Mods, znajdzie uszkodzone, przestarzałe i zdublowane pliki i przeniesie je do kwarantanny. Wszystko, co usunięte, wraca jednym kliknięciem.</p>
+  <a class="btn" href="https://apps.microsoft.com/detail/9NVDN0L32K43">⬇ Pobierz za darmo</a>
+  <p class="note">Windows 10/11 · w Microsoft Store · sprawdzanie modów za darmo na zawsze</p>
+</div></div>
+
+<div class="related"><h2>Więcej poradników</h2><div class="cards"><a class="card" href="/pl/guides/game-wont-start/"><b>The Sims 4 nie chce się włączyć: co sprawdzić po kolei</b><span>The Sims 4 się nie uruchamia, pisze „Błąd inicjacji” albo „An error on our end caused the launch to fail”? Przyczyny: antywirus, mody, pliki gry, Visual C++.</span></a><a class="card" href="/pl/guides/error-135dec40/"><b>Błąd 135dec40: błąd inicjacji przy uruchamianiu</b><span>The Sims 4 się nie uruchamia i pisze „Błąd inicjacji” z kodem 135dec40? Najczęściej przeszkadza antywirus albo uszkodzone pliki gry. Rozwiązanie krok po kroku.</span></a><a class="card" href="/pl/guides/error-de4ee14f/"><b>Błąd de4ee14f: gra się nie uruchamia</b><span>The Sims 4 pisze „Unable to start” z kodem de4ee14f:29f00e76? Często winne są przestarzałe mody po aktualizacji, czasem uprawnienia. Jak sprawdzić i naprawić.</span></a><a class="card" href="/pl/guides/find-broken-mod-50-50/"><b>Jak znaleźć zepsuty mod metodą 50/50</b><span>Gra się wywala, a nie wiadomo, który mod zawinił? Metoda 50/50 znajdzie zepsuty mod nawet wśród tysięcy plików w 10–12 uruchomień. Krok po kroku.</span></a></div></div>
+<div class="langs">Ten poradnik w innych językach: <a href="/guides/error-on-our-end/" hreflang="ru">Русский</a> · <a href="/en/guides/error-on-our-end/" hreflang="en">English</a> · <a href="/pt/guides/error-on-our-end/" hreflang="pt-BR">Português</a> · <a href="/es/guides/error-on-our-end/" hreflang="es">Español</a> · <a href="/de/guides/error-on-our-end/" hreflang="de">Deutsch</a> · <a href="/fr/guides/error-on-our-end/" hreflang="fr">Français</a> · <a href="/it/guides/error-on-our-end/" hreflang="it">Italiano</a> · <a href="/uk/guides/error-on-our-end/" hreflang="uk">Українська</a></div>
+</main>
+<footer><div class="wrap">
+  © Sims 4 Mod Doctor · <a href="/pl/">Strona główna</a> · <a href="/pl/guides/">Poradniki</a> · <a href="https://github.com/leva000111/Sims4ModDoctor-App">Program na GitHubie</a> · <a href="https://t.me/sims4moddoctor">Kanał</a> · <a href="https://t.me/sims4moddoctor_chat">Społeczność</a><br>
+  Sims 4 Mod Doctor to niezależny program, niepowiązany z Electronic Arts. The Sims to znak towarowy Electronic Arts Inc.
+</div></footer>
+</body>
+</html>

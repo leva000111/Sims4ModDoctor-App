@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Programa para revisar mods de Los Sims 4: halla mods rotos o viejos | Sims 4 Mod Doctor</title>
+<meta name="description" content="Cómo revisar mods de Los Sims 4 en busca de errores: qué hacen verificadores, gestores y analizadores, y cómo hallar un mod roto gratis en minutos.">
+<meta property="og:title" content="Programa para revisar mods de Los Sims 4: halla mods rotos o viejos">
+<meta property="og:description" content="Cómo revisar mods de Los Sims 4 en busca de errores: qué hacen verificadores, gestores y analizadores, y cómo hallar un mod roto gratis en minutos.">
+<meta property="og:image" content="https://sims4moddoctor.com/img/es/home.webp">
+<meta property="og:url" content="https://sims4moddoctor.com/es/guides/mod-checker/">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://sims4moddoctor.com/es/guides/mod-checker/">
+<link rel="icon" href="/img/favicon.png">
+<link rel="alternate" hreflang="ru" href="https://sims4moddoctor.com/guides/mod-checker/">
+<link rel="alternate" hreflang="en" href="https://sims4moddoctor.com/en/guides/mod-checker/">
+<link rel="alternate" hreflang="pt-BR" href="https://sims4moddoctor.com/pt/guides/mod-checker/">
+<link rel="alternate" hreflang="es" href="https://sims4moddoctor.com/es/guides/mod-checker/">
+<link rel="alternate" hreflang="de" href="https://sims4moddoctor.com/de/guides/mod-checker/">
+<link rel="alternate" hreflang="fr" href="https://sims4moddoctor.com/fr/guides/mod-checker/">
+<link rel="alternate" hreflang="pl" href="https://sims4moddoctor.com/pl/guides/mod-checker/">
+<link rel="alternate" hreflang="it" href="https://sims4moddoctor.com/it/guides/mod-checker/">
+<link rel="alternate" hreflang="uk" href="https://sims4moddoctor.com/uk/guides/mod-checker/">
+<link rel="alternate" hreflang="x-default" href="https://sims4moddoctor.com/en/guides/mod-checker/">
+<script>if(/\.pages\.dev$/.test(location.hostname))location.replace("https://sims4moddoctor.com"+location.pathname+location.search+location.hash)</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf8ff;--bg2:#f3edff;--card:#fff;--ink:#2a2344;--ink2:#5e577c;--line:#ebe4fb;--pink:#ff6fae;--pink2:#ffd2e7;--violet:#8b6cff;--violet2:#e7e0ff;--mint:#3fcf9d;--mint2:#d4f6e9;--sun:#ffc547;--sh:0 10px 30px rgba(110,80,200,.12);--r:22px}
+@media (prefers-color-scheme:dark){:root{--bg:#15121f;--bg2:#1d1830;--card:#221c35;--ink:#f1ecff;--ink2:#b5acd6;--line:#342c4f;--pink2:#4a2440;--violet2:#2f2656;--mint2:#183a30;--sh:0 10px 30px rgba(0,0,0,.35)}}
+*{box-sizing:border-box}
+body{margin:0;font-family:Nunito,system-ui,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;font-size:18px}
+a{color:var(--violet)}
+.wrap{max-width:820px;margin:0 auto;padding:0 20px}
+header.top{position:sticky;top:0;z-index:30;backdrop-filter:blur(12px);background:color-mix(in srgb,var(--bg) 80%,transparent);border-bottom:1px solid var(--line)}
+header.top .wrap{max-width:1160px;display:flex;align-items:center;gap:14px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:18px;text-decoration:none;color:var(--ink)}
+.logo img{width:38px;height:38px;border-radius:50%;box-shadow:0 3px 10px rgba(139,108,255,.35)}
+header.top nav{margin-left:auto;display:flex;gap:18px;align-items:center;font-weight:700}
+header.top nav a.lnk{text-decoration:none;color:var(--ink2)}header.top nav a.lnk:hover{color:var(--violet)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:999px;font-weight:800;text-decoration:none;border:0;font-size:16px;background:linear-gradient(135deg,var(--pink),var(--violet));color:#fff;box-shadow:0 10px 24px rgba(255,111,174,.35)}
+.btn.sm{padding:9px 16px;font-size:14px}
+@media (max-width:640px){header.top nav a.lnk{display:none}}
+.crumbs{font-size:14px;color:var(--ink2);margin:26px 0 0}.crumbs a{color:var(--ink2)}
+h1{font-size:clamp(30px,4.6vw,44px);line-height:1.12;margin:14px 0 12px;font-weight:900;letter-spacing:-.3px}
+.lead{font-size:20px;color:var(--ink2);margin:0 0 8px}
+.meta{font-size:14px;color:var(--ink2);margin-bottom:26px}
+article h2{font-size:27px;line-height:1.2;margin:38px 0 10px;font-weight:900}
+article h3{font-size:21px;margin:26px 0 8px}
+article p,article li{color:var(--ink)}
+article li{margin:6px 0}
+article code{background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:1px 7px;font-size:.88em;word-break:break-word}
+article .tip,article .warn{border-radius:18px;padding:14px 18px;margin:18px 0;border:1px solid var(--line)}
+article .tip{background:var(--mint2)}article .warn{background:var(--pink2)}
+article .tip p,article .warn p{margin:0}
+article table{width:100%;border-collapse:collapse;margin:16px 0;font-size:16px}
+article th,article td{border:1px solid var(--line);padding:8px 10px;text-align:left;overflow-wrap:anywhere}article th{background:var(--bg2)}
+.cta{background:linear-gradient(135deg,var(--violet2),var(--pink2));border-radius:28px;padding:28px;margin:44px 0 10px;display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center}
+.cta img{width:96px;height:96px;border-radius:50%;border:4px solid #fff;box-shadow:var(--sh)}
+.cta h2{margin:0 0 6px;font-size:24px}.cta p{margin:0 0 14px;color:var(--ink2)}.cta .note{font-size:13px;margin:10px 0 0}
+@media (max-width:600px){.cta{grid-template-columns:1fr;text-align:center}.cta img{margin:0 auto}}
+article details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 18px;margin:10px 0}
+article summary{font-weight:800;cursor:pointer}article details p{margin:10px 0 2px}
+article figure{margin:20px 0}article figure img{max-width:100%;height:auto;border-radius:16px;border:1px solid var(--line);box-shadow:var(--sh)}
+article figcaption{font-size:14px;color:var(--ink2);margin-top:6px}
+.related{margin:34px 0}.related h2{font-size:22px}
+.cards{display:grid;gap:14px}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;box-shadow:var(--sh);text-decoration:none;color:var(--ink)}
+.card b{display:block;font-size:19px;margin-bottom:4px}.card span{color:var(--ink2);font-size:15.5px}
+.card:hover b{color:var(--violet)}
+.langs{font-size:15px;color:var(--ink2);margin:26px 0}
+footer{padding:40px 0 60px;color:var(--ink2);font-size:14px;text-align:center}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Cómo revisar los mods de Los Sims 4: programas y métodos","description":"Cómo revisar mods de Los Sims 4 en busca de errores: qué hacen verificadores, gestores y analizadores, y cómo hallar un mod roto gratis en minutos.","inLanguage":"es","datePublished":"2026-12-04","dateModified":"2026-12-04","image":"https://sims4moddoctor.com/img/es/home.webp","mainEntityOfPage":"https://sims4moddoctor.com/es/guides/mod-checker/","author":{"@type":"Organization","@id":"https://sims4moddoctor.com/#org","name":"Sims 4 Mod Doctor","url":"https://sims4moddoctor.com/"},"publisher":{"@type":"Organization","@id":"https://sims4moddoctor.com/#org","name":"Sims 4 Mod Doctor","url":"https://sims4moddoctor.com/","logo":{"@type":"ImageObject","url":"https://sims4moddoctor.com/img/favicon.png"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://sims4moddoctor.com/es/"},{"@type":"ListItem","position":2,"name":"Guías","item":"https://sims4moddoctor.com/es/guides/"},{"@type":"ListItem","position":3,"name":"Cómo revisar los mods de Los Sims 4: programas y métodos"}]},{"@type":"FAQPage","url":"https://sims4moddoctor.com/es/guides/mod-checker/","inLanguage":"es","mainEntity":[{"@type":"Question","name":"¿Puede el programa borrar solo los mods rotos?","acceptedAnswer":{"@type":"Answer","text":"Sims 4 Mod Doctor no borra mods: los pasa a la cuarentena, y cualquiera se puede recuperar con un botón. Lo que se aparta lo decides tú: el programa marca de antemano lo importante, pero puedes quitar las marcas."}},{"@type":"Question","name":"¿Es seguro dar al programa acceso a mis mods?","acceptedAnswer":{"@type":"Answer","text":"La revisión se hace directamente en tu ordenador. El programa está en Microsoft Store, así que Microsoft lo revisó antes de publicarlo. Antes de hacer cambios hace copias, y cada acción se puede deshacer en la sección «Qué hice»."}},{"@type":"Question","name":"¿Encontrará la revisión todos los problemas?","acceptedAnswer":{"@type":"Answer","text":"No, y un programa honesto no lo promete. Parte de los fallos solo se ven en el juego. Para esos están el análisis de errores del juego y la búsqueda 50/50, que encuentra al culpable siempre, solo que en varios arranques."}},{"@type":"Question","name":"¿Funciona el programa en Mac?","acceptedAnswer":{"@type":"Answer","text":"No, solo en Windows 10 y 11."}}]}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="/es/"><img src="/img/avatar_channel.webp" alt="">Sims 4 Mod Doctor</a>
+  <nav><a class="lnk" href="/es/guides/">Todas las guías</a><a class="btn sm" href="https://apps.microsoft.com/detail/9NVDN0L32K43">⬇ Descargar</a></nav>
+</div></header>
+<main class="wrap">
+<div class="crumbs"><a href="/es/">Inicio</a> › <a href="/es/guides/">Guías</a> › Cómo revisar los mods de Los Sims 4: programas y métodos</div>
+<article>
+<h1>Cómo revisar los mods de Los Sims 4: programas y métodos</h1>
+<p class="lead">Revisar a mano miles de archivos de Mods lleva mucho tiempo. Los verificadores, los analizadores de errores y los gestores de mods hacen cosas distintas, y ninguno sustituye del todo a los demás. Veamos qué usar para cada cosa.</p>
+<div class="meta">Actualizado el: 4 de diciembre de 2026</div>
+<h2>Qué se puede revisar</h2>
+<table>
+<tr><th>Problema</th><th>Cómo encontrarlo</th></tr>
+<tr><td>Archivo roto (no se abre, se cortó al descargarlo)</td><td>un programa verificador lee cada archivo</td></tr>
+<tr><td>Un mod de script está demasiado profundo en las carpetas</td><td>revisión de la estructura de Mods: los scripts <code>.ts4script</code> no funcionan a más de una subcarpeta de profundidad</td></tr>
+<tr><td>Duplicados y dos versiones del mismo mod</td><td>comparar los archivos y su contenido</td></tr>
+<tr><td>Un mod desactualizado tras un parche</td><td>fecha y versión del mod, listas de mods rotos, archivos de error recientes</td></tr>
+<tr><td>Un mod provoca un error en el juego</td><td>análisis de <code>lastException</code>, de los informes de MCCC y de Better Exceptions</td></tr>
+<tr><td>Un mod rompe el juego, pero ningún error lo nombra</td><td>solo la <a href="../find-broken-mod-50-50/">búsqueda con el método 50/50</a></td></tr>
+</table>
+<p>Ninguna revisión «por archivos» puede decir de antemano con exactitud que un mod se va a romper: muchas cosas solo se ven dentro del juego. Por eso el mejor orden es este: primero la revisión automática, luego los errores del juego y, al final, el 50/50.</p>
+
+<h2>Qué tipos de herramientas hay</h2>
+<ul>
+<li><b>Los analizadores de errores</b> son mods que leen los errores del juego mientras juegas y nombran el archivo sospechoso (por ejemplo, Better Exceptions). MCCC también avisa de errores, pero no los analiza (<a href="../mccc-error/">más detalles</a>).</li>
+<li><b>Los detectores de conflictos</b> buscan mods que cambian lo mismo. Normalmente no encuentran los mods desactualizados y no evalúan los mods de script.</li>
+<li><b>Las listas de mods rotos</b> que mantienen las comunidades tras los parches. Son útiles, pero solo incluyen los mods populares.</li>
+<li><b>Sims 4 Studio</b> es un editor de paquetes: puede corregir en masa objetos de construcción y compra desactualizados, pero es una herramienta más bien para usuarias con experiencia.</li>
+<li><b>Los gestores de mods</b> ayudan a activar, desactivar y ordenar mods, pero no siempre buscan fallos.</li>
+</ul>
+<div class="warn"><p>Descarga las herramientas solo de las páginas oficiales de sus autores. A veces se reparten imitaciones y archivos maliciosos haciéndose pasar por «arreglamods». Una buena herramienta no borra nada para siempre sin tu permiso y te muestra qué cambia exactamente.</p></div>
+
+<h2>Sims 4 Mod Doctor: la revisión en un solo programa</h2>
+<p><b>Sims 4 Mod Doctor</b> (Doctor Moddi) es un programa para Windows de Microsoft Store. La revisión de mods en él es <b>gratis para siempre</b>:</p>
+<ul>
+<li>en un par de minutos revisa toda la carpeta Mods: archivos rotos, scripts mal colocados, duplicados y versiones antiguas, código sospechoso;</li>
+<li>lee los errores recientes del juego, el <code>mc_lastexception.html</code> de MCCC y los informes de Better Exceptions y muestra qué mod aparece en ellos;</li>
+<li>explica los códigos de error del juego con palabras sencillas;</li>
+<li>comprueba por qué el juego no ve los mods: OneDrive, ajustes del juego, bloqueos de Windows;</li>
+<li>ayuda a buscar al culpable con el método 50/50: ella misma esconde la mitad de los mods y tú solo abres el juego;</li>
+<li>no borra nada para siempre: todo lo que quita va a la cuarentena y vuelve con un botón.</li>
+</ul>
+<p>En la <b>versión PRO</b> hay búsqueda automática (el programa abre el juego solo y busca al culpable), «Día del parche», el gestor de traducciones, «Mi CC», conjuntos de mods y «Acelerar la carga».</p>
+
+<h2>Preguntas frecuentes</h2>
+<details><summary>¿Puede el programa borrar solo los mods rotos?</summary><p>Sims 4 Mod Doctor no borra mods: los pasa a la cuarentena, y cualquiera se puede recuperar con un botón. Lo que se aparta lo decides tú: el programa marca de antemano lo importante, pero puedes quitar las marcas.</p></details>
+<details><summary>¿Es seguro dar al programa acceso a mis mods?</summary><p>La revisión se hace directamente en tu ordenador. El programa está en Microsoft Store, así que Microsoft lo revisó antes de publicarlo. Antes de hacer cambios hace copias, y cada acción se puede deshacer en la sección «Qué hice».</p></details>
+<details><summary>¿Encontrará la revisión todos los problemas?</summary><p>No, y un programa honesto no lo promete. Parte de los fallos solo se ven en el juego. Para esos están el análisis de errores del juego y la búsqueda 50/50, que encuentra al culpable siempre, solo que en varios arranques.</p></details>
+<details><summary>¿Funciona el programa en Mac?</summary><p>No, solo en Windows 10 y 11.</p></details>
+</article>
+<div class="cta"><img src="/img/avatar_channel.webp" alt=""><div>
+  <h2>Deja que el Doctor Moddi lo revise por ti</h2><p>Sims 4 Mod Doctor revisa gratis tu carpeta Mods, encuentra archivos rotos, desactualizados y duplicados y los pone en cuarentena. Todo lo que se quita vuelve con un clic.</p>
+  <a class="btn" href="https://apps.microsoft.com/detail/9NVDN0L32K43">⬇ Descargar gratis</a>
+  <p class="note">Windows 10/11 · en Microsoft Store · la revisión de mods es gratis para siempre</p>
+</div></div>
+
+<div class="related"><h2>Más guías</h2><div class="cards"><a class="card" href="/es/guides/find-broken-mod-50-50/"><b>Cómo encontrar un mod roto con el método 50/50</b><span>¿El juego se cierra y no sabes qué mod tiene la culpa? El método 50/50 encuentra el mod roto entre miles de archivos en 10–12 arranques. Paso a paso.</span></a><a class="card" href="/es/guides/mods-broken-after-patch/"><b>Un parche rompió tus mods: qué hacer</b><span>¿Salió un parche y el juego se cierra o los mods no funcionan? Qué revisar, qué mods apartar primero y cómo recuperarlo todo sin perder nada.</span></a><a class="card" href="/es/guides/mccc-error/"><b>Error MCCC: qué significa la ventana de error y cómo encontrar al culpable</b><span>¿Te salió la ventana naranja de MCCC con un error y mc_lastexception.html? Qué significa, cómo hallar el mod culpable y por qué casi nunca es MCCC.</span></a><a class="card" href="/es/guides/lastexception/"><b>Archivos LastException: qué son y cómo encontrar con ellos el mod roto</b><span>¿Aparecieron archivos lastException.txt en la carpeta de Los Sims 4? Qué son, cómo leerlos sin saber programar y cómo encontrar con ellos el mod roto.</span></a></div></div>
+<div class="langs">Esta guía en otros idiomas: <a href="/guides/mod-checker/" hreflang="ru">Русский</a> · <a href="/en/guides/mod-checker/" hreflang="en">English</a> · <a href="/pt/guides/mod-checker/" hreflang="pt-BR">Português</a> · <a href="/de/guides/mod-checker/" hreflang="de">Deutsch</a> · <a href="/fr/guides/mod-checker/" hreflang="fr">Français</a> · <a href="/pl/guides/mod-checker/" hreflang="pl">Polski</a> · <a href="/it/guides/mod-checker/" hreflang="it">Italiano</a> · <a href="/uk/guides/mod-checker/" hreflang="uk">Українська</a></div>
+</main>
+<footer><div class="wrap">
+  © Sims 4 Mod Doctor · <a href="/es/">Inicio</a> · <a href="/es/guides/">Guías</a> · <a href="https://github.com/leva000111/Sims4ModDoctor-App">Programa en GitHub</a> · <a href="https://t.me/sims4moddoctor">Canal</a> · <a href="https://t.me/sims4moddoctor_chat">Comunidad</a><br>
+  Sims 4 Mod Doctor es un programa independiente, sin relación con Electronic Arts. The Sims es una marca registrada de Electronic Arts Inc.
+</div></footer>
+</body>
+</html>

@@ -61,6 +61,10 @@ article th,article td{border:1px solid var(--line);padding:8px 10px;text-align:l
 .cta img{width:96px;height:96px;border-radius:50%;border:4px solid #fff;box-shadow:var(--sh)}
 .cta h2{margin:0 0 6px;font-size:24px}.cta p{margin:0 0 14px;color:var(--ink2)}.cta .note{font-size:13px;margin:10px 0 0}
 @media (max-width:600px){.cta{grid-template-columns:1fr;text-align:center}.cta img{margin:0 auto}}
+article details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 18px;margin:10px 0}
+article summary{font-weight:800;cursor:pointer}article details p{margin:10px 0 2px}
+article figure{margin:20px 0}article figure img{max-width:100%;height:auto;border-radius:16px;border:1px solid var(--line);box-shadow:var(--sh)}
+article figcaption{font-size:14px;color:var(--ink2);margin-top:6px}
 .related{margin:34px 0}.related h2{font-size:22px}
 .cards{display:grid;gap:14px}
 .card{display:block;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;box-shadow:var(--sh);text-decoration:none;color:var(--ink)}
@@ -69,7 +73,7 @@ article th,article td{border:1px solid var(--line);padding:8px 10px;text-align:l
 .langs{font-size:15px;color:var(--ink2);margin:26px 0}
 footer{padding:40px 0 60px;color:var(--ink2);font-size:14px;text-align:center}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Игра долго грузится с модами: как ускорить","description":"Игра грузится по 10–15 минут? Разбираем, что тормозит загрузку с модами: тысячи мелких файлов CC, тяжёлые скрипты, кэш, медленный диск — и как это исправить.","inLanguage":"ru","datePublished":"2026-11-25","dateModified":"2026-11-25","image":"https://sims4moddoctor.com/img/home.webp","mainEntityOfPage":"https://sims4moddoctor.com/guides/slow-loading/","author":{"@type":"Organization","name":"Sims 4 Mod Doctor","url":"https://sims4moddoctor.com/"},"publisher":{"@type":"Organization","name":"Sims 4 Mod Doctor","url":"https://sims4moddoctor.com/","logo":{"@type":"ImageObject","url":"https://sims4moddoctor.com/img/favicon.png"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://sims4moddoctor.com/"},{"@type":"ListItem","position":2,"name":"Инструкции","item":"https://sims4moddoctor.com/guides/"},{"@type":"ListItem","position":3,"name":"Игра долго грузится с модами: как ускорить"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Игра долго грузится с модами: как ускорить","description":"Игра грузится по 10–15 минут? Разбираем, что тормозит загрузку с модами: тысячи мелких файлов CC, тяжёлые скрипты, кэш, медленный диск — и как это исправить.","inLanguage":"ru","datePublished":"2026-11-25","dateModified":"2026-11-25","image":"https://sims4moddoctor.com/img/home.webp","mainEntityOfPage":"https://sims4moddoctor.com/guides/slow-loading/","author":{"@type":"Organization","@id":"https://sims4moddoctor.com/#org","name":"Sims 4 Mod Doctor","url":"https://sims4moddoctor.com/"},"publisher":{"@type":"Organization","@id":"https://sims4moddoctor.com/#org","name":"Sims 4 Mod Doctor","url":"https://sims4moddoctor.com/","logo":{"@type":"ImageObject","url":"https://sims4moddoctor.com/img/favicon.png"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://sims4moddoctor.com/"},{"@type":"ListItem","position":2,"name":"Инструкции","item":"https://sims4moddoctor.com/guides/"},{"@type":"ListItem","position":3,"name":"Игра долго грузится с модами: как ускорить"}]}]}</script>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -120,7 +124,7 @@ footer{padding:40px 0 60px;color:var(--ink2);font-size:14px;text-align:center}
 <div class="cta"><img src="/img/avatar_channel.webp" alt=""><div>
   <h2>Пусть Доктор Модди проверит за тебя</h2><p>Sims 4 Mod Doctor бесплатно осмотрит папку Mods, найдёт сломанные, устаревшие и лишние файлы и уберёт их в карантин. Всё убранное возвращается одной кнопкой.</p>
   <a class="btn" href="https://apps.microsoft.com/detail/9NVDN0L32K43">⬇ Скачать бесплатно</a>
-  <p class="note">Windows 10/11 · один файл, установка по желанию · проверка модов бесплатна навсегда</p>
+  <p class="note">Windows 10/11 · из Microsoft Store · проверка модов бесплатна навсегда</p>
 </div></div>
 
 <div class="related"><h2>Ещё инструкции</h2><div class="cards"><a class="card" href="/guides/mods-broken-after-patch/"><b>Вышел патч, и моды сломались: что делать</b><span>Вышел патч, и игра вылетает или моды не работают? Пошаговая инструкция: что проверить, какие моды убрать первыми и как вернуть всё без потерь.</span></a><a class="card" href="/guides/find-broken-mod-50-50/"><b>Как найти сломанный мод методом 50/50</b><span>Игра вылетает, а какой мод виноват — непонятно? Метод 50/50 находит сломанный мод даже среди тысяч файлов за 10–12 запусков. Пошагово и с примерами.</span></a><a class="card" href="/guides/mods-not-showing/"><b>Моды не видны в игре: 8 причин и что с ними делать</b><span>Установила моды, а в игре их нет? Разбираем 8 частых причин: выключенные настройки, не та папка, OneDrive, слишком глубокие папки, архивы, нужные дополнения.</span></a><a class="card" href="/guides/lastexception/"><b>Файлы LastException: что это и как найти по ним сломанный мод</b><span>В папке The Sims 4 появились файлы lastException.txt? Объясняем, что это, как прочитать их без программирования и как по ним найти сломанный мод.</span></a></div></div>

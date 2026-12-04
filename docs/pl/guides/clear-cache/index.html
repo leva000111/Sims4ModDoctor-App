@@ -61,6 +61,10 @@ article th,article td{border:1px solid var(--line);padding:8px 10px;text-align:l
 .cta img{width:96px;height:96px;border-radius:50%;border:4px solid #fff;box-shadow:var(--sh)}
 .cta h2{margin:0 0 6px;font-size:24px}.cta p{margin:0 0 14px;color:var(--ink2)}.cta .note{font-size:13px;margin:10px 0 0}
 @media (max-width:600px){.cta{grid-template-columns:1fr;text-align:center}.cta img{margin:0 auto}}
+article details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 18px;margin:10px 0}
+article summary{font-weight:800;cursor:pointer}article details p{margin:10px 0 2px}
+article figure{margin:20px 0}article figure img{max-width:100%;height:auto;border-radius:16px;border:1px solid var(--line);box-shadow:var(--sh)}
+article figcaption{font-size:14px;color:var(--ink2);margin-top:6px}
 .related{margin:34px 0}.related h2{font-size:22px}
 .cards{display:grid;gap:14px}
 .card{display:block;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;box-shadow:var(--sh);text-decoration:none;color:var(--ink)}
@@ -69,7 +73,7 @@ article th,article td{border:1px solid var(--line);padding:8px 10px;text-align:l
 .langs{font-size:15px;color:var(--ink2);margin:26px 0}
 footer{padding:40px 0 60px;color:var(--ink2);font-size:14px;text-align:center}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Jak wyczyścić cache w The Sims 4 i niczego nie zepsuć","description":"Puste ikony, stare miniatury CC, dziwne błędy po patchu? Krok po kroku: które pliki cache The Sims 4 można bezpiecznie usunąć, a których nie ruszać.","inLanguage":"pl","datePublished":"2026-11-25","dateModified":"2026-11-25","image":"https://sims4moddoctor.com/img/pl/home.webp","mainEntityOfPage":"https://sims4moddoctor.com/pl/guides/clear-cache/","author":{"@type":"Organization","name":"Sims 4 Mod Doctor","url":"https://sims4moddoctor.com/"},"publisher":{"@type":"Organization","name":"Sims 4 Mod Doctor","url":"https://sims4moddoctor.com/","logo":{"@type":"ImageObject","url":"https://sims4moddoctor.com/img/favicon.png"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Strona główna","item":"https://sims4moddoctor.com/pl/"},{"@type":"ListItem","position":2,"name":"Poradniki","item":"https://sims4moddoctor.com/pl/guides/"},{"@type":"ListItem","position":3,"name":"Jak wyczyścić cache w The Sims 4 i niczego nie zepsuć"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Jak wyczyścić cache w The Sims 4 i niczego nie zepsuć","description":"Puste ikony, stare miniatury CC, dziwne błędy po patchu? Krok po kroku: które pliki cache The Sims 4 można bezpiecznie usunąć, a których nie ruszać.","inLanguage":"pl","datePublished":"2026-11-25","dateModified":"2026-11-25","image":"https://sims4moddoctor.com/img/pl/home.webp","mainEntityOfPage":"https://sims4moddoctor.com/pl/guides/clear-cache/","author":{"@type":"Organization","@id":"https://sims4moddoctor.com/#org","name":"Sims 4 Mod Doctor","url":"https://sims4moddoctor.com/"},"publisher":{"@type":"Organization","@id":"https://sims4moddoctor.com/#org","name":"Sims 4 Mod Doctor","url":"https://sims4moddoctor.com/","logo":{"@type":"ImageObject","url":"https://sims4moddoctor.com/img/favicon.png"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Strona główna","item":"https://sims4moddoctor.com/pl/"},{"@type":"ListItem","position":2,"name":"Poradniki","item":"https://sims4moddoctor.com/pl/guides/"},{"@type":"ListItem","position":3,"name":"Jak wyczyścić cache w The Sims 4 i niczego nie zepsuć"}]}]}</script>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -117,7 +121,7 @@ footer{padding:40px 0 60px;color:var(--ink2);font-size:14px;text-align:center}
 <div class="cta"><img src="/img/avatar_channel.webp" alt=""><div>
   <h2>Niech Doktor Moddi sprawdzi to za ciebie</h2><p>Sims 4 Mod Doctor za darmo sprawdzi folder Mods, znajdzie uszkodzone, przestarzałe i zdublowane pliki i przeniesie je do kwarantanny. Wszystko, co usunięte, wraca jednym kliknięciem.</p>
   <a class="btn" href="https://apps.microsoft.com/detail/9NVDN0L32K43">⬇ Pobierz za darmo</a>
-  <p class="note">Windows 10/11 · jeden plik, instalacja opcjonalna · sprawdzanie modów za darmo na zawsze</p>
+  <p class="note">Windows 10/11 · w Microsoft Store · sprawdzanie modów za darmo na zawsze</p>
 </div></div>
 
 <div class="related"><h2>Więcej poradników</h2><div class="cards"><a class="card" href="/pl/guides/mods-broken-after-patch/"><b>Wyszedł patch i mody padły: co robić</b><span>Wyszedł patch i gra się wywala albo mody nie działają? Krok po kroku: co sprawdzić, które mody odłożyć najpierw i jak wszystko odzyskać bez strat.</span></a><a class="card" href="/pl/guides/find-broken-mod-50-50/"><b>Jak znaleźć zepsuty mod metodą 50/50</b><span>Gra się wywala, a nie wiadomo, który mod zawinił? Metoda 50/50 znajdzie zepsuty mod nawet wśród tysięcy plików w 10–12 uruchomień. Krok po kroku.</span></a><a class="card" href="/pl/guides/mods-not-showing/"><b>Mody nie są widoczne w grze: 8 przyczyn i co z nimi zrobić</b><span>Mody wgrane, a w grze ich nie ma? 8 częstych przyczyn: wyłączone opcje, zły folder, OneDrive, za głęboko schowane foldery, archiwa, brakujące dodatki.</span></a><a class="card" href="/pl/guides/slow-loading/"><b>Gra długo się wczytuje z modami: jak przyspieszyć</b><span>Gra wczytuje się po 10–15 minut? Co spowalnia ładowanie z modami: tysiące małych plików CC, ciężkie skrypty, cache, wolny dysk — i jak to naprawić.</span></a></div></div>

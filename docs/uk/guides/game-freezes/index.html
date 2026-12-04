@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сімс 4 зависає: на завантаженні, під час збереження, сім завис | Sims 4 Mod Doctor</title>
+<meta name="description" content="Сімс 4 зависає на екрані завантаження, під час збереження або сім стоїть стовпом і не слухається? Як скинути сіма (resetSim), знайти мод-винуватця й не втратити збереження.">
+<meta property="og:title" content="Сімс 4 зависає: на завантаженні, під час збереження, сім завис">
+<meta property="og:description" content="Сімс 4 зависає на екрані завантаження, під час збереження або сім стоїть стовпом і не слухається? Як скинути сіма (resetSim), знайти мод-винуватця й не втратити збереження.">
+<meta property="og:image" content="https://sims4moddoctor.com/img/uk/home.webp">
+<meta property="og:url" content="https://sims4moddoctor.com/uk/guides/game-freezes/">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://sims4moddoctor.com/uk/guides/game-freezes/">
+<link rel="icon" href="/img/favicon.png">
+<link rel="alternate" hreflang="ru" href="https://sims4moddoctor.com/guides/game-freezes/">
+<link rel="alternate" hreflang="en" href="https://sims4moddoctor.com/en/guides/game-freezes/">
+<link rel="alternate" hreflang="pt-BR" href="https://sims4moddoctor.com/pt/guides/game-freezes/">
+<link rel="alternate" hreflang="es" href="https://sims4moddoctor.com/es/guides/game-freezes/">
+<link rel="alternate" hreflang="de" href="https://sims4moddoctor.com/de/guides/game-freezes/">
+<link rel="alternate" hreflang="fr" href="https://sims4moddoctor.com/fr/guides/game-freezes/">
+<link rel="alternate" hreflang="pl" href="https://sims4moddoctor.com/pl/guides/game-freezes/">
+<link rel="alternate" hreflang="it" href="https://sims4moddoctor.com/it/guides/game-freezes/">
+<link rel="alternate" hreflang="uk" href="https://sims4moddoctor.com/uk/guides/game-freezes/">
+<link rel="alternate" hreflang="x-default" href="https://sims4moddoctor.com/en/guides/game-freezes/">
+<script>if(/\.pages\.dev$/.test(location.hostname))location.replace("https://sims4moddoctor.com"+location.pathname+location.search+location.hash)</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf8ff;--bg2:#f3edff;--card:#fff;--ink:#2a2344;--ink2:#5e577c;--line:#ebe4fb;--pink:#ff6fae;--pink2:#ffd2e7;--violet:#8b6cff;--violet2:#e7e0ff;--mint:#3fcf9d;--mint2:#d4f6e9;--sun:#ffc547;--sh:0 10px 30px rgba(110,80,200,.12);--r:22px}
+@media (prefers-color-scheme:dark){:root{--bg:#15121f;--bg2:#1d1830;--card:#221c35;--ink:#f1ecff;--ink2:#b5acd6;--line:#342c4f;--pink2:#4a2440;--violet2:#2f2656;--mint2:#183a30;--sh:0 10px 30px rgba(0,0,0,.35)}}
+*{box-sizing:border-box}
+body{margin:0;font-family:Nunito,system-ui,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;font-size:18px}
+a{color:var(--violet)}
+.wrap{max-width:820px;margin:0 auto;padding:0 20px}
+header.top{position:sticky;top:0;z-index:30;backdrop-filter:blur(12px);background:color-mix(in srgb,var(--bg) 80%,transparent);border-bottom:1px solid var(--line)}
+header.top .wrap{max-width:1160px;display:flex;align-items:center;gap:14px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:18px;text-decoration:none;color:var(--ink)}
+.logo img{width:38px;height:38px;border-radius:50%;box-shadow:0 3px 10px rgba(139,108,255,.35)}
+header.top nav{margin-left:auto;display:flex;gap:18px;align-items:center;font-weight:700}
+header.top nav a.lnk{text-decoration:none;color:var(--ink2)}header.top nav a.lnk:hover{color:var(--violet)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:999px;font-weight:800;text-decoration:none;border:0;font-size:16px;background:linear-gradient(135deg,var(--pink),var(--violet));color:#fff;box-shadow:0 10px 24px rgba(255,111,174,.35)}
+.btn.sm{padding:9px 16px;font-size:14px}
+@media (max-width:640px){header.top nav a.lnk{display:none}}
+.crumbs{font-size:14px;color:var(--ink2);margin:26px 0 0}.crumbs a{color:var(--ink2)}
+h1{font-size:clamp(30px,4.6vw,44px);line-height:1.12;margin:14px 0 12px;font-weight:900;letter-spacing:-.3px}
+.lead{font-size:20px;color:var(--ink2);margin:0 0 8px}
+.meta{font-size:14px;color:var(--ink2);margin-bottom:26px}
+article h2{font-size:27px;line-height:1.2;margin:38px 0 10px;font-weight:900}
+article h3{font-size:21px;margin:26px 0 8px}
+article p,article li{color:var(--ink)}
+article li{margin:6px 0}
+article code{background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:1px 7px;font-size:.88em;word-break:break-word}
+article .tip,article .warn{border-radius:18px;padding:14px 18px;margin:18px 0;border:1px solid var(--line)}
+article .tip{background:var(--mint2)}article .warn{background:var(--pink2)}
+article .tip p,article .warn p{margin:0}
+article table{width:100%;border-collapse:collapse;margin:16px 0;font-size:16px}
+article th,article td{border:1px solid var(--line);padding:8px 10px;text-align:left;overflow-wrap:anywhere}article th{background:var(--bg2)}
+.cta{background:linear-gradient(135deg,var(--violet2),var(--pink2));border-radius:28px;padding:28px;margin:44px 0 10px;display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center}
+.cta img{width:96px;height:96px;border-radius:50%;border:4px solid #fff;box-shadow:var(--sh)}
+.cta h2{margin:0 0 6px;font-size:24px}.cta p{margin:0 0 14px;color:var(--ink2)}.cta .note{font-size:13px;margin:10px 0 0}
+@media (max-width:600px){.cta{grid-template-columns:1fr;text-align:center}.cta img{margin:0 auto}}
+article details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 18px;margin:10px 0}
+article summary{font-weight:800;cursor:pointer}article details p{margin:10px 0 2px}
+article figure{margin:20px 0}article figure img{max-width:100%;height:auto;border-radius:16px;border:1px solid var(--line);box-shadow:var(--sh)}
+article figcaption{font-size:14px;color:var(--ink2);margin-top:6px}
+.related{margin:34px 0}.related h2{font-size:22px}
+.cards{display:grid;gap:14px}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;box-shadow:var(--sh);text-decoration:none;color:var(--ink)}
+.card b{display:block;font-size:19px;margin-bottom:4px}.card span{color:var(--ink2);font-size:15.5px}
+.card:hover b{color:var(--violet)}
+.langs{font-size:15px;color:var(--ink2);margin:26px 0}
+footer{padding:40px 0 60px;color:var(--ink2);font-size:14px;text-align:center}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Sims 4 зависає: завантаження, збереження, завислий сім","description":"Сімс 4 зависає на екрані завантаження, під час збереження або сім стоїть стовпом і не слухається? Як скинути сіма (resetSim), знайти мод-винуватця й не втратити збереження.","inLanguage":"uk","datePublished":"2026-12-04","dateModified":"2026-12-04","image":"https://sims4moddoctor.com/img/uk/home.webp","mainEntityOfPage":"https://sims4moddoctor.com/uk/guides/game-freezes/","author":{"@type":"Organization","@id":"https://sims4moddoctor.com/#org","name":"Sims 4 Mod Doctor","url":"https://sims4moddoctor.com/"},"publisher":{"@type":"Organization","@id":"https://sims4moddoctor.com/#org","name":"Sims 4 Mod Doctor","url":"https://sims4moddoctor.com/","logo":{"@type":"ImageObject","url":"https://sims4moddoctor.com/img/favicon.png"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Головна","item":"https://sims4moddoctor.com/uk/"},{"@type":"ListItem","position":2,"name":"Інструкції","item":"https://sims4moddoctor.com/uk/guides/"},{"@type":"ListItem","position":3,"name":"Sims 4 зависає: завантаження, збереження, завислий сім"}]},{"@type":"FAQPage","url":"https://sims4moddoctor.com/uk/guides/game-freezes/","inLanguage":"uk","mainEntity":[{"@type":"Question","name":"Чому resetSim пише «Sim not found»?","acceptedAnswer":{"@type":"Answer","text":"Найімовірніше, ім’я написано не так, як у грі: перевір літери, пробіли й розкладку. Якщо ім’я складається з кількох слів, простіше скинути сіма через Shift+клік після testingcheats true."}},{"@type":"Question","name":"Зависає лише на одній ділянці. Що це?","acceptedAnswer":{"@type":"Answer","text":"Найчастіше на ділянці стоїть предмет із прибраного чи зламаного мода. Зайди на ділянку в режимі будівництва, якщо вийде, і прибери підозрілі предмети. Або завантаж збереження, зроблене до проблеми."}},{"@type":"Question","name":"Чи може зависання зіпсувати збереження?","acceptedAnswer":{"@type":"Answer","text":"Так, особливо якщо гру закрити в момент запису. Тому важливо мати копію папки Saves і зберігатися під новими назвами, поки шукаєш причину."}}]}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="/uk/"><img src="/img/avatar_channel.webp" alt="">Sims 4 Mod Doctor</a>
+  <nav><a class="lnk" href="/uk/guides/">Усі інструкції</a><a class="btn sm" href="https://apps.microsoft.com/detail/9NVDN0L32K43">⬇ Завантажити</a></nav>
+</div></header>
+<main class="wrap">
+<div class="crumbs"><a href="/uk/">Головна</a> › <a href="/uk/guides/">Інструкції</a> › Sims 4 зависає: завантаження, збереження, завислий сім</div>
+<article>
+<h1>Sims 4 зависає: завантаження, збереження, завислий сім</h1>
+<p class="lead">«Зависає» буває по-різному: нескінченне завантаження, гра завмирає під час збереження, сім застиг і не реагує. Причини й рішення в них трохи різні. Знайди свій випадок нижче.</p>
+<div class="meta">Оновлено: 4 грудня 2026</div>
+<h2>Нескінченне завантаження</h2>
+<p>Якщо гра висне на екрані завантаження (на заставці або під час входу на ділянку), майже завжди винні <b>застарілі чи зламані моди й CC</b>. Особливо часто так буває після оновлення гри.</p>
+<ol>
+<li>Зачекай 10–15 хвилин під час першого запуску після встановлення великої кількості CC: гра будує кеш. Якщо завантаження просто довге, але закінчується, дивись <a href="../slow-loading/">«Sims 4 довго вантажиться»</a>.</li>
+<li>Перенеси папку <code>Mods</code> на робочий стіл і видали <code>localthumbcache.package</code> із папки <code>Документи\Electronic Arts\The Sims 4</code>.</li>
+<li>Запусти гру. Завантажилася — винен мод. Поверни папку й знайди його <a href="../find-broken-mod-50-50/">методом 50/50</a>.</li>
+<li>Не завантажилася й без модів — спробуй нове збереження. Якщо нове вантажиться, а старе ні, проблема в збереженні: завантаж його резервну копію (файли <code>.ver0</code>–<code>.ver4</code> поруч зі збереженням).</li>
+<li>Не допомогло — віднови гру через EA app («Library» (Бібліотека) → The Sims 4 → «⋯» → «Repair» (Відновити)).</li>
+</ol>
+
+<h2>Зависає під час збереження</h2>
+<ol>
+<li>Не закривай гру одразу: іноді збереження просто довге. Зачекай 5 хвилин.</li>
+<li>Спробуй «Зберегти як» під новою назвою: це не перезапише старе збереження.</li>
+<li>Подивися, чи не з’явилися свіжі файли <code>lastException</code> у папці The Sims 4: вони часто називають мод (<a href="../lastexception/">як їх читати</a>).</li>
+<li>Перевір гру без модів на копії збереження. Якщо зберігається — шукай винуватця методом 50/50.</li>
+<li>Якщо пише «Помилка збереження» з кодом, знайди його в <a href="../error-codes/">списку кодів помилок</a>.</li>
+</ol>
+<div class="warn"><p>Якщо гра зовсім не відповідає, закрити її можна через Диспетчер завдань (Ctrl+Shift+Esc). Але тоді незбережений прогрес зникне, а збереження, на якому гра висла, може виявитися зіпсованим. Тому завжди май копію папки <code>Saves</code>.</p></div>
+
+<h2>Сім застиг і не слухається</h2>
+<p>Сім стоїть стовпом, не виконує дій або застряг у предметі. Перезапускати гру не треба: сіма можна скинути.</p>
+<ol>
+<li>Натисни <b>Ctrl+Shift+C</b> — відкриється рядок читів.</li>
+<li>Введи <code>testingcheats true</code> і натисни Enter.</li>
+<li>Затисни <b>Shift</b>, клікни по сімові й обери <b>Reset Object</b> («Скинути об’єкт»).</li>
+</ol>
+<p>Або введи в рядку читів <code>resetSim Ім'я Прізвище</code> (ім’я пиши так, як воно написано в грі). Якщо команда не спрацьовує, наприклад з ім’ям кирилицею, скористайся способом через Shift+клік. Скидання поверне сіма в робочий стан. Потреби збережуться, а поточні бажання й дії скасуються.</p>
+<p>Якщо так застигають усі сіми одразу, річ, найімовірніше, у моді, який змінює поведінку або чергу дій. Перевір гру без модів.</p>
+
+<h2>Гра «пригальмовує», але не зависає</h2>
+<p>Це інша проблема — лаги. Часті причини: багато важкого CC, моди з постійними скриптами, перевантажена ділянка. Дивись <a href="../slow-loading/">інструкцію про довге завантаження</a>.</p>
+
+<h2>Чим допоможе програма</h2>
+<p><b>Sims 4 Mod Doctor</b> безкоштовно:</p>
+<ul>
+<li>перевіряє моди й знаходить застарілі, биті та конфліктні файли;</li>
+<li>розбирає свіжі файли помилок і називає мод, який у них згадано;</li>
+<li>показує в розділі <b>«Що гальмує»</b>, які моди й CC найбільше сповільнюють завантаження;</li>
+<li>робить копії збережень у розділі <b>«Збереження»</b>, щоб зависання не коштувало тобі родини.</li>
+</ul>
+<p>У PRO-версії є «Пришвидшити завантаження» й автопошук зламаного мода, який сам запускає гру.</p>
+
+<h2>Часті запитання</h2>
+<details><summary>Чому resetSim пише «Sim not found»?</summary><p>Найімовірніше, ім’я написано не так, як у грі: перевір літери, пробіли й розкладку. Якщо ім’я складається з кількох слів, простіше скинути сіма через Shift+клік після <code>testingcheats true</code>.</p></details>
+<details><summary>Зависає лише на одній ділянці. Що це?</summary><p>Найчастіше на ділянці стоїть предмет із прибраного чи зламаного мода. Зайди на ділянку в режимі будівництва, якщо вийде, і прибери підозрілі предмети. Або завантаж збереження, зроблене до проблеми.</p></details>
+<details><summary>Чи може зависання зіпсувати збереження?</summary><p>Так, особливо якщо гру закрити в момент запису. Тому важливо мати копію папки <code>Saves</code> і зберігатися під новими назвами, поки шукаєш причину.</p></details>
+</article>
+<div class="cta"><img src="/img/avatar_channel.webp" alt=""><div>
+  <h2>Нехай Доктор Модді перевірить за тебе</h2><p>Sims 4 Mod Doctor безкоштовно огляне папку Mods, знайде зламані, застарілі й зайві файли та прибере їх у карантин. Усе прибране повертається однією кнопкою.</p>
+  <a class="btn" href="https://apps.microsoft.com/detail/9NVDN0L32K43">⬇ Завантажити безкоштовно</a>
+  <p class="note">Windows 10/11 · з Microsoft Store · перевірка модів безкоштовна назавжди</p>
+</div></div>
+
+<div class="related"><h2>Ще інструкції</h2><div class="cards"><a class="card" href="/uk/guides/find-broken-mod-50-50/"><b>Як знайти зламаний мод методом 50/50</b><span>Гра вилітає, а який мод винен — незрозуміло? Метод 50/50 знаходить зламаний мод навіть серед тисяч файлів за 10–12 запусків. Покроково й з прикладами.</span></a><a class="card" href="/uk/guides/slow-loading/"><b>Гра довго завантажується з модами: як пришвидшити</b><span>Гра вантажиться 10–15 хвилин? Розбираємо, що гальмує завантаження з модами: тисячі дрібних файлів CC, важкі скрипти, кеш, повільний диск — і як це виправити.</span></a><a class="card" href="/uk/guides/crash-to-desktop/"><b>Sims 4 вилітає на робочий стіл: що перевірити по порядку</b><span>Сімс 4 вилітає на робочий стіл без помилки або під час завантаження? Покрокова перевірка: моди, кеш, чиста папка, файли гри, відеокарта — від простого до складного.</span></a><a class="card" href="/uk/guides/clear-cache/"><b>Як очистити кеш Sims 4 і нічого не зламати</b><span>Порожні іконки, старі картинки CC, дивні помилки після патча? Покроково: які файли кешу Sims 4 можна видалити без шкоди, а які чіпати не можна.</span></a></div></div>
+<div class="langs">Ця стаття іншими мовами: <a href="/guides/game-freezes/" hreflang="ru">Русский</a> · <a href="/en/guides/game-freezes/" hreflang="en">English</a> · <a href="/pt/guides/game-freezes/" hreflang="pt-BR">Português</a> · <a href="/es/guides/game-freezes/" hreflang="es">Español</a> · <a href="/de/guides/game-freezes/" hreflang="de">Deutsch</a> · <a href="/fr/guides/game-freezes/" hreflang="fr">Français</a> · <a href="/pl/guides/game-freezes/" hreflang="pl">Polski</a> · <a href="/it/guides/game-freezes/" hreflang="it">Italiano</a></div>
+</main>
+<footer><div class="wrap">
+  © Sims 4 Mod Doctor · <a href="/uk/">Головна</a> · <a href="/uk/guides/">Інструкції</a> · <a href="https://github.com/leva000111/Sims4ModDoctor-App">Програма на GitHub</a> · <a href="https://t.me/sims4moddoctor">Канал</a> · <a href="https://t.me/sims4moddoctor_chat">Спільнота</a><br>
+  Sims 4 Mod Doctor — незалежна програма, не пов’язана з Electronic Arts. The Sims — торгова марка Electronic Arts Inc.
+</div></footer>
+</body>
+</html>
