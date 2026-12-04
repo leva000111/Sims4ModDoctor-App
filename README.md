@@ -1,32 +1,44 @@
-# Sims 4 Mod Doctor
+# Sims 4 Mod Doctor (Doctor Moddi · Доктор Модди)
 
-Программа для Windows, которая проверяет моды The Sims 4, находит сломанные и конфликтующие, помогает
-вернуть игру к рабочему состоянию.
+**Official site: https://sims4moddoctor.com** · [Microsoft Store](https://apps.microsoft.com/detail/9NVDN0L32K43) · [Telegram channel](https://t.me/sims4moddoctor) · [TikTok](https://www.tiktok.com/@sims4moddoctor)
 
-⬇ **[Скачать Sims4ModDoctor.exe](https://github.com/leva000111/Sims4ModDoctor-App/releases/latest/download/Sims4ModDoctor.exe)** — один файл, без установки. Программа обновляется сама.
+A free Windows app that checks your The Sims 4 Mods folder: it finds broken, outdated and duplicate mods, explains game errors
+(lastException, MCCC `mc_lastexception.html`, error codes) in plain language and moves the culprit to quarantine. Anything
+removed comes back with one click. Languages: English, Русский, Українська, Português, Español, Deutsch, Français, Polski, Italiano.
 
-🌐 **Сайт:** https://sims4moddoctor.com · 📰 [Канал](https://t.me/sims4moddoctor) · 💬 [Сообщество](https://t.me/sims4moddoctor_chat)
+⬇ **[Get it from the Microsoft Store](https://apps.microsoft.com/detail/9NVDN0L32K43)** (checked by Microsoft, updates itself)
+· or download `Sims4ModDoctor.exe` from the [latest release](https://github.com/leva000111/Sims4ModDoctor-App/releases/latest).
 
-## Бесплатно
+## Free
 
-Проверка модов, карантин и возврат, копии, «Что я делал» с отменой, отчёт для помощи, коды ошибок игры,
-«Почему моды не видны».
+Mod check, quarantine and restore, backups, action history with undo, help report for support chats, game error codes,
+"Why don't my mods show up".
 
-## 💎 PRO-версия
+## 💎 PRO
 
-Автопоиск 50/50 и автопочинка, «День патча», «Новые моды» с проверкой в игре, переводы и машинный перевод,
-«Мой CC», «Дома и семьи», наборы модов, сторож, «Ускорить загрузку», «Лаги и графика», осмотр сборки,
-обновления модов, «Найти в игре», «Порядок в Mods».
+Automatic 50/50 search and auto-fix, Patch Day, New mods with an in-game check, translations and machine translation of mods,
+My CC, Houses and families, mod sets, Guard, Faster loading, build inspection, mod updates, Find in game, Mods folder cleanup.
 
-| Тариф | Цена |
+| Plan | Price |
 |---|---|
-| 1 месяц | $4.99 |
-| 3 месяца | $11.99 |
-| 1 год | $29.99 |
-| Навсегда | $69.99 |
+| 1 month | $4.99 |
+| 3 months | $11.99 |
+| 1 year | $29.99 |
+| Lifetime | $69.99 |
 
-Купить PRO — прямо в программе: кнопка «💎 PRO-версия» внизу главного экрана. Оплата через @CryptoBot в Telegram,
-ключ активации приходит в программу сам сразу после оплаты.
+Buy PRO inside the app: the "💎 PRO" button at the bottom of the home screen.
 
 ---
-Sims 4 Mod Doctor — независимая программа, не связана с Electronic Arts. The Sims — товарный знак Electronic Arts Inc.
+
+## По-русски
+
+**Sims 4 Mod Doctor (Доктор Модди)** — бесплатная программа для Windows: проверяет моды The Sims 4, находит сломанные,
+устаревшие и лишние, объясняет ошибки игры (lastException, ошибки MCCC, коды ошибок) простыми словами и убирает виновника в
+карантин. Сайт: **https://sims4moddoctor.com** · [Microsoft Store](https://apps.microsoft.com/detail/9NVDN0L32K43) ·
+[Канал](https://t.me/sims4moddoctor) · [Сообщество](https://t.me/sims4moddoctor_chat)
+
+PRO покупается прямо в программе: кнопка «💎 PRO-версия» внизу главного экрана. Оплата через @CryptoBot в Telegram, ключ
+приходит в программу сам сразу после оплаты.
+
+---
+Sims 4 Mod Doctor is an independent app and is not affiliated with Electronic Arts. The Sims is a trademark of Electronic Arts Inc.
