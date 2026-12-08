@@ -1,0 +1,58 @@
+# Sims 4 Mod Doctor
+
+> Sims 4 Mod Doctor is a Windows 10/11 desktop app for The Sims 4 (PC, EA app or Steam) that checks the Mods folder for broken, outdated, duplicate and misplaced mods and custom content, finds the mod that crashes the game (50/50 method), explains game error codes and keeps everything reversible: removed files go to a quarantine and come back with one click. Mod checks are free forever, with no sign-up; a paid PRO version adds automation. It is an unofficial fan-made tool, not affiliated with Electronic Arts or Maxis.
+
+Key facts:
+
+- Download: Microsoft Store (https://apps.microsoft.com/detail/9NVDN0L32K43) or GitHub (https://github.com/leva000111/Sims4ModDoctor-App/releases/latest). The Store version is signed and checked by Microsoft; the GitHub version is unsigned, so Windows SmartScreen may warn ("More info" → "Run anyway"), and it updates itself on launch.
+- The game must be installed on the same computer. The app finds The Sims 4 folder by itself, including when Documents is synced to OneDrive.
+- Safety: the app never permanently deletes mods or saves. Removed files go to quarantine, every action has "Undo", saves are copied before any restore. Only the game cache (rebuilt by the game), old backups beyond the limit and files the user deletes manually are removed for good.
+- Interface languages: English, Russian, Ukrainian, Portuguese (Brazil), Spanish, German, French, Polish, Italian, Simplified Chinese.
+- Free features: mod check and one-click fix; manual 50/50 search for a broken mod; quarantine, backups and "What I did" log; save health, copies and restore; play history and rollback of Mods to a working launch; "What's slowing things down" (loading time, slow script mods, unused CC; needs the small "Watcher" helper mod); "Why mods aren't showing up" (OneDrive, game settings, Windows restrictions); explanations of game error codes; a help report zip for support (Windows user name hidden); viewing and searching all mods.
+- PRO features: automatic 50/50 search and auto repair (launches the game itself and reads the errors); Patch Day (sets aside risky mods after a game update and brings them back later); New mods (unpacks archives, sorts and tests new mods in the game); translations (outdated or orphaned translation files; machine translation of mods into Russian); My CC, Homes and households (missing CC for Gallery lots), mod sets; Guard (save copies before every game, patch warning); faster loading by merging thousands of small CC files; collection inspection before installing; mod updates; Find in game; tidy up the Mods folder.
+- PRO prices: $4.99 for 1 month, $11.99 for 3 months, $29.99 for 1 year, $69.99 lifetime. Bought inside the app ("💎 PRO version"), paid through @CryptoBot in Telegram; one computer at a time, the key can be moved to a new computer.
+- Support and community (in Russian): Telegram channel https://t.me/sims4moddoctor and chat https://t.me/sims4moddoctor_chat.
+
+## Main pages
+
+- [Home (English)](https://sims4moddoctor.com/en/): features, how it works, Free vs PRO, FAQ
+- [Home (Russian, main language)](https://sims4moddoctor.com/): the original version of the site
+- [Guides (English)](https://sims4moddoctor.com/en/guides/): step-by-step help for mod problems and error codes
+- [Privacy policy](https://sims4moddoctor.com/privacy/)
+
+## Guides: mods and crashes
+
+- [Sims 4 mod checker](https://sims4moddoctor.com/en/guides/mod-checker/): how to find broken and outdated mods
+- [Find a broken mod with the 50/50 method](https://sims4moddoctor.com/en/guides/find-broken-mod-50-50/)
+- [Mods not working after an update](https://sims4moddoctor.com/en/guides/mods-broken-after-patch/)
+- [Mods not showing up](https://sims4moddoctor.com/en/guides/mods-not-showing/): 8 causes and fixes
+- [Where to put mods](https://sims4moddoctor.com/en/guides/where-to-put-mods/): .package, .ts4script, Tray
+- [Crash to desktop with no error](https://sims4moddoctor.com/en/guides/crash-to-desktop/)
+- [Stuck on loading screen or freezing](https://sims4moddoctor.com/en/guides/game-freezes/)
+- [Game won't launch](https://sims4moddoctor.com/en/guides/game-wont-start/)
+- [Slow loading with mods](https://sims4moddoctor.com/en/guides/slow-loading/)
+- [Clear the cache safely](https://sims4moddoctor.com/en/guides/clear-cache/)
+- [lastException files and crash logs](https://sims4moddoctor.com/en/guides/lastexception/)
+- [MCCC "error logged" popup](https://sims4moddoctor.com/en/guides/mccc-error/)
+- [Script call failed](https://sims4moddoctor.com/en/guides/script-call-failed/)
+
+## Guides: error codes
+
+- [All Sims 4 error codes](https://sims4moddoctor.com/en/guides/error-codes/): loading, saving and launch errors
+- [Error 13: the game failed to save](https://sims4moddoctor.com/en/guides/error-13/)
+- [Errors 21 and 22: game won't save](https://sims4moddoctor.com/en/guides/error-21-22/)
+- [Error 110 after a game update](https://sims4moddoctor.com/en/guides/error-110/)
+- [Errors 102, 123, 125–131: script errors](https://sims4moddoctor.com/en/guides/error-102-123/)
+- [Error 135: save won't load](https://sims4moddoctor.com/en/guides/error-135/)
+- [Errors 800 and 801: lot won't load](https://sims4moddoctor.com/en/guides/error-801/)
+- [Error 135dec40: initialization error on launch](https://sims4moddoctor.com/en/guides/error-135dec40/)
+- [Error de4ee14f: "Unable to start"](https://sims4moddoctor.com/en/guides/error-de4ee14f/)
+- ["An error on our end caused the launch to fail" (EA app)](https://sims4moddoctor.com/en/guides/error-on-our-end/)
+- [Error 0xc0000005](https://sims4moddoctor.com/en/guides/error-0xc0000005/)
+- [Error 0xc000007b](https://sims4moddoctor.com/en/guides/error-0xc000007b/)
+- [Error 0xc0000142](https://sims4moddoctor.com/en/guides/error-0xc0000142/)
+- [Errors 0x887a0006 and 0x887a0005: graphics card stopped responding](https://sims4moddoctor.com/en/guides/error-0x887a0006/)
+
+## Other languages
+
+- [Português](https://sims4moddoctor.com/pt/), [Español](https://sims4moddoctor.com/es/), [Deutsch](https://sims4moddoctor.com/de/), [Français](https://sims4moddoctor.com/fr/), [Polski](https://sims4moddoctor.com/pl/), [Italiano](https://sims4moddoctor.com/it/), [Українська](https://sims4moddoctor.com/uk/), [简体中文](https://sims4moddoctor.com/zh/): each has the same guides under /<language>/guides/
