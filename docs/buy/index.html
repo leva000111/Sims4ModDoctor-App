@@ -73,7 +73,7 @@ else if(h.indexOf('t.me/')>=0)ym(114937918,'reachGoal','telegram');},true);
 <script>
 (function () {
 const API = "https://moddoctor-license.moddoctor.workers.dev";
-const LANGS = {ru: "Русский", en: "English", pt: "Português", es: "Español", de: "Deutsch", fr: "Français", pl: "Polski", it: "Italiano", uk: "Українська"};
+const LANGS = {ru: "Русский", en: "English", pt: "Português", es: "Español", de: "Deutsch", fr: "Français", pl: "Polski", it: "Italiano", uk: "Українська", zh: "简体中文"};
 const T = {
   ru: {ref: "🎁 Тебя пригласил друг — к ключу на 1 месяц, 3 месяца или 1 год добавится +7 дней PRO в подарок", h1: "PRO-версия Sims 4 Mod Doctor", lead: "Вся автоматика: автопоиск сломанного мода, «День патча», новые моды с проверкой в игре, порядок в CC и многое другое. Проверка модов остаётся бесплатной навсегда.",
     month: "1 месяц", quarter: "3 месяца", year: "1 год", lifetime: "Навсегда", best: "выгодно", renew: "Продление ключа",
@@ -147,6 +147,14 @@ const T = {
     steps: ["Відкрий Sims 4 Mod Doctor.", "Унизу головного екрана натисни «💎 PRO-версія» → «У мене є ключ».", "Встав ключ (Ctrl+V) — PRO увімкнеться одразу."],
     renewed: "Ключ продовжено — у програмі нічого вводити не треба, новий строк підтягнеться сам.",
     err: "Не вдалося створити рахунок — спробуй за хвилину.", expired: "Рахунок застарів — обери тариф ще раз."},
+  zh: {ref: "🎁 好友邀请了你——购买 1 个月、3 个月或 1 年的密钥，可额外获赠 7 天 PRO", h1: "Sims 4 Mod Doctor PRO 版", lead: "全部自动化功能：自动排查损坏的模组、补丁日、在游戏中测试新模组、整理 CC 等等。模组检查永久免费。",
+    month: "1 个月", quarter: "3 个月", year: "1 年", lifetime: "永久", best: "超值", renew: "密钥续期",
+    pay: "通过 Telegram 中的 @CryptoBot 付款（USDT、TON、BTC 等币种）。没有加密货币？可以直接在机器人里用本地货币购买 USDT（P2P 板块）。付款后，密钥会自动显示在本页面。",
+    wait: "等待付款中…", wait2: "请在 @CryptoBot 中支付账单——不要关闭本页面，密钥会显示在这里。", open: "重新打开账单",
+    done: "付款成功！你的密钥：", copy: "复制密钥", copied: "已复制 ✓",
+    steps: ["打开 Sims 4 Mod Doctor。", "在主界面底部点击“💎 PRO 版”→“我有密钥”。", "粘贴密钥（Ctrl+V）——PRO 立即生效。"],
+    renewed: "密钥已续期——无需在程序中输入任何内容，新的期限会自动同步。",
+    err: "无法创建账单——请一分钟后重试。", expired: "账单已过期——请重新选择套餐。"},
 };
 const $ = s => document.querySelector(s);
 const q = new URLSearchParams(location.search);

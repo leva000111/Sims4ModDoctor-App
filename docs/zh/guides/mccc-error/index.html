@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>模拟人生4 MCCC 报错弹窗（mc_lastexception.html）是什么意思，怎么解决 | Sims 4 Mod Doctor</title>
+<meta name="description" content="看到橙色的 MCCC 弹窗，提示错误已记录到 mc_lastexception.html？这里讲清它的含义、如何找出该怪的模组，以及为什么很少是 MCCC 本身的问题。">
+<meta property="og:title" content="模拟人生4 MCCC 报错弹窗（mc_lastexception.html）是什么意思，怎么解决">
+<meta property="og:description" content="看到橙色的 MCCC 弹窗，提示错误已记录到 mc_lastexception.html？这里讲清它的含义、如何找出该怪的模组，以及为什么很少是 MCCC 本身的问题。">
+<meta property="og:image" content="https://sims4moddoctor.com/img/home.webp">
+<meta property="og:url" content="https://sims4moddoctor.com/zh/guides/mccc-error/">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://sims4moddoctor.com/zh/guides/mccc-error/">
+<link rel="icon" href="/img/favicon.png">
+<link rel="alternate" hreflang="ru" href="https://sims4moddoctor.com/guides/mccc-error/">
+<link rel="alternate" hreflang="en" href="https://sims4moddoctor.com/en/guides/mccc-error/">
+<link rel="alternate" hreflang="pt-BR" href="https://sims4moddoctor.com/pt/guides/mccc-error/">
+<link rel="alternate" hreflang="es" href="https://sims4moddoctor.com/es/guides/mccc-error/">
+<link rel="alternate" hreflang="de" href="https://sims4moddoctor.com/de/guides/mccc-error/">
+<link rel="alternate" hreflang="fr" href="https://sims4moddoctor.com/fr/guides/mccc-error/">
+<link rel="alternate" hreflang="pl" href="https://sims4moddoctor.com/pl/guides/mccc-error/">
+<link rel="alternate" hreflang="it" href="https://sims4moddoctor.com/it/guides/mccc-error/">
+<link rel="alternate" hreflang="uk" href="https://sims4moddoctor.com/uk/guides/mccc-error/">
+<link rel="alternate" hreflang="zh-Hans" href="https://sims4moddoctor.com/zh/guides/mccc-error/">
+<link rel="alternate" hreflang="x-default" href="https://sims4moddoctor.com/en/guides/mccc-error/">
+<script>if(/\.pages\.dev$/.test(location.hostname))location.replace("https://sims4moddoctor.com"+location.pathname+location.search+location.hash)</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf8ff;--bg2:#f3edff;--card:#fff;--ink:#2a2344;--ink2:#5e577c;--line:#ebe4fb;--pink:#ff6fae;--pink2:#ffd2e7;--violet:#8b6cff;--violet2:#e7e0ff;--mint:#3fcf9d;--mint2:#d4f6e9;--sun:#ffc547;--sh:0 10px 30px rgba(110,80,200,.12);--r:22px}
+@media (prefers-color-scheme:dark){:root{--bg:#15121f;--bg2:#1d1830;--card:#221c35;--ink:#f1ecff;--ink2:#b5acd6;--line:#342c4f;--pink2:#4a2440;--violet2:#2f2656;--mint2:#183a30;--sh:0 10px 30px rgba(0,0,0,.35)}}
+*{box-sizing:border-box}
+body{margin:0;font-family:Nunito,system-ui,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;font-size:18px}
+a{color:var(--violet)}
+.wrap{max-width:820px;margin:0 auto;padding:0 20px}
+header.top{position:sticky;top:0;z-index:30;backdrop-filter:blur(12px);background:color-mix(in srgb,var(--bg) 80%,transparent);border-bottom:1px solid var(--line)}
+header.top .wrap{max-width:1160px;display:flex;align-items:center;gap:14px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:18px;text-decoration:none;color:var(--ink)}
+.logo img{width:38px;height:38px;border-radius:50%;box-shadow:0 3px 10px rgba(139,108,255,.35)}
+header.top nav{margin-left:auto;display:flex;gap:18px;align-items:center;font-weight:700}
+header.top nav a.lnk{text-decoration:none;color:var(--ink2)}header.top nav a.lnk:hover{color:var(--violet)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:999px;font-weight:800;text-decoration:none;border:0;font-size:16px;background:linear-gradient(135deg,var(--pink),var(--violet));color:#fff;box-shadow:0 10px 24px rgba(255,111,174,.35)}
+.btn.sm{padding:9px 16px;font-size:14px}
+@media (max-width:640px){header.top nav a.lnk{display:none}}
+.crumbs{font-size:14px;color:var(--ink2);margin:26px 0 0}.crumbs a{color:var(--ink2)}
+h1{font-size:clamp(30px,4.6vw,44px);line-height:1.12;margin:14px 0 12px;font-weight:900;letter-spacing:-.3px}
+.lead{font-size:20px;color:var(--ink2);margin:0 0 8px}
+.meta{font-size:14px;color:var(--ink2);margin-bottom:26px}
+article h2{font-size:27px;line-height:1.2;margin:38px 0 10px;font-weight:900}
+article h3{font-size:21px;margin:26px 0 8px}
+article p,article li{color:var(--ink)}
+article li{margin:6px 0}
+article code{background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:1px 7px;font-size:.88em;word-break:break-word}
+article .tip,article .warn{border-radius:18px;padding:14px 18px;margin:18px 0;border:1px solid var(--line)}
+article .tip{background:var(--mint2)}article .warn{background:var(--pink2)}
+article .tip p,article .warn p{margin:0}
+article table{width:100%;border-collapse:collapse;margin:16px 0;font-size:16px}
+article th,article td{border:1px solid var(--line);padding:8px 10px;text-align:left;overflow-wrap:anywhere}article th{background:var(--bg2)}
+.cta{background:linear-gradient(135deg,var(--violet2),var(--pink2));border-radius:28px;padding:28px;margin:44px 0 10px;display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center}
+.cta img{width:96px;height:96px;border-radius:50%;border:4px solid #fff;box-shadow:var(--sh)}
+.cta h2{margin:0 0 6px;font-size:24px}.cta p{margin:0 0 14px;color:var(--ink2)}.cta .note{font-size:13px;margin:10px 0 0}
+@media (max-width:600px){.cta{grid-template-columns:1fr;text-align:center}.cta img{margin:0 auto}}
+article details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 18px;margin:10px 0}
+article summary{font-weight:800;cursor:pointer}article details p{margin:10px 0 2px}
+article figure{margin:20px 0}article figure img{max-width:100%;height:auto;border-radius:16px;border:1px solid var(--line);box-shadow:var(--sh)}
+article figcaption{font-size:14px;color:var(--ink2);margin-top:6px}
+.related{margin:34px 0}.related h2{font-size:22px}
+.cards{display:grid;gap:14px}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;box-shadow:var(--sh);text-decoration:none;color:var(--ink)}
+.card b{display:block;font-size:19px;margin-bottom:4px}.card span{color:var(--ink2);font-size:15.5px}
+.card:hover b{color:var(--violet)}
+.langs{font-size:15px;color:var(--ink2);margin:26px 0}
+footer{padding:40px 0 60px;color:var(--ink2);font-size:14px;text-align:center}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"MCCC 报错：弹窗是什么意思，怎样找出元凶","description":"看到橙色的 MCCC 弹窗，提示错误已记录到 mc_lastexception.html？这里讲清它的含义、如何找出该怪的模组，以及为什么很少是 MCCC 本身的问题。","inLanguage":"zh-Hans","datePublished":"2026-12-04","dateModified":"2026-12-04","image":"https://sims4moddoctor.com/img/home.webp","mainEntityOfPage":"https://sims4moddoctor.com/zh/guides/mccc-error/","author":{"@type":"Organization","@id":"https://sims4moddoctor.com/#org","name":"Sims 4 Mod Doctor","url":"https://sims4moddoctor.com/"},"publisher":{"@type":"Organization","@id":"https://sims4moddoctor.com/#org","name":"Sims 4 Mod Doctor","url":"https://sims4moddoctor.com/","logo":{"@type":"ImageObject","url":"https://sims4moddoctor.com/img/favicon.png"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://sims4moddoctor.com/zh/"},{"@type":"ListItem","position":2,"name":"教程","item":"https://sims4moddoctor.com/zh/guides/"},{"@type":"ListItem","position":3,"name":"MCCC 报错：弹窗是什么意思，怎样找出元凶"}]},{"@type":"FAQPage","url":"https://sims4moddoctor.com/zh/guides/mccc-error/","inLanguage":"zh-Hans","mainEntity":[{"@type":"Question","name":"可以关掉 MCCC 的报错通知吗？","acceptedAnswer":{"@type":"Answer","text":"根据 MCCC 官方 FAQ，不行——没有这个设置。作者认为，否则玩家会把通知关掉，然后把别人的错误怪到 MCCC 头上。正确的做法是找出损坏的模组，更新或移除它，这样弹窗就不再出现了。"}},{"@type":"Question","name":"那是 MCCC 坏了，我该删掉它吗？","acceptedAnswer":{"@type":"Answer","text":"通常不用。大的方形弹窗报告的是其他模组、CC 或游戏本身的错误。删掉 MCCC 就像把烟雾报警器扔掉：火还在烧。只有出现小的长方形通知时，才是 MCCC 自己的问题，这时更新它就行。"}},{"@type":"Question","name":"报错了，但游戏能正常玩。可以不管吗？","acceptedAnswer":{"@type":"Answer","text":"有时错误是无害的，但更多时候它是模组运行不正常的早期信号，还可能悄悄损坏你的存档。找到原因之前，别覆盖重要的存档：另存为新名字。"}},{"@type":"Question","name":"mc_lastexception.html 和 lastException.txt 有什么区别？","acceptedAnswer":{"@type":"Answer","text":"lastException.txt 是游戏自己写在 The Sims 4 文件夹里的。mc_lastexception.html 是 MCCC 写在 Mods 里它自己文件夹中的报告，用浏览器看起来更方便。通常它们说的是同一个错误。"}}]}]}</script>
+<!-- Yandex.Metrika counter -->
+<script>
+(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();
+for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return}}
+k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=114937918','ym');
+ym(114937918,'init',{ssr:true,webvisor:true,clickmap:true,referrer:document.referrer,url:location.href,accurateTrackBounce:true,trackLinks:true});
+document.addEventListener('click',function(e){var t=e.target;if(!t||!t.closest)return;
+if(t.closest('.yt button.play,.chapters button')){ym(114937918,'reachGoal','video');return}
+var a=t.closest('a[href]');if(!a)return;var h=a.href;
+if(h.indexOf('apps.microsoft.com')>=0||h.indexOf('/releases')>=0)ym(114937918,'reachGoal','download');
+else if(h.indexOf('t.me/')>=0)ym(114937918,'reachGoal','telegram');},true);
+</script>
+<!-- /Yandex.Metrika counter -->
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="/zh/"><img src="/img/avatar_channel.webp" alt="">Sims 4 Mod Doctor</a>
+  <nav><a class="lnk" href="/zh/guides/">全部教程</a><a class="btn sm" href="https://apps.microsoft.com/detail/9NVDN0L32K43">⬇ 下载</a></nav>
+</div></header>
+<main class="wrap">
+<div class="crumbs"><a href="/zh/">首页</a> › <a href="/zh/guides/">教程</a> › MCCC 报错：弹窗是什么意思，怎样找出元凶</div>
+<article>
+<h1>MCCC 报错：弹窗是什么意思，怎样找出元凶</h1>
+<p class="lead">游戏里发生脚本错误时，MC Command Center（MCCC）会弹出提示。很多人以为是 MCCC 自己坏了，但多数时候它只是在转告别人的问题：过时的模组、损坏的 CC，或者游戏本身的 bug。</p>
+<div class="meta">更新于: 2026年12月4日</div>
+<h2>这个弹窗是什么意思</h2>
+<p>从 3.5.0 版本起，MCCC 会监视游戏的错误日志。一旦出现异常（游戏或某个模组的代码里出了错），MCCC 就会弹出通知。据 MCCC 作者说，这些错误不是 MCCC 造成的，它只是负责报告。</p>
+<p>MCCC 有两种通知：</p>
+<ul>
+<li><b>小的长方形通知</b> — MCCC 自己的代码里出了错。详细信息会写入 <code>mc_cmd_center.log</code>，和 MCCC 的文件放在一起。这种情况值得给 MCCC 作者看一看；</li>
+<li><b>大的方形通知</b> — 错误出在别处（其他模组、CC 或游戏本身）。原因几乎总是过时或损坏的模组。</li>
+</ul>
+
+<h2>错误文件在哪里</h2>
+<p>弹窗里通常会写明错误保存在哪，比如“script error logged to mc_lastexception.html file in the MCCC folder”。意思是文件在 <b>Mods 里的 MCCC 文件夹</b>中：<code>Documents\Electronic Arts\The Sims 4\Mods\&lt;MCCC folder&gt;\mc_lastexception.html</code>（中文版游戏中这个文件夹可能叫 <code>模拟人生4</code>）。</p>
+<p>用浏览器打开它（双击即可）。每条错误都会显示类型、描述和调用栈（StackTrace）。游戏还会在 <code>Documents\Electronic Arts\The Sims 4</code> 文件夹里写普通的 <code>lastException.txt</code> 文件：<a href="../lastexception/">怎么看它们</a>。</p>
+<div class="tip"><p><code>mc_lastexception.html</code> 会收集错误，越积越大。你可以直接删掉它：下次出错时 MCCC 会新建一个，里面只有最新的问题。</p></div>
+
+<h2>怎样判断该怪哪个模组</h2>
+<ol>
+<li>在文件里找到最新的一条记录（看日期和时间）。</li>
+<li>看调用栈的各行。如果你看到其他模组的文件夹名或文件名，比如 <code>Mods\CreatorName\…</code> 或 <code>.ts4script</code>，那个模组就是头号嫌疑。</li>
+<li>如果调用栈里只有游戏文件，可能是某个模组“借别人的手”弄坏了东西。这时 50/50 排查就能帮上忙（见下文）。</li>
+<li>刚打完补丁就出现 <code>NullReferenceException</code> 或 <code>AttributeError</code>，往往说明有模组过时了。这只是线索，不是精确的诊断。</li>
+</ol>
+
+<h2>具体怎么做，一步一步来</h2>
+<ol>
+<li><b>更新 MCCC</b>：所有文件都用同一个版本，从官方网站 deaderpool-mccc.com 下载。MCCC 的版本不应该比游戏版本旧。</li>
+<li><b>更新或移除</b>错误文件里指向的<b>模组</b>。打完补丁后，去看看作者的主页：更新常常在头几天就发布了。</li>
+<li><b>只留 MCCC 测试。</b>Mods 里只保留 MCCC，把其他模组先全部移到桌面。如果错误消失了，就是别的模组的问题。再用 <a href="../find-broken-mod-50-50/">50/50 排查</a>把模组一半一半地放回去。</li>
+<li>如果没有其他模组时错误还在，就完全不带模组测试一次。要是还在，那就是游戏本身的 bug。通过 EA app 修复游戏（“游戏库 → 模拟人生4 → ⋯ → 修复”）。</li>
+<li>找不到原因？去 MCCC 的 Discord，在 <b>#error_support</b> 频道提问，并附上最新的错误文件。</li>
+</ol>
+
+<h2>一分钟弄清这个错误</h2>
+<p><b>Sims 4 Mod Doctor</b> 会读取 MCCC 文件夹里的 <code>mc_lastexception.html</code>、普通的 <code>lastException.txt</code> 文件以及 Better Exceptions 报告。这一步在<b>免费</b>的模组检查中完成。应用会显示错误里提到了哪个模组，用大白话解释，并提议把元凶移入隔离区。之后你可以一键从那里还原。应用还能区分已经处理过的旧报告和新报告，这样你就不会去追查过去的错误。</p>
+<p>如果从错误文本里看不出元凶，免费的手动 50/50 排查能帮你，PRO 版的自动排查也行：它会自己启动游戏，并测试各一半的模组。</p>
+
+<h2>常见问题</h2>
+<details><summary>可以关掉 MCCC 的报错通知吗？</summary><p>根据 MCCC 官方 FAQ，不行——没有这个设置。作者认为，否则玩家会把通知关掉，然后把别人的错误怪到 MCCC 头上。正确的做法是找出损坏的模组，更新或移除它，这样弹窗就不再出现了。</p></details>
+<details><summary>那是 MCCC 坏了，我该删掉它吗？</summary><p>通常不用。大的方形弹窗报告的是其他模组、CC 或游戏本身的错误。删掉 MCCC 就像把烟雾报警器扔掉：火还在烧。只有出现小的长方形通知时，才是 MCCC 自己的问题，这时更新它就行。</p></details>
+<details><summary>报错了，但游戏能正常玩。可以不管吗？</summary><p>有时错误是无害的，但更多时候它是模组运行不正常的早期信号，还可能悄悄损坏你的存档。找到原因之前，别覆盖重要的存档：另存为新名字。</p></details>
+<details><summary>mc_lastexception.html 和 lastException.txt 有什么区别？</summary><p><code>lastException.txt</code> 是游戏自己写在 The Sims 4 文件夹里的。<code>mc_lastexception.html</code> 是 MCCC 写在 Mods 里它自己文件夹中的报告，用浏览器看起来更方便。通常它们说的是同一个错误。</p></details>
+</article>
+<div class="cta"><img src="/img/avatar_channel.webp" alt=""><div>
+  <h2>让莫迪医生帮你检查</h2><p>Sims 4 Mod Doctor 免费检查你的 Mods 文件夹，找出损坏、过时和重复的文件，并把它们移入隔离区。移走的文件一键就能还原。</p>
+  <a class="btn" href="https://apps.microsoft.com/detail/9NVDN0L32K43">⬇ 免费下载</a>
+  <p class="note">Windows 10/11 · 从 Microsoft Store 获取 · 模组检查永久免费</p>
+</div></div>
+
+<div class="related"><h2>更多教程</h2><div class="cards"><a class="card" href="/zh/guides/lastexception/"><b>LastException 文件是什么，怎样用它找出损坏的模组</b><span>模拟人生4文件夹里出现了 lastException.txt 文件？它们是什么、不会编程也能看懂的读法，以及如何借它找出损坏的模组。</span></a><a class="card" href="/zh/guides/find-broken-mod-50-50/"><b>如何用 50/50 排查法找出损坏的模组</b><span>游戏闪退，却不知道是哪个模组的问题？50/50 排查法能在 10–12 次启动内，从成千上万个文件里找出损坏的模组。分步教程。</span></a><a class="card" href="/zh/guides/mods-broken-after-patch/"><b>补丁把模组搞坏了：该怎么办</b><span>补丁一发布，游戏就闪退或者模组不工作了？分步讲解：先查什么、先拿出哪些模组，以及怎样安全地把一切恢复原样。</span></a><a class="card" href="/zh/guides/script-call-failed/"><b>“Script call failed”错误：是什么意思，怎么解决</b><span>模拟人生4里模拟市民做某件事，或你点击按钮时提示“Script call failed”？这里讲它的成因，以及怎样找出该怪的模组。</span></a></div></div>
+<div class="langs">本文的其他语言版本： <a href="/guides/mccc-error/" hreflang="ru">Русский</a> · <a href="/en/guides/mccc-error/" hreflang="en">English</a> · <a href="/pt/guides/mccc-error/" hreflang="pt-BR">Português</a> · <a href="/es/guides/mccc-error/" hreflang="es">Español</a> · <a href="/de/guides/mccc-error/" hreflang="de">Deutsch</a> · <a href="/fr/guides/mccc-error/" hreflang="fr">Français</a> · <a href="/pl/guides/mccc-error/" hreflang="pl">Polski</a> · <a href="/it/guides/mccc-error/" hreflang="it">Italiano</a> · <a href="/uk/guides/mccc-error/" hreflang="uk">Українська</a></div>
+</main>
+<footer><div class="wrap">
+  © Sims 4 Mod Doctor · <a href="/zh/">首页</a> · <a href="/zh/guides/">教程</a> · <a href="https://github.com/leva000111/Sims4ModDoctor-App">GitHub 上的程序</a> · <a href="https://t.me/sims4moddoctor">频道</a> · <a href="https://t.me/sims4moddoctor_chat">社区</a><br>
+  Sims 4 Mod Doctor 是独立程序，与 Electronic Arts 无关。The Sims 是 Electronic Arts Inc. 的商标。
+</div></footer>
+</body>
+</html>
