@@ -54,7 +54,7 @@ else if(h.indexOf('t.me/')>=0)ym(114937918,'reachGoal','telegram');},true);
 <h1 id="t_h1"></h1>
 <p class="lead" id="t_lead"></p>
 <div class="refbox hide" id="refbox"></div>
-<p class="mut"><label><input type="checkbox" id="metrics"> <span id="metricsText"></span></label> <a href="/privacy/" aria-label="Privacy">ⓘ</a></p>
+<p class="mut"><span id="metricsText"></span> <a href="/privacy/" aria-label="Privacy">ⓘ</a></p>
 <div class="plans" id="plans"></div>
 <p class="mut" id="t_pay"></p>
 
@@ -203,58 +203,103 @@ function paint() {
 }
 const sel = $("#lang");
 sel.innerHTML = Object.entries(LANGS).map(([k, v]) => `<option value="${k}"${k === lang ? " selected" : ""}>${v}</option>`).join("");
-sel.onchange = () => { lang = sel.value; paint(); };
+sel.onchange = () => { lang = sel.value; paint(); metricsLabel(); };
 paint();
 fetch(API + "/").then(r => r.json()).then(d => { if (d && d.plans) { for (const k of ORDER) if (d.plans[k]) PRICES[k] = d.plans[k].usd; paint(); } }).catch(() => {});
 
-$("#metricsText").textContent = ({
-  ru:"Разрешить случайный ID браузера для подсчёта повторных попыток оплаты",
-  en:"Allow a random browser ID to count repeat checkout attempts",
-  pt:"Permitir um ID aleatório do navegador para contar tentativas repetidas de compra",
-  es:"Permitir un ID aleatorio del navegador para contar intentos de pago repetidos",
-  de:"Zufällige Browser-ID zum Zählen wiederholter Zahlungsversuche zulassen",
-  fr:"Autoriser un identifiant aléatoire du navigateur pour compter les tentatives de paiement répétées",
-  pl:"Zezwól na losowy identyfikator przeglądarki do liczenia ponownych prób płatności",
-  it:"Consenti un ID casuale del browser per contare i tentativi di pagamento ripetuti",
-  uk:"Дозволити випадковий ID браузера для підрахунку повторних спроб оплати",
-  zh:"允许使用随机浏览器 ID 统计重复付款尝试"
-})[lang];
-const metrics = $("#metrics");
-try { metrics.checked = !!localStorage.getItem("md_checkout"); } catch {}
-metrics.onchange = () => {
-  try {
-    if (metrics.checked) localStorage.setItem("md_checkout",crypto.randomUUID().replaceAll("-",""));
-    else localStorage.removeItem("md_checkout");
-  } catch { metrics.checked = false; }
-};
+function metricsLabel(){ $("#metricsText").textContent = ({"ru": "Корзина хранит счета в этом браузере до часа. По её случайному номеру мы считаем попытки оплаты, возврат на вкладку, показ и копирование ключа.", "en": "This browser keeps invoices in a cart for up to an hour. Its random ID links checkout attempts, tab returns, key display and copying.", "pt": "O carrinho guarda faturas neste navegador por até uma hora. Seu ID aleatório associa tentativas, retorno à aba, exibição e cópia da chave.", "es": "El carrito guarda facturas en este navegador hasta una hora. Su ID aleatorio vincula intentos, vuelta a la pestaña, visualización y copia de la clave.", "de": "Der Warenkorb speichert Rechnungen bis zu einer Stunde im Browser. Seine Zufalls-ID verknüpft Versuche, Rückkehr zum Tab, Anzeige und Kopieren des Schlüssels.", "fr": "Le panier garde les factures une heure maximum dans ce navigateur. Son identifiant aléatoire relie les tentatives, le retour à l’onglet, l’affichage et la copie de la clé.", "pl": "Koszyk przechowuje rachunki do godziny w przeglądarce. Losowy identyfikator łączy próby, powroty do karty, wyświetlenie i kopiowanie klucza.", "it": "Il carrello conserva le fatture nel browser fino a un’ora. Un ID casuale collega tentativi, ritorno alla scheda, visualizzazione e copia della chiave.", "uk": "Кошик зберігає рахунки в цьому браузері до години. За випадковим номером рахуємо спроби оплати, повернення на вкладку, показ і копіювання ключа.", "zh": "购物车在此浏览器中保留账单最多一小时。随机编号用于关联付款尝试、返回标签页、显示和复制密钥。"})[lang]; }
+metricsLabel();
+let memoryCart;
+window.addEventListener("storage",e=>{if(e.key==="md_cart_v2")memoryCart=null;});
+function getCart(){
+  let c=memoryCart;
+  try{c=JSON.parse(localStorage.getItem("md_cart_v2"))||c;}catch{}
+  if(!c||!/^[a-f0-9]{32}$/.test(c.id)||!(c.until>Date.now()&&c.until<=Date.now()+3600000)||!c.orders){
+    c={id:Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,"0")).join(""),until:Date.now()+3600000,orders:{}};
+    saveCart(c);
+  }
+  return c;
+}
+function saveCart(c){
+  memoryCart=c;
+  try{localStorage.setItem("md_cart_v2",JSON.stringify(c));}catch{}
+}
+function clearOrder(order){
+  if(memoryCart?.orders && Object.values(memoryCart.orders).some(o=>o.order===order))memoryCart=null;
+  try{
+    const c=JSON.parse(localStorage.getItem("md_cart_v2"));
+    if(c&&Object.values(c.orders).some(o=>o.order===order))localStorage.removeItem("md_cart_v2");
+    if(JSON.parse(localStorage.getItem("md_order"))?.order===order)localStorage.removeItem("md_order");
+    localStorage.removeItem("md_ref");
+  }catch{}
+}
+try{
+  localStorage.removeItem("md_checkout");
+  if(JSON.parse(localStorage.getItem("md_cart_v2"))?.until<=Date.now())localStorage.removeItem("md_cart_v2");
+  if(JSON.parse(localStorage.getItem("md_order"))?.t<=Date.now()-3600000)localStorage.removeItem("md_order");
+}catch{}
 function signal(d,event) {
   fetch(API+"/v1/handoff",{method:"POST",keepalive:true,headers:{"content-type":"application/json"},
     body:JSON.stringify({id:d.order,secret:d.secret,event})}).catch(()=>{});
 }
+let currentInvoice=null,departed=false,paidOrder=null;
+document.addEventListener("visibilitychange",()=>{
+  if(!document.hidden && paidOrder && $("#key").textContent)signal(paidOrder,"shown");
+  if(!currentInvoice)return;
+  if(document.hidden)departed=true;
+  else if(departed){signal(currentInvoice,"return");departed=false;}
+});
 function bindLink(d) {
   const a = $("#paylink");
   a.hidden = !["https://t.me/","https://app.cr.bot/","https://testnet-app.cr.bot/"].some(prefix=>String(d.pay_url).startsWith(prefix));
   if (a.hidden) return false;
   a.href = d.pay_url;
-  a.onclick = () => signal(d,"opened");
+  currentInvoice=d;departed=document.hidden;
+  signal(d,"ready");
+  a.onclick = () => signal(d,"manual");
   return true;
 }
 let buying = false;
 let poll = 0;
 async function buy(plan) {
   if (buying) return;
+  paidOrder=null;
   buying = true;
   let popup;
   try { popup = window.open("about:blank","_blank"); if (popup) popup.opener=null; } catch {}
   $("#err").textContent = ""; $("#done").classList.add("hide");
   try {
+    // Reopen an existing invoice only after confirming it is still pending.
+    const cart=getCart();
+    const slot=plan+"_"+ref;
+    const previous=cart.orders[slot];
+    if(!renew && previous?.plan===plan && previous.ref===ref && Date.now()-previous.t<3600000){
+      const {order,secret}=previous;
+      const check=await fetch(API+"/v1/order",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({id:order,secret})});
+      const status=await check.json();
+      if(status.ok && status.plan===plan && status.status==="paid"){watch(order,secret);return;}
+      if(status.ok && status.plan===plan && status.status==="pending" && status.pay_url){
+        try{localStorage.setItem("md_order",JSON.stringify(previous));}catch{}
+        const existing={order,secret,pay_url:status.pay_url};
+        $("#wait").classList.remove("hide");
+        signal(existing,"reopen");
+        if(bindLink(existing)&&popup&&!popup.closed){
+          popup.location.replace(existing.pay_url);popup=null;signal(existing,"opened");
+        }else signal(existing,"blocked");
+        watch(order,secret);return;
+      }
+      if(!status.ok && status.code!=="not_found")throw new Error(L.err);
+    }
     const payload = {plan,funnel_source:"site",...(renew ? {key:renew} : ref ? {ref} : {})};
-    try { if (metrics.checked) payload.funnel_id=localStorage.getItem("md_checkout"); } catch {}
+    payload.cart_id=cart.id;
     const r = await fetch(API + "/v1/buy", {method: "POST", headers: {"content-type": "application/json"}, body: JSON.stringify(payload)});
     const d = await r.json();
     if (!d.ok) throw new Error(d.error || L.err);
     if (ref && d.ref === false) { refOk = false; paint(); }          // сервер код не засчитал — не обещаем неделю
-    try { localStorage.setItem("md_order", JSON.stringify({order: d.order, secret: d.secret, pay_url:d.pay_url, t: Date.now()})); } catch (e) { /* без памяти */ }
+    const saved={order:d.order,secret:d.secret,pay_url:d.pay_url,plan:renew?null:plan,ref,t:Date.now()};
+    cart.orders[slot]=saved;
+    saveCart(cart);
+    try{localStorage.setItem("md_order",JSON.stringify(saved));}catch{}
     $("#wait").classList.remove("hide");
     let event="blocked";
     if (bindLink(d) && popup && !popup.closed) {
@@ -267,21 +312,28 @@ async function buy(plan) {
 }
 function watch(order, secret) {
   clearInterval(poll);
-  poll = setInterval(async () => {
+  let failed=0;
+  const timer = poll = setInterval(async () => {
     try {
       // секрет заказа — в теле запроса, а не в адресе
       let d = await (await fetch(`${API}/v1/order`, {method: "POST", headers: {"content-type": "application/json"}, body: JSON.stringify({id: order, secret})})).json();
       if (d && d.code === "not_found") d = await (await fetch(`${API}/v1/order?id=${encodeURIComponent(order)}&secret=${encodeURIComponent(secret)}`)).json();
+      if (poll!==timer) return;
+      if (!d.ok)throw Error("status");
+      failed=0;
       if (d.status === "paid") {
         clearInterval(poll); $("#wait").classList.add("hide"); $("#done").classList.remove("hide");
         $("#key").textContent = d.key || "";
+        currentInvoice=null;
+        paidOrder={order,secret};
+        if(d.key&&!document.hidden)signal(paidOrder,"shown");
         if (d.renewed) { $("#t_steps").innerHTML = "<li>" + L.renewed + "</li>"; }
-        try { localStorage.removeItem("md_order"); localStorage.removeItem("md_ref"); } catch (e) { /* пусть */ }
-      } else if (d.status === "expired") { clearInterval(poll); $("#wait").classList.add("hide"); $("#err").textContent = L.expired; }
-    } catch (e) { /* сеть моргнула — спросим ещё раз */ }
+        clearOrder(order);
+      } else if (d.status === "expired") { currentInvoice=null;clearInterval(poll); $("#wait").classList.add("hide"); $("#err").textContent = L.expired; }
+    } catch (e) { if(poll===timer && ++failed===2)signal({order,secret},"poll_error"); }
   }, 5000);
 }
-$("#copy").onclick = async () => { try { await navigator.clipboard.writeText($("#key").textContent); $("#copy").textContent = L.copied; } catch (e) { /* выдели вручную */ } };
+$("#copy").onclick = async () => { try { await navigator.clipboard.writeText($("#key").textContent); if(paidOrder)signal(paidOrder,"copied");$("#copy").textContent = L.copied; } catch (e) { /* выдели вручную */ } };
 // незаконченная покупка (страницу перезагрузили) — продолжаю ждать
 try { const o = JSON.parse(localStorage.getItem("md_order") || "null"); if (o && Date.now() - o.t < 3600e3) { $("#wait").classList.remove("hide"); bindLink(o); watch(o.order, o.secret); } } catch (e) { /* пусть */ }
 })();
