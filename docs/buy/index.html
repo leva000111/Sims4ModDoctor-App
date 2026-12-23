@@ -207,7 +207,7 @@ sel.onchange = () => { lang = sel.value; paint(); metricsLabel(); };
 paint();
 fetch(API + "/").then(r => r.json()).then(d => { if (d && d.plans) { for (const k of ORDER) if (d.plans[k]) PRICES[k] = d.plans[k].usd; paint(); } }).catch(() => {});
 
-function metricsLabel(){ $("#metricsText").textContent = ({"ru": "Корзина хранит счета в этом браузере до часа. По её случайному номеру мы считаем попытки оплаты, возврат на вкладку, показ и копирование ключа.", "en": "This browser keeps invoices in a cart for up to an hour. Its random ID links checkout attempts, tab returns, key display and copying.", "pt": "O carrinho guarda faturas neste navegador por até uma hora. Seu ID aleatório associa tentativas, retorno à aba, exibição e cópia da chave.", "es": "El carrito guarda facturas en este navegador hasta una hora. Su ID aleatorio vincula intentos, vuelta a la pestaña, visualización y copia de la clave.", "de": "Der Warenkorb speichert Rechnungen bis zu einer Stunde im Browser. Seine Zufalls-ID verknüpft Versuche, Rückkehr zum Tab, Anzeige und Kopieren des Schlüssels.", "fr": "Le panier garde les factures une heure maximum dans ce navigateur. Son identifiant aléatoire relie les tentatives, le retour à l’onglet, l’affichage et la copie de la clé.", "pl": "Koszyk przechowuje rachunki do godziny w przeglądarce. Losowy identyfikator łączy próby, powroty do karty, wyświetlenie i kopiowanie klucza.", "it": "Il carrello conserva le fatture nel browser fino a un’ora. Un ID casuale collega tentativi, ritorno alla scheda, visualizzazione e copia della chiave.", "uk": "Кошик зберігає рахунки в цьому браузері до години. За випадковим номером рахуємо спроби оплати, повернення на вкладку, показ і копіювання ключа.", "zh": "购物车在此浏览器中保留账单最多一小时。随机编号用于关联付款尝试、返回标签页、显示和复制密钥。"})[lang]; }
+function metricsLabel(){ $("#metricsText").textContent = ({"ru": "Корзина хранит счета в этом браузере до часа. Номер последнего неоплаченного заказа остаётся в браузере, пока сервер не ответит, оплачен ли он. По её случайному номеру мы считаем попытки оплаты, возврат на вкладку, показ и копирование ключа.", "en": "This browser keeps invoices in a cart for up to an hour. The number of the last unpaid order stays in the browser until the server confirms whether it was paid. Its random ID links checkout attempts, tab returns, key display and copying.", "pt": "O carrinho guarda faturas neste navegador por até uma hora. O número do último pedido não pago fica no navegador até o servidor responder se ele foi pago. Seu ID aleatório associa tentativas, retorno à aba, exibição e cópia da chave.", "es": "El carrito guarda facturas en este navegador hasta una hora. El número del último pedido sin pagar queda en el navegador hasta que el servidor responda si se pagó. Su ID aleatorio vincula intentos, vuelta a la pestaña, visualización y copia de la clave.", "de": "Der Warenkorb speichert Rechnungen bis zu einer Stunde im Browser. Die Nummer der letzten unbezahlten Bestellung bleibt im Browser, bis der Server antwortet, ob sie bezahlt wurde. Seine Zufalls-ID verknüpft Versuche, Rückkehr zum Tab, Anzeige und Kopieren des Schlüssels.", "fr": "Le panier garde les factures une heure maximum dans ce navigateur. Le numéro de la dernière commande non payée reste dans le navigateur jusqu’à ce que le serveur réponde si elle a été payée. Son identifiant aléatoire relie les tentatives, le retour à l’onglet, l’affichage et la copie de la clé.", "pl": "Koszyk przechowuje rachunki do godziny w przeglądarce. Numer ostatniego nieopłaconego zamówienia zostaje w przeglądarce, dopóki serwer nie odpowie, czy je opłacono. Losowy identyfikator łączy próby, powroty do karty, wyświetlenie i kopiowanie klucza.", "it": "Il carrello conserva le fatture nel browser fino a un’ora. Il numero dell’ultimo ordine non pagato resta nel browser finché il server non risponde se è stato pagato. Un ID casuale collega tentativi, ritorno alla scheda, visualizzazione e copia della chiave.", "uk": "Кошик зберігає рахунки в цьому браузері до години. Номер останнього неоплаченого замовлення лишається в браузері, доки сервер не відповість, чи його оплачено. За випадковим номером рахуємо спроби оплати, повернення на вкладку, показ і копіювання ключа.", "zh": "购物车在此浏览器中保留账单最多一小时。最后一个未付款订单的编号会保留在浏览器中，直到服务器确认是否已付款。随机编号用于关联付款尝试、返回标签页、显示和复制密钥。"})[lang]; }
 metricsLabel();
 let memoryCart;
 window.addEventListener("storage",e=>{if(e.key==="md_cart_v2")memoryCart=null;});
@@ -236,8 +236,8 @@ function clearOrder(order){
 try{
   localStorage.removeItem("md_checkout");
   if(JSON.parse(localStorage.getItem("md_cart_v2"))?.until<=Date.now())localStorage.removeItem("md_cart_v2");
-  if(JSON.parse(localStorage.getItem("md_order"))?.t<=Date.now()-3600000)localStorage.removeItem("md_order");
 }catch{}
+function forgetOrder(order){try{if(JSON.parse(localStorage.getItem("md_order"))?.order===order)localStorage.removeItem("md_order");}catch{}}
 function signal(d,event) {
   fetch(API+"/v1/handoff",{method:"POST",keepalive:true,headers:{"content-type":"application/json"},
     body:JSON.stringify({id:d.order,secret:d.secret,event})}).catch(()=>{});
@@ -310,15 +310,17 @@ async function buy(plan) {
   } catch (e) { $("#err").textContent = e.message || L.err; }
   finally { buying=false; if (popup) popup.close(); }
 }
-function watch(order, secret) {
+// old — счёт давно закрыт, но его могли оплатить: спрашиваем сразу и потом раз в минуту, молча, пока сервер не ответит
+function watch(order, secret, old) {
   clearInterval(poll);
   let failed=0;
-  const timer = poll = setInterval(async () => {
+  const check = async () => {
     try {
       // секрет заказа — в теле запроса, а не в адресе
       let d = await (await fetch(`${API}/v1/order`, {method: "POST", headers: {"content-type": "application/json"}, body: JSON.stringify({id: order, secret})})).json();
       if (d && d.code === "not_found") d = await (await fetch(`${API}/v1/order?id=${encodeURIComponent(order)}&secret=${encodeURIComponent(secret)}`)).json();
       if (poll!==timer) return;
+      if (old && d.code === "bad_order") { clearInterval(poll); forgetOrder(order); return; }
       if (!d.ok)throw Error("status");
       failed=0;
       if (d.status === "paid") {
@@ -329,13 +331,15 @@ function watch(order, secret) {
         if(d.key&&!document.hidden)signal(paidOrder,"shown");
         if (d.renewed) { $("#t_steps").innerHTML = "<li>" + L.renewed + "</li>"; }
         clearOrder(order);
-      } else if (d.status === "expired") { currentInvoice=null;clearInterval(poll); $("#wait").classList.add("hide"); $("#err").textContent = L.expired; }
+      } else if (d.status === "expired") { currentInvoice=null;clearInterval(poll); forgetOrder(order); $("#wait").classList.add("hide"); if (!old) $("#err").textContent = L.expired; }
     } catch (e) { if(poll===timer && ++failed===2)signal({order,secret},"poll_error"); }
-  }, 5000);
+  };
+  const timer = poll = setInterval(check, old ? 60000 : 5000);
+  if (old) check();
 }
 $("#copy").onclick = async () => { try { await navigator.clipboard.writeText($("#key").textContent); if(paidOrder)signal(paidOrder,"copied");$("#copy").textContent = L.copied; } catch (e) { /* выдели вручную */ } };
 // незаконченная покупка (страницу перезагрузили) — продолжаю ждать
-try { const o = JSON.parse(localStorage.getItem("md_order") || "null"); if (o && Date.now() - o.t < 3600e3) { $("#wait").classList.remove("hide"); bindLink(o); watch(o.order, o.secret); } } catch (e) { /* пусть */ }
+try { const o = JSON.parse(localStorage.getItem("md_order") || "null"); if (o && Date.now() - o.t < 3600e3) { $("#wait").classList.remove("hide"); bindLink(o); watch(o.order, o.secret); } else if (o) watch(o.order, o.secret, true); } catch (e) { /* пусть */ }
 })();
 </script>
 </body>
