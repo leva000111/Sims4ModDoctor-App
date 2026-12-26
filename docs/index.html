@@ -163,7 +163,8 @@ h2{font-size:clamp(28px,3.6vw,42px);margin:0 0 10px;font-weight:900;text-align:c
 .term{background:var(--bg2);border-radius:16px;padding:12px 8px;text-align:center}
 .term{grid-column:span 2}.term:nth-child(n+4){grid-column:span 3}
 .term b{display:block;font-size:22px}.term span{font-size:13px;color:var(--ink2)}
-.term.best{background:linear-gradient(135deg,var(--pink),var(--violet));color:#fff}.term.best span{color:#ffe6f3}
+a.term{display:block;color:inherit;text-decoration:none;transition:transform .15s,box-shadow .15s}a.term:hover,a.term:focus-visible{transform:translateY(-2px);box-shadow:0 0 0 2px var(--violet)}
+.term.best{background:linear-gradient(135deg,var(--pink),var(--violet))}a.term.best{color:#fff}.term.best span{color:#ffe6f3}
 @media (max-width:860px){.prices{grid-template-columns:1fr}.terms{grid-template-columns:1fr 1fr}.term:nth-child(n){grid-column:auto}.term:last-child{grid-column:1/-1}}
 
 /* FAQ */
@@ -343,11 +344,11 @@ else if(h.indexOf('t.me/')>=0)ym(114937918,'reachGoal','telegram');},true);
     <div class="plan pro">
       <h3>💎 PRO-версия</h3><div class="note">всё из бесплатной — и вся автоматика</div>
       <div class="terms">
-        <div class="term"><span>1 неделя</span><b>150 ⭐</b></div>
-        <div class="term"><span>1 месяц</span><b>350 ⭐</b></div>
-        <div class="term"><span>3 месяца</span><b>1000 ⭐</b></div>
-        <div class="term"><span>1 год</span><b>2500 ⭐</b></div>
-        <div class="term best"><span>навсегда</span><b>5000 ⭐</b></div>
+        <a class="term" href="/buy/?lang=ru&amp;plan=week"><span>1 неделя</span><b>150 ⭐</b></a>
+        <a class="term" href="/buy/?lang=ru&amp;plan=month"><span>1 месяц</span><b>350 ⭐</b></a>
+        <a class="term" href="/buy/?lang=ru&amp;plan=quarter"><span>3 месяца</span><b>750 ⭐</b></a>
+        <a class="term" href="/buy/?lang=ru&amp;plan=year"><span>1 год</span><b>2500 ⭐</b></a>
+        <a class="term best" href="/buy/?lang=ru&amp;plan=lifetime"><span>навсегда</span><b>5000 ⭐</b></a>
       </div>
       <ul><li>Автопоиск 50/50 и автопочинка</li><li>«День патча» и «Новые моды» с проверкой в игре</li><li>Переводы и машинный перевод на русский</li><li>«Мой CC», «Дома и семьи», наборы модов</li><li>Сторож, ускорение загрузки</li><li>Осмотр сборки, обновления модов, «Найти в игре»</li></ul>
       <p class="note" style="margin-top:14px">Купить можно на <a href="/buy/?lang=ru">странице покупки</a>: звёздами Telegram или криптой. Ключ придёт сам, сразу после оплаты. В самой программе пока доступна только крипта.</p>

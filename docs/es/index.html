@@ -151,7 +151,8 @@ h2{font-size:clamp(28px,3.6vw,42px);margin:0 0 10px;font-weight:900;text-align:c
 .term{background:var(--bg2);border-radius:16px;padding:12px 8px;text-align:center}
 .term{grid-column:span 2}.term:nth-child(n+4){grid-column:span 3}
 .term b{display:block;font-size:22px}.term span{font-size:13px;color:var(--ink2)}
-.term.best{background:linear-gradient(135deg,var(--pink),var(--violet));color:#fff}.term.best span{color:#ffe6f3}
+a.term{display:block;color:inherit;text-decoration:none;transition:transform .15s,box-shadow .15s}a.term:hover,a.term:focus-visible{transform:translateY(-2px);box-shadow:0 0 0 2px var(--violet)}
+.term.best{background:linear-gradient(135deg,var(--pink),var(--violet))}a.term.best{color:#fff}.term.best span{color:#ffe6f3}
 @media (max-width:860px){.prices{grid-template-columns:1fr}.terms{grid-template-columns:1fr 1fr}.term:nth-child(n){grid-column:auto}.term:last-child{grid-column:1/-1}}
 
 /* FAQ */
@@ -323,11 +324,11 @@ else if(h.indexOf('t.me/')>=0)ym(114937918,'reachGoal','telegram');},true);
     <div class="plan pro">
       <h3>💎 Versión PRO</h3><div class="note">todo lo de la gratuita, más toda la automatización</div>
       <div class="terms">
-        <div class="term"><span>1 semana</span><b>150 ⭐</b></div>
-        <div class="term"><span>1 mes</span><b>350 ⭐</b></div>
-        <div class="term"><span>3 meses</span><b>1000 ⭐</b></div>
-        <div class="term"><span>1 año</span><b>2500 ⭐</b></div>
-        <div class="term best"><span>para siempre</span><b>5000 ⭐</b></div>
+        <a class="term" href="/buy/?lang=es&amp;plan=week"><span>1 semana</span><b>150 ⭐</b></a>
+        <a class="term" href="/buy/?lang=es&amp;plan=month"><span>1 mes</span><b>350 ⭐</b></a>
+        <a class="term" href="/buy/?lang=es&amp;plan=quarter"><span>3 meses</span><b>750 ⭐</b></a>
+        <a class="term" href="/buy/?lang=es&amp;plan=year"><span>1 año</span><b>2500 ⭐</b></a>
+        <a class="term best" href="/buy/?lang=es&amp;plan=lifetime"><span>para siempre</span><b>5000 ⭐</b></a>
       </div>
       <ul><li>Búsqueda 50/50 automática y reparación automática</li><li>«Día del parche» y «Mods nuevos» con prueba en el juego</li><li>Traducciones y traducción automática al ruso</li><li>«Mi CC», «Casas y hogares», conjuntos de mods</li><li>Vigilante, carga más rápida</li><li>Revisión de la colección, actualizaciones de mods, «Buscar en el juego»</li></ul>
       <p class="note" style="margin-top:14px">Cómprala en la <a href="/buy/?lang=es">página de compra</a> con Estrellas de Telegram o cripto. La clave llega sola, justo después del pago. Dentro del programa, por ahora, solo cripto.</p>

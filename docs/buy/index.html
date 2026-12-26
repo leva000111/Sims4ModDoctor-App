@@ -203,8 +203,10 @@ if (ref) fetch(API + "/v1/ref/check?code=" + encodeURIComponent(ref)).then(r => 
   if (d && d.ok && !d.known) { try { localStorage.removeItem("md_ref"); } catch (e) { /* пусть */ } }
   paint();
 }).catch(() => {});
-let L = T[lang], PRICES = {week: 150, month: 350, quarter: 1000, year: 2500, lifetime: 5000}, starsOn = true, chosen = null;
+let L = T[lang], PRICES = {week: 150, month: 350, quarter: 750, year: 2500, lifetime: 5000}, starsOn = true;
 const ORDER = ["week", "month", "quarter", "year", "lifetime"];
+// плитки на главной ведут сюда с выбранным сроком: ?plan=month
+let chosen = ORDER.includes(q.get("plan")) ? q.get("plan") : null;
 
 function paint() {
   L = T[lang]; document.documentElement.lang = lang;
@@ -227,6 +229,7 @@ const sel = $("#lang");
 sel.innerHTML = Object.entries(LANGS).map(([k, v]) => `<option value="${k}"${k === lang ? " selected" : ""}>${v}</option>`).join("");
 sel.onchange = () => { lang = sel.value; paint(); metricsLabel(); };
 paint();
+if (chosen) $("#method").scrollIntoView({block: "nearest"});
 fetch(API + "/").then(r => r.json()).then(d => { if (d && d.ok) { starsOn = !!d.stars; for (const k of ORDER) if (d.stars && d.stars[k]) PRICES[k] = d.stars[k]; paint(); } }).catch(() => {});
 
 function metricsLabel(){ $("#metricsText").textContent = ({"ru": "Корзина хранит счета в этом браузере до часа. Номер последнего неоплаченного заказа остаётся в браузере, пока сервер не ответит, оплачен ли он. По её случайному номеру мы считаем попытки оплаты, возврат на вкладку, показ и копирование ключа.", "en": "This browser keeps invoices in a cart for up to an hour. The number of the last unpaid order stays in the browser until the server confirms whether it was paid. Its random ID links checkout attempts, tab returns, key display and copying.", "pt": "O carrinho guarda faturas neste navegador por até uma hora. O número do último pedido não pago fica no navegador até o servidor responder se ele foi pago. Seu ID aleatório associa tentativas, retorno à aba, exibição e cópia da chave.", "es": "El carrito guarda facturas en este navegador hasta una hora. El número del último pedido sin pagar queda en el navegador hasta que el servidor responda si se pagó. Su ID aleatorio vincula intentos, vuelta a la pestaña, visualización y copia de la clave.", "de": "Der Warenkorb speichert Rechnungen bis zu einer Stunde im Browser. Die Nummer der letzten unbezahlten Bestellung bleibt im Browser, bis der Server antwortet, ob sie bezahlt wurde. Seine Zufalls-ID verknüpft Versuche, Rückkehr zum Tab, Anzeige und Kopieren des Schlüssels.", "fr": "Le panier garde les factures une heure maximum dans ce navigateur. Le numéro de la dernière commande non payée reste dans le navigateur jusqu’à ce que le serveur réponde si elle a été payée. Son identifiant aléatoire relie les tentatives, le retour à l’onglet, l’affichage et la copie de la clé.", "pl": "Koszyk przechowuje rachunki do godziny w przeglądarce. Numer ostatniego nieopłaconego zamówienia zostaje w przeglądarce, dopóki serwer nie odpowie, czy je opłacono. Losowy identyfikator łączy próby, powroty do karty, wyświetlenie i kopiowanie klucza.", "it": "Il carrello conserva le fatture nel browser fino a un’ora. Il numero dell’ultimo ordine non pagato resta nel browser finché il server non risponde se è stato pagato. Un ID casuale collega tentativi, ritorno alla scheda, visualizzazione e copia della chiave.", "uk": "Кошик зберігає рахунки в цьому браузері до години. Номер останнього неоплаченого замовлення лишається в браузері, доки сервер не відповість, чи його оплачено. За випадковим номером рахуємо спроби оплати, повернення на вкладку, показ і копіювання ключа.", "zh": "购物车在此浏览器中保留账单最多一小时。最后一个未付款订单的编号会保留在浏览器中，直到服务器确认是否已付款。随机编号用于关联付款尝试、返回标签页、显示和复制密钥。"})[lang]; }

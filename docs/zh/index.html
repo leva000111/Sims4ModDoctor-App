@@ -151,7 +151,8 @@ h2{font-size:clamp(28px,3.6vw,42px);margin:0 0 10px;font-weight:900;text-align:c
 .term{background:var(--bg2);border-radius:16px;padding:12px 8px;text-align:center}
 .term{grid-column:span 2}.term:nth-child(n+4){grid-column:span 3}
 .term b{display:block;font-size:22px}.term span{font-size:13px;color:var(--ink2)}
-.term.best{background:linear-gradient(135deg,var(--pink),var(--violet));color:#fff}.term.best span{color:#ffe6f3}
+a.term{display:block;color:inherit;text-decoration:none;transition:transform .15s,box-shadow .15s}a.term:hover,a.term:focus-visible{transform:translateY(-2px);box-shadow:0 0 0 2px var(--violet)}
+.term.best{background:linear-gradient(135deg,var(--pink),var(--violet))}a.term.best{color:#fff}.term.best span{color:#ffe6f3}
 @media (max-width:860px){.prices{grid-template-columns:1fr}.terms{grid-template-columns:1fr 1fr}.term:nth-child(n){grid-column:auto}.term:last-child{grid-column:1/-1}}
 
 /* FAQ */
@@ -323,11 +324,11 @@ else if(h.indexOf('t.me/')>=0)ym(114937918,'reachGoal','telegram');},true);
     <div class="plan pro">
       <h3>💎 PRO 版</h3><div class="note">包含免费版的全部功能，外加所有自动化功能</div>
       <div class="terms">
-        <div class="term"><span>1 周</span><b>150 ⭐</b></div>
-        <div class="term"><span>1 个月</span><b>350 ⭐</b></div>
-        <div class="term"><span>3 个月</span><b>1000 ⭐</b></div>
-        <div class="term"><span>1 年</span><b>2500 ⭐</b></div>
-        <div class="term best"><span>终身</span><b>5000 ⭐</b></div>
+        <a class="term" href="/buy/?lang=zh&amp;plan=week"><span>1 周</span><b>150 ⭐</b></a>
+        <a class="term" href="/buy/?lang=zh&amp;plan=month"><span>1 个月</span><b>350 ⭐</b></a>
+        <a class="term" href="/buy/?lang=zh&amp;plan=quarter"><span>3 个月</span><b>750 ⭐</b></a>
+        <a class="term" href="/buy/?lang=zh&amp;plan=year"><span>1 年</span><b>2500 ⭐</b></a>
+        <a class="term best" href="/buy/?lang=zh&amp;plan=lifetime"><span>终身</span><b>5000 ⭐</b></a>
       </div>
       <ul><li>自动 50/50 排查与自动修复</li><li>补丁日与新模组，可在游戏中测试</li><li>翻译，包括机器翻译成俄语</li><li>我的 CC、家园与家庭、模组组合</li><li>守护、加速加载</li><li>合集检查、模组更新、在游戏中查找</li></ul>
       <p class="note" style="margin-top:14px">可在<a href="/buy/?lang=zh">购买页面</a>用 Telegram 星星或加密货币购买。付款后密钥会自动发送。程序内目前仅支持加密货币。</p>
