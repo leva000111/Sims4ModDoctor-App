@@ -57,6 +57,7 @@ else if(h.indexOf('t.me/')>=0)ym(114937918,'reachGoal','telegram');},true);
 <div class="refbox hide" id="refbox"></div>
 <p class="mut"><span id="metricsText"></span> <a href="/privacy/" aria-label="Privacy">ⓘ</a></p>
 <div class="plans" id="plans"></div>
+<p><button class="btn sec" id="otherBtn"></button></p>
 <p class="mut" id="t_pay"></p>
 
 <div class="card hide" id="method">
@@ -87,6 +88,7 @@ const T = {
     week: "1 неделя", month: "1 месяц", quarter: "3 месяца", year: "1 год", lifetime: "Навсегда", best: "выгодно", renew: "Продление ключа",
     pay: "Цены указаны в звёздах Telegram. Заплатить можно звёздами или криптой: выбери тариф, потом способ. Ключ появится на этой странице сам, сразу после оплаты.",
     starTip: "💡 Нет звёзд? В официальном @PremiumBot они обычно дешевле, чем в приложении на телефоне. Если оплата там не прошла, купи звёзды в самом Telegram на телефоне.",
+    otherWays: "Другие способы оплаты",
     payOther: "Оплата — через @CryptoBot в Telegram (USDT, TON, BTC и другие монеты). Нет крипты — купи USDT за местные деньги прямо в боте (раздел P2P). Ключ появится на этой странице сам, сразу после оплаты.",
     how: "Как хочешь оплатить?", stars: "Звёздами Telegram", crypto: "Криптой (@CryptoBot)", payNote: "Звёзды продаются в самом Telegram. Сумму в крипте покажет счёт в @CryptoBot (USDT, TON, BTC и другие монеты).",
     wait: "Жду оплату…", wait2: "Оплати счёт в Telegram и не закрывай эту страницу: ключ появится здесь.", open: "Открыть счёт ещё раз",
@@ -98,6 +100,7 @@ const T = {
     week: "1 week", month: "1 month", quarter: "3 months", year: "1 year", lifetime: "Lifetime", best: "best value", renew: "Key renewal",
     pay: "Prices are in Telegram Stars. You can pay with Stars or crypto: pick a plan, then a payment method. Your key appears on this page automatically right after payment.",
     starTip: "💡 No Stars yet? They are usually cheaper in the official @PremiumBot than in the phone app. If the payment there doesn't go through, buy Stars in Telegram itself on your phone.",
+    otherWays: "Other payment methods",
     payOther: "Payment goes through @CryptoBot in Telegram (USDT, TON, BTC and other coins). No crypto? Buy USDT with your local money right in the bot (P2P section). Your key appears on this page automatically right after payment.",
     how: "How would you like to pay?", stars: "Telegram Stars", crypto: "Crypto (@CryptoBot)", payNote: "Stars are sold in Telegram itself. The invoice in @CryptoBot shows the amount in crypto (USDT, TON, BTC and other coins).",
     wait: "Waiting for payment…", wait2: "Pay the invoice in Telegram and keep this page open: your key will appear here.", open: "Open the invoice again",
@@ -109,6 +112,7 @@ const T = {
     week: "1 semana", month: "1 mês", quarter: "3 meses", year: "1 ano", lifetime: "Para sempre", best: "melhor valor", renew: "Renovação da chave",
     pay: "Os preços estão em Estrelas do Telegram. Você pode pagar com Estrelas ou cripto: escolha o plano e depois a forma de pagamento. A chave aparece nesta página sozinha, logo após o pagamento.",
     starTip: "💡 Não tem estrelas? No @PremiumBot oficial elas costumam ser mais baratas do que no app do celular. Se o pagamento não passar por lá, compre as estrelas no próprio Telegram, no celular.",
+    otherWays: "Outras formas de pagamento",
     payOther: "O pagamento é feito pelo @CryptoBot no Telegram (USDT, TON, BTC e outras moedas). Sem cripto? Compre USDT com dinheiro local no próprio bot (seção P2P). A chave aparece nesta página sozinha, logo após o pagamento.",
     how: "Como você quer pagar?", stars: "Estrelas do Telegram", crypto: "Cripto (@CryptoBot)", payNote: "As estrelas são vendidas no próprio Telegram. O valor em cripto aparece na fatura do @CryptoBot (USDT, TON, BTC e outras moedas).",
     wait: "Aguardando o pagamento…", wait2: "Pague a fatura no Telegram e não feche esta página: a chave vai aparecer aqui.", open: "Abrir a fatura de novo",
@@ -120,6 +124,7 @@ const T = {
     week: "1 semana", month: "1 mes", quarter: "3 meses", year: "1 año", lifetime: "Para siempre", best: "mejor precio", renew: "Renovación de la clave",
     pay: "Los precios están en Estrellas de Telegram. Puedes pagar con Estrellas o cripto: elige un plan y luego la forma de pago. La clave aparece en esta página sola, justo después del pago.",
     starTip: "💡 ¿No tienes estrellas? En el @PremiumBot oficial suelen ser más baratas que en la app del móvil. Si el pago no se completa allí, compra las estrellas en el propio Telegram desde el móvil.",
+    otherWays: "Otras formas de pago",
     payOther: "El pago se hace con @CryptoBot en Telegram (USDT, TON, BTC y otras monedas). ¿Sin cripto? Compra USDT con tu moneda local en el propio bot (sección P2P). La clave aparece en esta página sola, justo después del pago.",
     how: "¿Cómo quieres pagar?", stars: "Estrellas de Telegram", crypto: "Cripto (@CryptoBot)", payNote: "Las estrellas se venden en el propio Telegram. El importe en cripto aparece en la factura de @CryptoBot (USDT, TON, BTC y otras monedas).",
     wait: "Esperando el pago…", wait2: "Paga la factura en Telegram y no cierres esta página: la clave aparecerá aquí.", open: "Abrir la factura otra vez",
@@ -131,6 +136,7 @@ const T = {
     week: "1 Woche", month: "1 Monat", quarter: "3 Monate", year: "1 Jahr", lifetime: "Für immer", best: "am günstigsten", renew: "Schlüssel verlängern",
     pay: "Die Preise sind in Telegram-Sternen angegeben. Du kannst mit Sternen oder Krypto bezahlen: Wähl erst den Tarif, dann die Zahlungsart. Dein Schlüssel erscheint nach der Zahlung automatisch auf dieser Seite.",
     starTip: "💡 Keine Sterne? Im offiziellen @PremiumBot sind sie meist günstiger als in der Handy-App. Klappt die Zahlung dort nicht, kauf die Sterne direkt in Telegram auf dem Handy.",
+    otherWays: "Andere Zahlungsarten",
     payOther: "Bezahlt wird über @CryptoBot in Telegram (USDT, TON, BTC und andere Coins). Keine Krypto? Kauf USDT mit deiner Landeswährung direkt im Bot (Bereich P2P). Dein Schlüssel erscheint nach der Zahlung automatisch auf dieser Seite.",
     how: "Wie möchtest du bezahlen?", stars: "Telegram-Sterne", crypto: "Krypto (@CryptoBot)", payNote: "Sterne gibt es direkt in Telegram zu kaufen. Den Betrag in Krypto zeigt die Rechnung in @CryptoBot (USDT, TON, BTC und andere Coins).",
     wait: "Warte auf die Zahlung…", wait2: "Bezahl die Rechnung in Telegram und lass diese Seite offen: Der Schlüssel erscheint hier.", open: "Rechnung erneut öffnen",
@@ -142,6 +148,7 @@ const T = {
     week: "1 semaine", month: "1 mois", quarter: "3 mois", year: "1 an", lifetime: "À vie", best: "meilleur prix", renew: "Prolongation de la clé",
     pay: "Les prix sont en Étoiles Telegram. Tu peux payer en Étoiles ou en crypto : choisis une offre, puis le moyen de paiement. Ta clé apparaît toute seule sur cette page juste après le paiement.",
     starTip: "💡 Pas d'étoiles ? Elles sont généralement moins chères dans le @PremiumBot officiel que dans l'appli mobile. Si le paiement n'y passe pas, achète les étoiles directement dans Telegram sur ton téléphone.",
+    otherWays: "Autres moyens de paiement",
     payOther: "Le paiement passe par @CryptoBot dans Telegram (USDT, TON, BTC et d'autres cryptos). Pas de crypto ? Achète des USDT avec ta monnaie locale directement dans le bot (section P2P). Ta clé apparaît toute seule sur cette page juste après le paiement.",
     how: "Comment veux-tu payer ?", stars: "Étoiles Telegram", crypto: "Crypto (@CryptoBot)", payNote: "Les étoiles se vendent dans Telegram même. Le montant en crypto s'affiche sur la facture de @CryptoBot (USDT, TON, BTC et d'autres cryptos).",
     wait: "En attente du paiement…", wait2: "Paie la facture dans Telegram et garde cette page ouverte : ta clé apparaîtra ici.", open: "Rouvrir la facture",
@@ -153,6 +160,7 @@ const T = {
     week: "1 tydzień", month: "1 miesiąc", quarter: "3 miesiące", year: "1 rok", lifetime: "Na zawsze", best: "najkorzystniej", renew: "Przedłużenie klucza",
     pay: "Ceny są w gwiazdkach Telegrama. Możesz zapłacić gwiazdkami lub kryptowalutą: wybierz plan, a potem sposób płatności. Klucz pojawi się na tej stronie sam, zaraz po płatności.",
     starTip: "💡 Nie masz gwiazdek? W oficjalnym @PremiumBot są zwykle tańsze niż w aplikacji na telefonie. Jeśli płatność tam nie przejdzie, kup gwiazdki w samym Telegramie na telefonie.",
+    otherWays: "Inne metody płatności",
     payOther: "Płatność przez @CryptoBot w Telegramie (USDT, TON, BTC i inne monety). Nie masz krypto? Kup USDT za lokalną walutę prosto w bocie (sekcja P2P). Klucz pojawi się na tej stronie sam, zaraz po płatności.",
     how: "Jak chcesz zapłacić?", stars: "Gwiazdki Telegrama", crypto: "Krypto (@CryptoBot)", payNote: "Gwiazdki kupisz w samym Telegramie. Kwotę w krypto pokaże rachunek w @CryptoBot (USDT, TON, BTC i inne monety).",
     wait: "Czekam na płatność…", wait2: "Opłać rachunek w Telegramie i nie zamykaj tej strony: klucz pojawi się tutaj.", open: "Otwórz rachunek ponownie",
@@ -164,6 +172,7 @@ const T = {
     week: "1 settimana", month: "1 mese", quarter: "3 mesi", year: "1 anno", lifetime: "Per sempre", best: "più conveniente", renew: "Rinnovo della chiave",
     pay: "I prezzi sono in Stelle di Telegram. Puoi pagare con le Stelle o in cripto: scegli il piano, poi il metodo. La chiave compare da sola su questa pagina subito dopo il pagamento.",
     starTip: "💡 Non hai stelle? Nel @PremiumBot ufficiale di solito costano meno che nell'app sul telefono. Se lì il pagamento non va a buon fine, compra le stelle direttamente in Telegram dal telefono.",
+    otherWays: "Altri metodi di pagamento",
     payOther: "Il pagamento avviene tramite @CryptoBot su Telegram (USDT, TON, BTC e altre monete). Niente cripto? Compra USDT con la tua valuta direttamente nel bot (sezione P2P). La chiave compare da sola su questa pagina subito dopo il pagamento.",
     how: "Come vuoi pagare?", stars: "Stelle di Telegram", crypto: "Cripto (@CryptoBot)", payNote: "Le stelle si comprano in Telegram stesso. L'importo in cripto è indicato nella fattura di @CryptoBot (USDT, TON, BTC e altre monete).",
     wait: "In attesa del pagamento…", wait2: "Paga la fattura in Telegram e non chiudere questa pagina: la chiave comparirà qui.", open: "Riapri la fattura",
@@ -175,6 +184,7 @@ const T = {
     week: "1 тиждень", month: "1 місяць", quarter: "3 місяці", year: "1 рік", lifetime: "Назавжди", best: "вигідно", renew: "Продовження ключа",
     pay: "Ціни вказано в зірках Telegram. Заплатити можна зірками або криптою: обери тариф, потім спосіб. Ключ з'явиться на цій сторінці сам, одразу після оплати.",
     starTip: "💡 Немає зірок? В офіційному @PremiumBot вони зазвичай дешевші, ніж у застосунку на телефоні. Якщо оплата там не пройшла, купи зірки в самому Telegram на телефоні.",
+    otherWays: "Інші способи оплати",
     payOther: "Оплата — через @CryptoBot у Telegram (USDT, TON, BTC та інші монети). Немає крипти — купи USDT за гривні прямо в боті (розділ P2P). Ключ з'явиться на цій сторінці сам, одразу після оплати.",
     how: "Як хочеш оплатити?", stars: "Зірками Telegram", crypto: "Криптою (@CryptoBot)", payNote: "Зірки продаються в самому Telegram. Суму в крипті покаже рахунок у @CryptoBot (USDT, TON, BTC та інші монети).",
     wait: "Чекаю на оплату…", wait2: "Оплати рахунок у Telegram і не закривай цю сторінку: ключ з'явиться тут.", open: "Відкрити рахунок ще раз",
@@ -186,6 +196,7 @@ const T = {
     week: "1 周", month: "1 个月", quarter: "3 个月", year: "1 年", lifetime: "永久", best: "超值", renew: "密钥续期",
     pay: "价格以 Telegram 星星计。可用星星或加密货币付款：先选择套餐，再选择付款方式。付款后，密钥会自动显示在本页面。",
     starTip: "💡 没有星星？在官方 @PremiumBot 购买通常比手机应用内便宜。如果在那里付款失败，请在手机上的 Telegram 内直接购买星星。",
+    otherWays: "其他付款方式",
     payOther: "通过 Telegram 中的 @CryptoBot 付款（USDT、TON、BTC 等币种）。没有加密货币？可以直接在机器人里用本地货币购买 USDT（P2P 板块）。付款后，密钥会自动显示在本页面。",
     how: "你想如何付款？", stars: "Telegram 星星", crypto: "加密货币（@CryptoBot）", payNote: "星星可在 Telegram 内购买。加密货币金额会显示在 @CryptoBot 的账单中（USDT、TON、BTC 等币种）。",
     wait: "等待付款中…", wait2: "请在 Telegram 中支付账单，不要关闭本页面，密钥会显示在这里。", open: "重新打开账单",
@@ -202,8 +213,8 @@ if (!T[lang]) { const b = String(navigator.language || "").toLowerCase().split("
 // ключ для продления приходит после «#» (новые версии программы; прежние — в ?renew=): сразу убираем его из адреса,
 // чтобы он не остался в истории браузера и не ушёл со ссылкой «поделиться»
 const hq = new URLSearchParams(location.hash.slice(1));
-// ?pay=other — кнопка «Другие способы оплаты» в боте: цены сразу в долларах, выбор срока сразу создаёт счёт в @CryptoBot
-const other = q.get("pay") === "other";
+// ?pay=other — кнопка «Другие способы оплаты» в боте и на главной (на этой странице она переключает вид, ключ продления остаётся): цены сразу в долларах, выбор срока сразу создаёт счёт в @CryptoBot
+let other = q.get("pay") === "other";
 const renew = (hq.get("renew") || q.get("renew") || "").trim();
 if (renew) { try { history.replaceState(null, "", location.pathname + "?lang=" + encodeURIComponent(lang) + (other ? "&pay=other" : "")); } catch (e) { /* старый браузер */ } }
 // приглашение друга: ?ref=КОД (или код, запомненный при прошлом заходе, — 30 дней). Продление по ссылке не считается
@@ -243,12 +254,18 @@ function paint() {
     `<button class="plan${id === "lifetime" ? " best" : ""}${id === chosen ? " on" : ""}" data-p="${id}"><span>${L[id]}${id === "lifetime" ? `<i class="tag">${L.best}</i>` : ""}</span><b>${other ? "$" + USD[id] : PRICES[id] + " ⭐"}</b></button>`).join("");
   document.querySelectorAll("[data-p]").forEach(b => b.onclick = () => { chosen = b.dataset.p; paint(); if (other) { buy(chosen, "crypto"); return; } $("#method").scrollIntoView({behavior: "smooth", block: "nearest"}); });
   $("#method").classList.toggle("hide", !chosen || other);
+  $("#otherBtn").textContent = other ? "⭐ " + L.stars : "🌐 " + L.otherWays; $("#otherBtn").classList.toggle("hide", other && !starsOn);
   $("#t_how").textContent = L.how; $("#t_payNote").textContent = L.payNote;
   $("#t_starTip").innerHTML = L.starTip.replace("@PremiumBot", '<a href="https://t.me/PremiumBot" target="_blank" rel="noopener">@PremiumBot</a>');
   $("#t_starTip").classList.toggle("hide", !starsOn);
   $("#byStars").textContent = "⭐ " + L.stars + (chosen ? " · " + PRICES[chosen] : ""); $("#byCrypto").textContent = L.crypto;
   $("#byStars").classList.toggle("hide", !starsOn);
 }
+$("#otherBtn").onclick = () => {
+  other = !other; chosen = null; $("#err").textContent = "";
+  try { const u = new URL(location.href); u.searchParams.delete("plan"); if (other) u.searchParams.set("pay", "other"); else u.searchParams.delete("pay"); history.replaceState(null, "", u); } catch (e) { /* старый браузер */ }
+  paint();
+};
 $("#byStars").onclick = () => chosen && buy(chosen, "stars");
 $("#byCrypto").onclick = () => chosen && buy(chosen, "crypto");
 const sel = $("#lang");
