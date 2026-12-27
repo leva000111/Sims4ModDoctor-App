@@ -1,6 +1,7 @@
 /* Проверка файла ошибки Sims 4 прямо в браузере. Собирается tools/log_reader.py из tools/log_reader.src.js.
    Разбор перенесён из программы (moddoctor/logs.py, errinfo.py, errcodes.py); правила подставляет сборка.
-   Файл никуда не отправляется: здесь нет ни одного сетевого запроса. */
+   Файл никуда не отправляется: разбор не делает ни одного сетевого запроса. «Поделиться» отдаёт только показанный
+   игроку текст (shareText) и только по нажатию; в Метрику уходит лишь способ, без текста и имени мода. */
 (function (root) {
 "use strict";
 var DATA = {"rules":[{"id":"memory","exc":["^MemoryError\\b"],"text":[],"mod":"any","lib":false,"warn":true},{"id":"recursion","exc":["^RecursionError\\b","maximum recursion depth"],"text":[],"mod":"any","lib":false,"warn":true},{"id":"file_locked","exc":["^PermissionError\\b","WinError (5|32|33)\\b","Permission denied","being used by another process","Access is denied"],"text":[],"mod":"any","lib":false,"warn":true},{"id":"file_missing","exc":["^FileNotFoundError\\b","No such file or directory","WinError (2|3)\\b"],"text":[],"mod":"any","lib":false,"warn":true},{"id":"os_error","exc":["^(OSError|IOError|WindowsError)\\b"],"text":[],"mod":"any","lib":false,"warn":true},{"id":"encoding","exc":["^Unicode(De|En)codeError\\b","codec can'?t (de|en)code","invalid (start|continuation) byte","^UnicodeError\\b"],"text":[],"mod":"any","lib":false,"warn":true},{"id":"import_library","exc":["^(ModuleNotFoundError|ImportError)\\b"],"text":[],"mod":"any","lib":true,"warn":true},{"id":"import_generic","exc":["^(ModuleNotFoundError|ImportError)\\b","cannot import name","No module named"],"text":[],"mod":"any","lib":false,"warn":true},{"id":"pack_safe","exc":["^UnavailablePackSafeResource"],"text":[],"mod":"any","lib":false,"warn":false},{"id":"missing_pack","exc":[],"text":["\\b(expansion|game|stuff)\\s+pack\\b.{0,60}\\b(missing|not installed|required|unavailable)","\\b(missing|requires?|not installed|unavailable)\\b.{0,40}\\b(expansion|game|stuff)\\s+pack\\b","\\bpacks?\\s+(is |are )?(not installed|missing|unavailable|not owned)","\\b(EP|GP|SP|FP)\\d\\d\\b.{0,40}\\b(missing|not installed|unavailable|required)","\\bentitlement\\b.{0,40}\\b(missing|not|failed)"],"mod":"any","lib":false,"warn":true},{"id":"tuning","exc":[],"text":["Failed to load tuning","Error (while )?parsing (tuning|xml)","Error parsing\\b","Tuning instance\\b.{0,200}\\bnot found","\\bnot found in tuning\\b","Unable to (load|find|resolve) (tuning|resource|instance)","\\binvalid tuning\\b","TuningLoadError|TunableTypeError|InvalidTuning"],"mod":"any","lib":false,"warn":false},{"id":"attr_module","exc":["^AttributeError: (module|type object) '[^']+' has no attribute"],"text":[],"mod":"yes","lib":false,"warn":true},{"id":"attr_none","exc":["^AttributeError: 'NoneType' object has no attribute"],"text":[],"mod":"yes","lib":false,"warn":true},{"id":"attr_object","exc":["^AttributeError\\b"],"text":[],"mod":"yes","lib":false,"warn":true},{"id":"type_args","exc":["^TypeError: .*takes (from )?\\d+ (to \\d+ )?positional arguments? but \\d+","^TypeError: .*missing \\d+ required (positional|keyword-only) arguments?","^TypeError: .*got an unexpected keyword argument","^TypeError: .*got multiple values for","^TypeError: .*takes no (keyword )?arguments"],"text":[],"mod":"yes","lib":false,"warn":true},{"id":"key_error","exc":["^KeyError\\b"],"text":[],"mod":"yes","lib":false,"warn":true},{"id":"index_error","exc":["^IndexError\\b"],"text":[],"mod":"yes","lib":false,"warn":true},{"id":"value_error","exc":["^ValueError\\b"],"text":[],"mod":"yes","lib":false,"warn":true},{"id":"zone_load","exc":[],"text":["zone[ _-]?spin[ _-]?up","Error during zone load","(error|exception)s? (while|during) (loading|travel(l?ing)?|zone)","Exception while .{0,80}zone","\\bzone load(ing)? (error|failed)"],"mod":"no","lib":false,"warn":true},{"id":"game_only","exc":[],"text":[],"mod":"no","lib":false,"warn":false},{"id":"mod_generic","exc":[],"text":[],"mod":"yes","lib":false,"warn":true}],"uiRules":[{"id":"ui_game","exc":[],"text":[],"mod":"no","lib":false,"warn":false},{"id":"ui_mod","exc":[],"text":[],"mod":"yes","lib":false,"warn":true}],"libs":[{"name":"Sims 4 Community Library (S4CL)","modules":["sims4communitylib"],"files":["sims4communitylib*"]},{"name":"Lot 51 Core Library","modules":["lot51_core"],"files":["lot51_core*"]},{"name":"XML Injector","modules":["xml_injector","xmlinjector"],"files":["xmlinjector*","xml_injector*"]},{"name":"Better Exceptions","modules":["tmex","betterexceptions","tmex_betterexceptions","better_exceptions"],"files":["betterexceptions*","better_exceptions*","tmex_betterexceptions*"]},{"name":"MC Command Center (основной файл mc_cmd_center)","modules":["mc_cmd_center","mc_utils","deaderpool","mc_bills","mc_cmd_center_cmd","mc_cmd_center_dlg","mc_cmd_center_tuning","mc_cmd_version","mc_dialogs","mc_file_io","mc_injections","mc_logging","mc_occult_utils","mc_settings","mc_shared_alarms","mc_shared_utils","mc_story_actions","mc_workaround"],"files":["mc_cmd_center*"]},{"name":"TurboLib (от TURBODRIVER)","modules":["turbolib","turbolib2"],"files":["turbolib*"]},{"name":"WickedWhims","modules":["wickedwhims"],"files":["wickedwhims","turbodriver_wickedwhims_scripts"]},{"name":"Lumpinou Toolbox","modules":["lumpinou_toolbox","lumpinou_core"],"files":["lumpinou_toolbox*","lumpinou_core*"]},{"name":"Basemental","modules":["basemental"],"files":["basemental","basementaldrugs","basemental_drugs"]}],"windows":["pie[_ ]?menu","ui_dialog_picker|\\bpicker","ui_dialog_notification|\\bnotification","ui_dialog","\\bcas\\b|create[ _]?a[ _]?sim","build[_ ]?buy|buildbuy","\\bgallery\\b","loading[_ ]?screen","scaleform|actionscript|\\.swf\\b|\\bgfx\\b"],"contexts":["zone[ _-]?spin[ _-]?up|zone load|during zone|loading (the )?zone|\\btravel","\\b(save|saving)[ _]?(game|slot|file)?\\b.{0,30}\\b(error|fail|exception)|error (while )?saving"],"harmless":["UnavailablePackSafeResourceError"],"codes":{"0xc000007b":"error-0xc000007b","0xc0000005":"error-0xc0000005","0xc0000142":"error-0xc0000142","0xc0000135":"","0xc0000409":"","0xc0000374":"","0xe06d7363":"","0x887a0006":"error-0x887a0006","0x887a0005":"error-0x887a0006","123":"error-102-123","109":"","110":"error-110","532":"","800":"error-801","801":"error-801","102":"error-102-123","125":"error-102-123","127":"error-102-123","129":"error-102-123","131":"error-102-123","122":"","111":"","132":"","135":"error-135","13":"error-13","21":"error-21-22","22":"error-21-22","12":"","135dec40":"error-135dec40","de4ee14f":"error-de4ee14f","ed35e0ea":"","error on our end":"error-on-our-end"}};
@@ -14,6 +15,7 @@ var LOAD_FUNCS = set("load_from_xml load_data_into_class_instances _load_tunable
 var MCCC_PARTS = set("mc_career mc_cas mc_cheats mc_cleaner mc_clubs mc_control mc_dresser mc_gedcom mc_occult mc_population mc_pregnancy mc_tuner mc_woohoo");
 
 function set(s) { var o = Object.create(null); s.split(" ").forEach(function (x) { o[x] = 1; }); return o; }
+function fill(s, v) { return s.replace(/\{(\w+)\}/g, function (m, k) { return k in v ? v[k] : m; }); }
 function uniq(a) { return a.filter(function (x, i) { return a.indexOf(x) === i; }); }
 function all(rx, s) { var out = [], m; rx.lastIndex = 0; while ((m = rx.exec(s))) { out.push(m); if (m[0] === "") rx.lastIndex++; } return out; }
 function lines(s) { return s.split(/\r\n|[\n\r\v\f\x1c-\x1e\x85\u2028\u2029]/); }
@@ -432,7 +434,33 @@ function analyze(raw, name, mtime, pasted) {
   return res;
 }
 
-var core = { analyze: analyze, decode: decode, looksBinary: looksBinary, MAX_READ: MAX_READ, codes: codes, setData: function (d) { DATA = d; prep(); } };
+/* ---------- «Поделиться» ---------- */
+// только имя файла мода: без пути, управляющих и невидимых символов, не длиннее 60 знаков. Папка (в ней может быть
+// имя пользователя Windows) или что-то непонятное — "", тогда делимся общим текстом
+function modName(n) {
+  n = base(String(n || "")).replace(/[\p{C}\p{Zl}\p{Zp}<>:"|?*]/gu, " ").replace(/\s+/g, " ").trim();
+  if (n === "WickedWhims" || DATA.libs.some(function (l) { return l.name === n; })) return plain(n);
+  var m = /^(.*[\p{L}\p{N}].*)(\.(?:ts4script|package|pyc?))$/iu.exec(n);
+  if (!m) return "";
+  var a = Array.from(m[1]), max = 60 - m[2].length;
+  return (a.length > max ? a.slice(0, max - 1).join("").trim() + "…" : m[1]) + m[2];
+}
+function shareText(res, T) {
+  // первая карточка с названным модом; совет — тот же, что на странице, но без вставок из файла
+  var g = res && res.groups.filter(function (x) { return x.name; })[0], be = res && res.be && res.be.cause;
+  var m = "", head = "", todo = "";
+  if (be) { m = modName(be.name); head = T.v_med; todo = T.todo + " " + T.a_upd; }
+  else if (g && g.libBug) { m = modName(g.via) || plain(g.via); head = T.v_lib; todo = fill(T.w_libbug, { lib: m, n: g.callers }); }
+  else if (g) {
+    m = modName(g.name);
+    head = g.isLib ? T.v_lib : g.conf === "high" ? T.v_high : g.conf === "medium" ? T.v_med : T.v_low;
+    var tip = T.rules[g.id][2].replace(/\{lib\}/g, function () { return plain(g.exp.lib); });
+    todo = g.isLib ? fill(T.w_lib, { m: m }) : T.todo + " " + (/\{\w+\}/.test(tip) ? T.a_upd : tip);
+  }
+  return m ? fill(T.s_line, { h: head, m: m }) + "\n" + todo : T.s_gen;
+}
+
+var core = { analyze: analyze, shareText: shareText, modName: modName, decode: decode, looksBinary: looksBinary, MAX_READ: MAX_READ, codes: codes, setData: function (d) { DATA = d; prep(); } };
 function prep() { DATA.ruleById = {}; DATA.rules.concat(DATA.uiRules).forEach(function (r) { DATA.ruleById[r.id] = r; }); }
 if (DATA) prep();
 if (typeof module !== "undefined" && module.exports) { module.exports = core; return; }
@@ -446,7 +474,6 @@ var LANG = document.documentElement.lang, run = 0;
 
 // всё, что пришло из файла, попадает на страницу только через textContent
 function el(tag, cls, text) { var x = document.createElement(tag); if (cls) x.className = cls; if (text != null) x.textContent = text; return x; }
-function fill(s, v) { return s.replace(/\{(\w+)\}/g, function (m, k) { return k in v ? v[k] : m; }); }
 function para(p, s) { if (s) p.appendChild(el("p", "", s)); }
 function short(a, n) { return a.slice(0, n).join(", ") + (a.length > n ? " +" + (a.length - n) : ""); }
 function when(ms) { return new Date(ms).toLocaleString(LANG, { dateStyle: "medium", timeStyle: "short" }); }
@@ -489,6 +516,30 @@ function list(title, names) {
   c.appendChild(ul); if (names.length > 40) para(c, "+" + (names.length - 40));
   out.appendChild(c);
 }
+// карточка «Поделиться»: до проверки — сама страница, после — вывод. Без нажатия ничего не уходит
+var sbox = document.getElementById("lr-share"), say = document.getElementById("lr-say"), said = document.getElementById("lr-ok"), body = "";
+var LINK = document.querySelector("link[rel=canonical]").href + "?utm_source=share&utm_medium=crash-reader";
+function share(res) {
+  body = shareText(res, T);
+  document.getElementById("lr-sh").textContent = body === T.s_gen ? T.s_page : T.s_res;
+  say.textContent = body + "\n" + T.s_own + " " + LINK; said.textContent = ""; sbox.hidden = false;
+  sbox.open = !!res && res.kind === "ok";
+}
+function shared(how) { if (typeof window.ym === "function") window.ym(+sbox.dataset.ym, "reachGoal", "share", { how: how }); }
+function open(url) { window.open(url, "_blank", "noopener,noreferrer"); }
+sbox.addEventListener("click", function (e) {
+  var b = e.target.closest("button[data-how]"), how = b && b.dataset.how, text = say.textContent;
+  if (!b) return;
+  said.textContent = "";
+  if (how === "system") navigator.share({ text: text }).then(function () { shared(how); }, function () {});
+  else if (how === "telegram") { open("https://t.me/share/url?url=" + encodeURIComponent(LINK) + "&text=" + encodeURIComponent(body)); shared(how); }
+  else if (how === "whatsapp") { open("https://wa.me/?text=" + encodeURIComponent(text)); shared(how); }
+  else Promise.resolve().then(function () { return navigator.clipboard.writeText(text); }).then(function () { said.textContent = T.s_ok; shared(how); }, function () {
+    getSelection().selectAllChildren(say); said.textContent = T.s_bad;
+  });
+});
+if (navigator.share) sbox.querySelector("[data-how=system]").hidden = false;
+
 function show(res, name, cut) {
   out.textContent = "";
   out.appendChild(el("h2", "", T.h_res + (name ? ": " + name : "")));
@@ -520,14 +571,15 @@ function show(res, name, cut) {
     out.appendChild(k);
   }
   document.getElementById("lr-next").hidden = false;
+  share(res);
   out.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 function work(fn) {
   var id = ++run;
-  out.textContent = ""; note(T.busy);
+  out.textContent = ""; sbox.hidden = true; note(T.busy);
   setTimeout(function () {
     if (id !== run) return;
-    try { fn(id); } catch (e) { out.textContent = ""; note(T.e_read, "lr-warn"); }
+    try { fn(id); } catch (e) { out.textContent = ""; note(T.e_read, "lr-warn"); share(null); }
   }, 30);
 }
 function readFile(f) {
@@ -539,14 +591,14 @@ function readFile(f) {
       var bom = new Uint8Array(a[0]), bytes = new Uint8Array(a[1]);
       if (!start && bytes.length && looksBinary(bytes)) return show({ kind: "binary", groups: [], codes: [] }, f.name, false);
       show(analyze(decode(bytes, { bom: bom, cut: start > 0 }), f.name, f.lastModified || Date.now(), false), f.name, start > 0);
-    }).catch(function () { if (id === run) { out.textContent = ""; note(T.e_read, "lr-warn"); } });
+    }).catch(function () { if (id === run) { out.textContent = ""; note(T.e_read, "lr-warn"); share(null); } });
   });
 }
 file.addEventListener("change", function () { readFile(file.files[0]); file.value = ""; });
 document.getElementById("lr-go").addEventListener("click", function () {
   var t = area.value; work(function () { show(analyze(t.slice(-MAX_READ), "", Date.now(), true), "", t.length > MAX_READ); });
 });
-document.getElementById("lr-clear").addEventListener("click", function () { run++; area.value = ""; out.textContent = ""; document.getElementById("lr-next").hidden = true; });
+document.getElementById("lr-clear").addEventListener("click", function () { run++; area.value = ""; out.textContent = ""; document.getElementById("lr-next").hidden = true; share(null); });
 ["dragenter", "dragover"].forEach(function (n) { document.addEventListener(n, function (e) { e.preventDefault(); drop.classList.add("over"); }); });
 document.addEventListener("dragleave", function (e) { if (!e.relatedTarget) drop.classList.remove("over"); });
 document.addEventListener("drop", function (e) {
@@ -554,5 +606,6 @@ document.addEventListener("drop", function (e) {
   var d = e.dataTransfer; if (!d) return;
   if (d.files && d.files.length) readFile(d.files[0]);
 });
+share(null);
 box.classList.add("ready");
 })(typeof window !== "undefined" ? window : this);
