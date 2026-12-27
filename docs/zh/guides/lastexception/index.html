@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>模拟人生4 lastException 文件在哪、怎么看：用它找出坏模组 | Sims 4 Mod Doctor</title>
+<title>模拟人生4 Last Exception（lastException）怎么看：找出坏模组</title>
 <meta name="description" content="模拟人生4文件夹里出现了 lastException.txt 文件？它们是什么、不会编程也能看懂的读法，以及如何借它找出损坏的模组。">
-<meta property="og:title" content="模拟人生4 lastException 文件在哪、怎么看：用它找出坏模组">
+<meta property="og:title" content="模拟人生4 Last Exception（lastException）怎么看：找出坏模组">
 <meta property="og:description" content="模拟人生4文件夹里出现了 lastException.txt 文件？它们是什么、不会编程也能看懂的读法，以及如何借它找出损坏的模组。">
 <meta property="og:image" content="https://sims4moddoctor.com/img/home.webp">
 <meta property="og:url" content="https://sims4moddoctor.com/zh/guides/lastexception/">
@@ -74,7 +74,7 @@ article figcaption{font-size:14px;color:var(--ink2);margin-top:6px}
 .langs{font-size:15px;color:var(--ink2);margin:26px 0}
 footer{padding:40px 0 60px;color:var(--ink2);font-size:14px;text-align:center}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"LastException 文件是什么，怎样用它找出损坏的模组","description":"模拟人生4文件夹里出现了 lastException.txt 文件？它们是什么、不会编程也能看懂的读法，以及如何借它找出损坏的模组。","inLanguage":"zh-Hans","datePublished":"2026-11-25","dateModified":"2026-11-25","image":"https://sims4moddoctor.com/img/home.webp","mainEntityOfPage":"https://sims4moddoctor.com/zh/guides/lastexception/","author":{"@type":"Organization","@id":"https://sims4moddoctor.com/#org","name":"Sims 4 Mod Doctor","url":"https://sims4moddoctor.com/"},"publisher":{"@type":"Organization","@id":"https://sims4moddoctor.com/#org","name":"Sims 4 Mod Doctor","url":"https://sims4moddoctor.com/","logo":{"@type":"ImageObject","url":"https://sims4moddoctor.com/img/favicon.png"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://sims4moddoctor.com/zh/"},{"@type":"ListItem","position":2,"name":"教程","item":"https://sims4moddoctor.com/zh/guides/"},{"@type":"ListItem","position":3,"name":"LastException 文件是什么，怎样用它找出损坏的模组"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"LastException 文件是什么，怎样用它找出损坏的模组","description":"模拟人生4文件夹里出现了 lastException.txt 文件？它们是什么、不会编程也能看懂的读法，以及如何借它找出损坏的模组。","inLanguage":"zh-Hans","datePublished":"2026-11-25","dateModified":"2026-12-27","image":"https://sims4moddoctor.com/img/home.webp","mainEntityOfPage":"https://sims4moddoctor.com/zh/guides/lastexception/","author":{"@type":"Organization","@id":"https://sims4moddoctor.com/#org","name":"Sims 4 Mod Doctor","url":"https://sims4moddoctor.com/"},"publisher":{"@type":"Organization","@id":"https://sims4moddoctor.com/#org","name":"Sims 4 Mod Doctor","url":"https://sims4moddoctor.com/","logo":{"@type":"ImageObject","url":"https://sims4moddoctor.com/img/favicon.png"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://sims4moddoctor.com/zh/"},{"@type":"ListItem","position":2,"name":"教程","item":"https://sims4moddoctor.com/zh/guides/"},{"@type":"ListItem","position":3,"name":"LastException 文件是什么，怎样用它找出损坏的模组"}]}]}</script>
 <!-- Yandex.Metrika counter -->
 <script>
 (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();
@@ -100,7 +100,9 @@ else if(h.indexOf('t.me/')>=0)ym(114937918,'reachGoal','telegram');},true);
 <article>
 <h1>LastException 文件是什么，怎样用它找出损坏的模组</h1>
 <p class="lead">如果游戏文件夹里冒出了名为 lastException 的文件，说明游戏捕捉到了一个错误。不用慌——它不是病毒，你的电脑也没坏。其实这种文件往往能直接指出该怪哪个模组。</p>
-<div class="meta">更新于: 2026年11月25日</div>
+<div class="meta">更新于: 2026年12月27日</div>
+<div class="tip"><p><b>简单来说：</b> 用记事本打开游戏文件夹（“文档”里的 <code>Electronic Arts\The Sims 4</code>）中最新的 <code>lastException</code> 文件，查找 <code>Mods</code> 或 <code>.ts4script</code> 文件名。旁边的模组就是头号嫌疑：把它移出去，再测试游戏。</p></div>
+
 <h2>这些文件在哪里</h2>
 <p>在 <code>Documents\Electronic Arts\The Sims 4</code> 文件夹里（中文版游戏中这个文件夹可能叫 <code>模拟人生4</code>）。它们通常叫这些名字：</p>
 <ul>
