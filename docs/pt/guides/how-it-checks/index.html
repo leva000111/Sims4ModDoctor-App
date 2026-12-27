@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Como o Mod Doctor verifica os mods do Sims 4 e onde ele erra</title>
+<meta name="description" content="O que o Sims 4 Mod Doctor lê nos arquivos .package e .ts4script, quando usa nome e data, por que um mod que funciona vai para a quarentena e como restaurar.">
+<meta property="og:title" content="Como o Mod Doctor verifica os mods do Sims 4 e onde ele erra">
+<meta property="og:description" content="O que o Sims 4 Mod Doctor lê nos arquivos .package e .ts4script, quando usa nome e data, por que um mod que funciona vai para a quarentena e como restaurar.">
+<meta property="og:image" content="https://sims4moddoctor.com/img/pt/home.webp">
+<meta property="og:url" content="https://sims4moddoctor.com/pt/guides/how-it-checks/">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://sims4moddoctor.com/pt/guides/how-it-checks/">
+<link rel="icon" href="/img/favicon.png">
+<link rel="alternate" hreflang="ru" href="https://sims4moddoctor.com/guides/how-it-checks/">
+<link rel="alternate" hreflang="en" href="https://sims4moddoctor.com/en/guides/how-it-checks/">
+<link rel="alternate" hreflang="pt-BR" href="https://sims4moddoctor.com/pt/guides/how-it-checks/">
+<link rel="alternate" hreflang="es" href="https://sims4moddoctor.com/es/guides/how-it-checks/">
+<link rel="alternate" hreflang="de" href="https://sims4moddoctor.com/de/guides/how-it-checks/">
+<link rel="alternate" hreflang="fr" href="https://sims4moddoctor.com/fr/guides/how-it-checks/">
+<link rel="alternate" hreflang="pl" href="https://sims4moddoctor.com/pl/guides/how-it-checks/">
+<link rel="alternate" hreflang="it" href="https://sims4moddoctor.com/it/guides/how-it-checks/">
+<link rel="alternate" hreflang="uk" href="https://sims4moddoctor.com/uk/guides/how-it-checks/">
+<link rel="alternate" hreflang="zh-Hans" href="https://sims4moddoctor.com/zh/guides/how-it-checks/">
+<link rel="alternate" hreflang="x-default" href="https://sims4moddoctor.com/en/guides/how-it-checks/">
+<script>if(/\.pages\.dev$/.test(location.hostname))location.replace("https://sims4moddoctor.com"+location.pathname+location.search+location.hash)</script>
+<link href="/fonts/nunito.css" rel="stylesheet">
+<style>
+:root{--bg:#fbf8ff;--bg2:#f3edff;--card:#fff;--ink:#2a2344;--ink2:#5e577c;--line:#ebe4fb;--pink:#ff6fae;--pink2:#ffd2e7;--violet:#8b6cff;--violet2:#e7e0ff;--mint:#3fcf9d;--mint2:#d4f6e9;--sun:#ffc547;--sh:0 10px 30px rgba(110,80,200,.12);--r:22px}
+@media (prefers-color-scheme:dark){:root{--bg:#15121f;--bg2:#1d1830;--card:#221c35;--ink:#f1ecff;--ink2:#b5acd6;--line:#342c4f;--pink2:#4a2440;--violet2:#2f2656;--mint2:#183a30;--sh:0 10px 30px rgba(0,0,0,.35)}}
+*{box-sizing:border-box}
+body{margin:0;font-family:Nunito,system-ui,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;font-size:18px}
+a{color:var(--violet)}
+.wrap{max-width:820px;margin:0 auto;padding:0 20px}
+header.top{position:sticky;top:0;z-index:30;backdrop-filter:blur(12px);background:color-mix(in srgb,var(--bg) 80%,transparent);border-bottom:1px solid var(--line)}
+header.top .wrap{max-width:1160px;display:flex;align-items:center;gap:14px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:18px;text-decoration:none;color:var(--ink)}
+.logo img{width:38px;height:38px;border-radius:50%;box-shadow:0 3px 10px rgba(139,108,255,.35)}
+header.top nav{margin-left:auto;display:flex;gap:18px;align-items:center;font-weight:700}
+header.top nav a.lnk{text-decoration:none;color:var(--ink2)}header.top nav a.lnk:hover{color:var(--violet)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:999px;font-weight:800;text-decoration:none;border:0;font-size:16px;background:linear-gradient(135deg,var(--pink),var(--violet));color:#fff;box-shadow:0 10px 24px rgba(255,111,174,.35)}
+.btn.sm{padding:9px 16px;font-size:14px}
+@media (max-width:640px){header.top nav a.lnk{display:none}}
+.crumbs{font-size:14px;color:var(--ink2);margin:26px 0 0}.crumbs a{color:var(--ink2)}
+h1{font-size:clamp(30px,4.6vw,44px);line-height:1.12;margin:14px 0 12px;font-weight:900;letter-spacing:-.3px}
+.lead{font-size:20px;color:var(--ink2);margin:0 0 8px}
+.meta{font-size:14px;color:var(--ink2);margin-bottom:26px}
+article h2{font-size:27px;line-height:1.2;margin:38px 0 10px;font-weight:900}
+article h3{font-size:21px;margin:26px 0 8px}
+article p,article li{color:var(--ink)}
+article li{margin:6px 0}
+article code{background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:1px 7px;font-size:.88em;word-break:break-word}
+article .tip,article .warn{border-radius:18px;padding:14px 18px;margin:18px 0;border:1px solid var(--line)}
+article .tip{background:var(--mint2)}article .warn{background:var(--pink2)}
+article .tip p,article .warn p{margin:0}
+article table{width:100%;border-collapse:collapse;margin:16px 0;font-size:16px}
+article th,article td{border:1px solid var(--line);padding:8px 10px;text-align:left;overflow-wrap:anywhere}article th{background:var(--bg2)}
+.cta{background:linear-gradient(135deg,var(--violet2),var(--pink2));border-radius:28px;padding:28px;margin:44px 0 10px;display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center}
+.cta img{width:96px;height:96px;border-radius:50%;border:4px solid #fff;box-shadow:var(--sh)}
+.cta h2{margin:0 0 6px;font-size:24px}.cta p{margin:0 0 14px;color:var(--ink2)}.cta .note{font-size:13px;margin:10px 0 0}
+@media (max-width:600px){.cta{grid-template-columns:1fr;text-align:center}.cta img{margin:0 auto}}
+article details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 18px;margin:10px 0}
+article summary{font-weight:800;cursor:pointer}article details p{margin:10px 0 2px}
+article figure{margin:20px 0}article figure img{max-width:100%;height:auto;border-radius:16px;border:1px solid var(--line);box-shadow:var(--sh)}
+article figcaption{font-size:14px;color:var(--ink2);margin-top:6px}
+.related{margin:34px 0}.related h2{font-size:22px}
+.cards{display:grid;gap:14px}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;box-shadow:var(--sh);text-decoration:none;color:var(--ink)}
+.card b{display:block;font-size:19px;margin-bottom:4px}.card span{color:var(--ink2);font-size:15.5px}
+.card:hover b{color:var(--violet)}
+.langs{font-size:15px;color:var(--ink2);margin:26px 0}
+footer{padding:40px 0 60px;color:var(--ink2);font-size:14px;text-align:center}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Como o Mod Doctor verifica os mods","description":"O que o Sims 4 Mod Doctor lê nos arquivos .package e .ts4script, quando usa nome e data, por que um mod que funciona vai para a quarentena e como restaurar.","inLanguage":"pt-BR","datePublished":"2026-12-28","dateModified":"2026-12-28","image":"https://sims4moddoctor.com/img/pt/home.webp","mainEntityOfPage":"https://sims4moddoctor.com/pt/guides/how-it-checks/","author":{"@type":"Organization","@id":"https://sims4moddoctor.com/#org","name":"Sims 4 Mod Doctor","url":"https://sims4moddoctor.com/"},"publisher":{"@type":"Organization","@id":"https://sims4moddoctor.com/#org","name":"Sims 4 Mod Doctor","url":"https://sims4moddoctor.com/","logo":{"@type":"ImageObject","url":"https://sims4moddoctor.com/img/favicon.png"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://sims4moddoctor.com/pt/"},{"@type":"ListItem","position":2,"name":"Guias","item":"https://sims4moddoctor.com/pt/guides/"},{"@type":"ListItem","position":3,"name":"Como o Mod Doctor verifica os mods"}]}]}</script>
+<!-- Yandex.Metrika counter -->
+<script>
+(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();
+for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return}}
+k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=114937918','ym');
+ym(114937918,'init',{ssr:true,webvisor:true,clickmap:true,referrer:document.referrer,url:location.href,accurateTrackBounce:true,trackLinks:true});
+document.addEventListener('click',function(e){var t=e.target;if(!t||!t.closest)return;
+if(t.closest('.yt button.play,.chapters button')){ym(114937918,'reachGoal','video');return}
+var a=t.closest('a[href]');if(!a)return;var h=a.href;
+if(h.indexOf('apps.microsoft.com')>=0||h.indexOf('/releases')>=0)ym(114937918,'reachGoal','download');
+else if(h.indexOf('t.me/')>=0)ym(114937918,'reachGoal','telegram');},true);
+</script>
+<!-- /Yandex.Metrika counter -->
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="/pt/"><img src="/img/avatar_channel.webp" alt="">Sims 4 Mod Doctor</a>
+  <nav><a class="lnk" href="/pt/guides/">Todos os guias</a><a class="btn sm" href="https://apps.microsoft.com/detail/9NVDN0L32K43?cid=site-guide">⬇ Baixar</a></nav>
+</div></header>
+<main class="wrap">
+<div class="crumbs"><a href="/pt/">Início</a> › <a href="/pt/guides/">Guias</a> › Como o Mod Doctor verifica os mods</div>
+<article>
+<h1>Como o Mod Doctor verifica os mods</h1>
+<p class="lead">O que o programa lê dentro dos arquivos, quando se baseia no nome ou na data, o que ele não sabe e o que fazer se ele errar.</p>
+<div class="meta">Atualizado em: 28 de dezembro de 2026</div>
+<div class="tip"><p><b>Resumo:</b> o programa lê os próprios arquivos, mas em alguns casos olha o nome, a data ou o tamanho. Esses casos estão listados abaixo. A verificação em si não move nem altera os mods. Só as ações que você inicia fazem isso.</p></div>
+
+<h2>O que o programa lê dentro dos arquivos</h2>
+<h3>.package</h3>
+<ul>
+<li>O cabeçalho e o índice. Eles mostram se o arquivo abre e para qual jogo foi feito.</li>
+<li>Configurações, textos, roupas e objetos presentes em dois mods ao mesmo tempo. Conteúdo idêntico não conta como conflito.</li>
+<li>Referências a scripts, pacotes e meshes. Assim dá para ver o que falta a um mod.</li>
+</ul>
+<h3>.ts4script</h3>
+<ul>
+<li>A versão do Python para a qual o código foi feito. O jogo usa Python 3.7 e não carrega código de outra versão.</li>
+<li>Chamadas ao código do jogo. O programa compara com os arquivos do jogo no seu computador e procura o que não existe mais. Se o jogo não for encontrado, essa comparação não é feita.</li>
+<li>Ações perigosas: abrir programas, código escondido, gravar em pastas de sistema do Windows. Um nome de mod conhecido não elimina esse alerta.</li>
+</ul>
+<p>O código dos mods nunca é executado. O programa também lê os arquivos de erro do jogo e os relatórios do MCCC e do Better Exceptions para achar o mod citado neles.</p>
+
+<h2>Quando nome, data ou tamanho decidem</h2>
+<ul>
+<li><b>Download incompleto</b><br>O que o programa olha: tamanho de 0 byte ou final como <code>.part</code> e <code>.crdownload</code>.<br>O que ele faz: marca para a quarentena.</li>
+<li><b>Arquivo do The Sims 2 ou 3</b><br>O que o programa olha: a extensão ou o cabeçalho do arquivo.<br>O que ele faz: marca para a quarentena.</li>
+<li><b>Cópia exata</b><br>O que o programa olha: o tamanho ajuda a achar o par, depois o conteúdo é comparado.<br>O que ele faz: marca a cópia a mais.</li>
+<li><b>Duas versões de um mod de script</b><br>O que o programa olha: nomes dos arquivos e dos módulos internos, sem comparar o código em si. O número maior no nome é o mais novo. Sem número, vale a data mais recente.<br>O que ele faz: marca a antiga. Se o número for duvidoso, você escolhe.</li>
+<li><b>Duas versões de um <code>.package</code></b><br>O que o programa olha: conteúdo, depois o número no nome, depois a data.<br>O que ele faz: se só a data decidir, não marca nada.</li>
+<li><b>Mod de interface mais antigo que a atualização do jogo</b><br>O que o programa olha: arquivos de tela internos e a data do arquivo.<br>O que ele faz: só avisa.</li>
+<li><b>“Dia do Patch” (PRO)</b><br>O que o programa olha: o tipo do mod, a comparação do código e a data do arquivo.<br>O que ele faz: depois de um patch novo, marca mods arriscados mesmo sem defeito comprovado. Não marca arquivos mais novos que o patch.</li>
+</ul>
+<div class="warn"><p><b>O ponto mais fraco:</b> mods de script sem número de versão. A data do arquivo pode ser o dia da cópia, não o do lançamento. Abra esse aviso antes de corrigir e desmarque se tiver dúvida.</p></div>
+
+<h2>O que o programa não sabe</h2>
+<ul>
+<li>Como o mod se comporta no jogo. Alguns erros só aparecem lá.</li>
+<li>Se a comunidade considera o mod quebrado. O programa não tem uma lista própria de mods quebrados, então consulte a página do criador.</li>
+<li>Qual de dois mods em conflito é mais importante para você. Essa decisão é sua.</li>
+<li>Se um mod é totalmente seguro. O programa procura truques conhecidos, e “nada perigoso encontrado” não é garantia.</li>
+<li>O que faz um código que não deu para analisar. O programa diz que não conseguiu verificar esse mod.</li>
+</ul>
+
+<h2>Por que um mod que funciona pode ir para a quarentena</h2>
+<ul>
+<li>O script abre outro programa ou acessa o Windows diretamente. Um mod honesto pode ter motivo para isso, mas o programa vai marcá-lo como perigoso mesmo assim.</li>
+<li>Dois mods diferentes têm quase os mesmos nomes de arquivos internos, e o programa achou que eram versões de um só.</li>
+<li>A data do arquivo apontou para a versão errada.</li>
+<li>O Better Exceptions citou o mod como causa provável de um erro, mas a causa era outra.</li>
+</ul>
+<p>Se um script usa algo que não existe mais na sua versão do jogo, o programa mostra o mod, mas não o marca sozinho.</p>
+<h3>Como restaurar um mod</h3>
+<ol>
+<li>Feche o jogo.</li>
+<li>Abra “Quarentena e backups”.</li>
+<li>Ache o mod e clique em “Restaurar”. Ele volta para a pasta de antes.</li>
+</ol>
+<p>Restaurar é grátis. A quarentena não se esvazia sozinha: arquivos antigos só somem se você os apagar com um botão. Por padrão, antes de corrigir, o programa também copia os arquivos que vai mexer e os seus saves.</p>
+
+<h2>Mods com vários arquivos</h2>
+<p>O programa reconhece as partes de um mod pelos nomes, pela pasta e pelos recursos em comum. Se o mod causou um erro no jogo, ele sugere tirar as partes juntas. Bibliotecas compartilhadas não são tiradas por um erro assim, porque outros mods dependem delas.</p>
+<p>Mesmo assim, um mod pode ser separado nestes casos:</p>
+<ul>
+<li>O script é perigoso, está danificado ou foi feito para outro Python. Só o <code>.ts4script</code> sai, e o <code>.package</code> dele fica. No caso de scripts perigosos, o programa lista os arquivos que ficaram.</li>
+<li>Você está fazendo a busca 50/50 manual. Pastas e arquivos com o mesmo nome ficam juntos. Partes soltas com nomes diferentes podem cair em metades diferentes.</li>
+</ul>
+<div class="tip"><p>Deixe cada mod em uma pasta própria diretamente dentro de Mods. Assim as partes dele se separam menos.</p></div>
+
+<h2>O que acontece com os saves</h2>
+<p>A verificação de mods não altera os saves. O programa os lê para mostrar o estado deles e avisar quais mods eles usam. Só os altera quando você clica: para restaurar uma cópia ou trazer dados de outra pasta do jogo. Antes de restaurar, ele copia os saves atuais.</p>
+<div class="warn"><p>Se você tirar um mod e depois salvar o jogo, os itens dele podem sumir do save. Não salve enquanto procura o culpado.</p></div>
+
+<h2>O que vai para a internet</h2>
+<p>A verificação é feita no seu computador. O programa não envia seus arquivos de mods nem de saves. Ele se conecta nestes casos:</p>
+<ul>
+<li>Ao abrir: consulta os preços do PRO e um arquivo com dados de atualização no GitHub.</li>
+<li>Depois da primeira mensagem que explica isso: envia relatórios de erros do próprio programa e estatísticas anônimas de uso. Não há lista de mods neles, e você pode desligar os dois em “Configurações”.</li>
+<li>Quando você escreve ao desenvolvedor: seu texto, contato, capturas de tela e, se a caixa estiver marcada, um relatório com a lista de mods e os arquivos de erro.</li>
+<li>Quando você inicia a tradução automática: os textos do mod vão para o Google ou o DeepL.</li>
+<li>Quando você compra ou ativa o PRO: os dados do pedido, ou a chave com um número anônimo do computador.</li>
+<li>Quando você procura um mod por um botão do programa: o navegador abre com o nome do mod na busca.</li>
+</ul>
+<p>Detalhes: <a href="/privacy/?lang=pt">política de privacidade</a>.</p>
+
+<h2>Quem faz o programa</h2>
+<p>O Mod Doctor é feito por um desenvolvedor independente. A IA ajuda no desenvolvimento: código, textos e imagens. A verificação dos mods não usa IA; as conclusões vêm de regras comuns no código.</p>
+<p>O programa não tem ligação com a Electronic Arts nem com a Maxis. Existem outros projetos com nomes parecidos, e ele também não tem ligação com eles. Nossos endereços: site <a href="https://sims4moddoctor.com/">sims4moddoctor.com</a>, código na Microsoft Store 9NVDN0L32K43, GitHub <a href="https://github.com/leva000111/Sims4ModDoctor-App">leva000111/Sims4ModDoctor-App</a>.</p>
+
+<h2>Você criou o mod e o programa errou</h2>
+<p>Escreva para <a href="mailto:sims4moddoctor@gmail.com">sims4moddoctor@gmail.com</a>. Ajuda incluir o nome e a versão do mod, o link da página dele, o texto do aviso do programa e algumas palavras sobre por que o resultado está errado.</p>
+</article>
+<div class="cta"><img src="/img/avatar_channel.webp" alt=""><div>
+  <h2>Deixe o Doutor Moddi verificar por você</h2><p>O Sims 4 Mod Doctor verifica sua pasta Mods de graça, encontra arquivos quebrados, desatualizados e duplicados e os coloca em quarentena. Tudo o que foi removido volta com um clique.</p>
+  <a class="btn" href="https://apps.microsoft.com/detail/9NVDN0L32K43?cid=site-guide">⬇ Baixar grátis</a>
+  <p class="note">Windows 10/11 · na Microsoft Store · a verificação de mods é grátis para sempre</p>
+</div></div>
+
+<div class="related"><h2>Mais guias</h2><div class="cards"><a class="card" href="/pt/guides/mod-checker/"><b>Como verificar mods do The Sims 4: programas e métodos</b><span>Como verificar mods do The Sims 4 com erros: o que fazem os verificadores, gerenciadores e analisadores de erros, e como achar um mod quebrado de graça em poucos minutos.</span></a><a class="card" href="/pt/guides/find-broken-mod-50-50/"><b>Como encontrar o mod quebrado com o método 50/50</b><span>O jogo trava e você não sabe qual mod é o culpado? O método 50/50 acha o mod quebrado entre milhares de arquivos em 10–12 testes. Passo a passo, com exemplos.</span></a><a class="card" href="/pt/guides/mods-broken-after-patch/"><b>Saiu um patch e os mods quebraram: o que fazer</b><span>Saiu um patch e o jogo trava ou os mods pararam de funcionar? Veja o passo a passo: o que conferir, quais mods tirar primeiro e como recuperar tudo sem perdas.</span></a><a class="card" href="/pt/guides/lastexception/"><b>Arquivos LastException: o que são e como achar o mod quebrado com eles</b><span>Apareceram arquivos lastException.txt na pasta do The Sims 4? Veja o que são, como ler sem saber programar e como achar o mod quebrado com eles.</span></a></div></div>
+<div class="langs">Este guia em outros idiomas: <a href="/guides/how-it-checks/" hreflang="ru">Русский</a> · <a href="/en/guides/how-it-checks/" hreflang="en">English</a> · <a href="/es/guides/how-it-checks/" hreflang="es">Español</a> · <a href="/de/guides/how-it-checks/" hreflang="de">Deutsch</a> · <a href="/fr/guides/how-it-checks/" hreflang="fr">Français</a> · <a href="/pl/guides/how-it-checks/" hreflang="pl">Polski</a> · <a href="/it/guides/how-it-checks/" hreflang="it">Italiano</a> · <a href="/uk/guides/how-it-checks/" hreflang="uk">Українська</a> · <a href="/zh/guides/how-it-checks/" hreflang="zh-Hans">简体中文</a></div>
+</main>
+<footer><div class="wrap">
+  © Sims 4 Mod Doctor · <a href="/pt/">Início</a> · <a href="/pt/guides/">Guias</a> · <a href="https://github.com/leva000111/Sims4ModDoctor-App">Programa no GitHub</a> · <a href="https://t.me/sims4moddoctor">Canal</a> · <a href="https://t.me/sims4moddoctor_chat">Comunidade</a><br>
+  Sims 4 Mod Doctor é um programa independente, sem ligação com a Electronic Arts. The Sims é marca registrada da Electronic Arts Inc.
+</div></footer>
+</body>
+</html>
