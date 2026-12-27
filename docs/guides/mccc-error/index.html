@@ -25,9 +25,7 @@
 <link rel="alternate" hreflang="zh-Hans" href="https://sims4moddoctor.com/zh/guides/mccc-error/">
 <link rel="alternate" hreflang="x-default" href="https://sims4moddoctor.com/en/guides/mccc-error/">
 <script>if(/\.pages\.dev$/.test(location.hostname))location.replace("https://sims4moddoctor.com"+location.pathname+location.search+location.hash)</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link href="/fonts/nunito.css" rel="stylesheet">
 <style>
 :root{--bg:#fbf8ff;--bg2:#f3edff;--card:#fff;--ink:#2a2344;--ink2:#5e577c;--line:#ebe4fb;--pink:#ff6fae;--pink2:#ffd2e7;--violet:#8b6cff;--violet2:#e7e0ff;--mint:#3fcf9d;--mint2:#d4f6e9;--sun:#ffc547;--sh:0 10px 30px rgba(110,80,200,.12);--r:22px}
 @media (prefers-color-scheme:dark){:root{--bg:#15121f;--bg2:#1d1830;--card:#221c35;--ink:#f1ecff;--ink2:#b5acd6;--line:#342c4f;--pink2:#4a2440;--violet2:#2f2656;--mint2:#183a30;--sh:0 10px 30px rgba(0,0,0,.35)}}
@@ -74,7 +72,7 @@ article figcaption{font-size:14px;color:var(--ink2);margin-top:6px}
 .langs{font-size:15px;color:var(--ink2);margin:26px 0}
 footer{padding:40px 0 60px;color:var(--ink2);font-size:14px;text-align:center}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Ошибка MCCC: что значит окно об ошибке и как найти виновника","description":"В игре всплыло оранжевое окно MCCC с ошибкой и файлом mc_lastexception.html? Объясняем, что оно значит, где искать виновный мод и почему виноват обычно не сам MCCC.","inLanguage":"ru","datePublished":"2026-12-04","dateModified":"2026-12-04","image":"https://sims4moddoctor.com/img/home.webp","mainEntityOfPage":"https://sims4moddoctor.com/guides/mccc-error/","author":{"@type":"Organization","@id":"https://sims4moddoctor.com/#org","name":"Sims 4 Mod Doctor","url":"https://sims4moddoctor.com/"},"publisher":{"@type":"Organization","@id":"https://sims4moddoctor.com/#org","name":"Sims 4 Mod Doctor","url":"https://sims4moddoctor.com/","logo":{"@type":"ImageObject","url":"https://sims4moddoctor.com/img/favicon.png"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://sims4moddoctor.com/"},{"@type":"ListItem","position":2,"name":"Инструкции","item":"https://sims4moddoctor.com/guides/"},{"@type":"ListItem","position":3,"name":"Ошибка MCCC: что значит окно об ошибке и как найти виновника"}]},{"@type":"FAQPage","url":"https://sims4moddoctor.com/guides/mccc-error/","inLanguage":"ru","mainEntity":[{"@type":"Question","name":"Можно ли отключить уведомление MCCC об ошибках?","acceptedAnswer":{"@type":"Answer","text":"По официальному FAQ MCCC — нет, такой настройки нет. Автор считает, что иначе игроки выключат уведомления и будут винить MCCC в чужих ошибках. Правильный путь — найти и обновить или убрать сломанный мод. Тогда окно перестанет появляться."}},{"@type":"Question","name":"Значит, MCCC сломан и его надо удалить?","acceptedAnswer":{"@type":"Answer","text":"Обычно нет. Большое квадратное окно сообщает об ошибке в другом моде, CC или в самой игре. Удалить MCCC — всё равно что выбросить пожарную сигнализацию: пожар останется. Виноват сам MCCC только в случае маленького прямоугольного уведомления, и тогда помогает его обновление."}},{"@type":"Question","name":"Ошибка появляется, но игра работает. Можно не обращать внимания?","acceptedAnswer":{"@type":"Answer","text":"Иногда ошибка безобидна, но часто это ранний признак того, что мод работает неправильно. Он может портить сохранение незаметно. Не перезаписывай важное сохранение, пока не найдёшь причину: сохраняйся под новым именем."}},{"@type":"Question","name":"Чем mc_lastexception.html отличается от lastException.txt?","acceptedAnswer":{"@type":"Answer","text":"lastException.txt пишет сама игра в папку The Sims 4. mc_lastexception.html — отчёт MCCC в его папке внутри Mods, удобный для чтения в браузере. Обычно они рассказывают об одной и той же ошибке."}}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Ошибка MCCC: что значит окно об ошибке и как найти виновника","description":"В игре всплыло оранжевое окно MCCC с ошибкой и файлом mc_lastexception.html? Объясняем, что оно значит, где искать виновный мод и почему виноват обычно не сам MCCC.","inLanguage":"ru","datePublished":"2026-12-04","dateModified":"2026-12-27","image":"https://sims4moddoctor.com/img/home.webp","mainEntityOfPage":"https://sims4moddoctor.com/guides/mccc-error/","author":{"@type":"Organization","@id":"https://sims4moddoctor.com/#org","name":"Sims 4 Mod Doctor","url":"https://sims4moddoctor.com/"},"publisher":{"@type":"Organization","@id":"https://sims4moddoctor.com/#org","name":"Sims 4 Mod Doctor","url":"https://sims4moddoctor.com/","logo":{"@type":"ImageObject","url":"https://sims4moddoctor.com/img/favicon.png"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://sims4moddoctor.com/"},{"@type":"ListItem","position":2,"name":"Инструкции","item":"https://sims4moddoctor.com/guides/"},{"@type":"ListItem","position":3,"name":"Ошибка MCCC: что значит окно об ошибке и как найти виновника"}]},{"@type":"FAQPage","url":"https://sims4moddoctor.com/guides/mccc-error/","inLanguage":"ru","mainEntity":[{"@type":"Question","name":"Можно ли отключить уведомление MCCC об ошибках?","acceptedAnswer":{"@type":"Answer","text":"По официальному FAQ MCCC — нет, такой настройки нет. Автор считает, что иначе игроки выключат уведомления и будут винить MCCC в чужих ошибках. Правильный путь — найти и обновить или убрать сломанный мод. Тогда окно перестанет появляться."}},{"@type":"Question","name":"Значит, MCCC сломан и его надо удалить?","acceptedAnswer":{"@type":"Answer","text":"Обычно нет. Большое квадратное окно сообщает об ошибке в другом моде, CC или в самой игре. Удалить MCCC — всё равно что выбросить пожарную сигнализацию: пожар останется. Виноват сам MCCC только в случае маленького прямоугольного уведомления, и тогда помогает его обновление."}},{"@type":"Question","name":"Ошибка появляется, но игра работает. Можно не обращать внимания?","acceptedAnswer":{"@type":"Answer","text":"Иногда ошибка безобидна, но часто это ранний признак того, что мод работает неправильно. Он может портить сохранение незаметно. Не перезаписывай важное сохранение, пока не найдёшь причину: сохраняйся под новым именем."}},{"@type":"Question","name":"Чем mc_lastexception.html отличается от lastException.txt?","acceptedAnswer":{"@type":"Answer","text":"lastException.txt пишет сама игра в папку The Sims 4. mc_lastexception.html — отчёт MCCC в его папке внутри Mods, удобный для чтения в браузере. Обычно они рассказывают об одной и той же ошибке."}}]}]}</script>
 <!-- Yandex.Metrika counter -->
 <script>
 (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();
@@ -93,14 +91,16 @@ else if(h.indexOf('t.me/')>=0)ym(114937918,'reachGoal','telegram');},true);
 <body>
 <header class="top"><div class="wrap">
   <a class="logo" href="/"><img src="/img/avatar_channel.webp" alt="">Sims 4 Mod Doctor</a>
-  <nav><a class="lnk" href="/guides/">Все инструкции</a><a class="btn sm" href="https://apps.microsoft.com/detail/9NVDN0L32K43">⬇ Скачать</a></nav>
+  <nav><a class="lnk" href="/guides/">Все инструкции</a><a class="btn sm" href="https://apps.microsoft.com/detail/9NVDN0L32K43?cid=site-guide">⬇ Скачать</a></nav>
 </div></header>
 <main class="wrap">
 <div class="crumbs"><a href="/">Главная</a> › <a href="/guides/">Инструкции</a> › Ошибка MCCC: что значит окно об ошибке и как найти виновника</div>
 <article>
 <h1>Ошибка MCCC: что значит окно об ошибке и как найти виновника</h1>
 <p class="lead">MC Command Center (MCCC) показывает окно, когда в игре случается ошибка скрипта. Многие думают, что сломался сам MCCC, но чаще всего он просто сообщает о чужой поломке: устаревшем моде, сломанном CC или ошибке самой игры.</p>
-<div class="meta">Обновлено: 4 декабря 2026</div>
+<div class="meta">Обновлено: 27 декабря 2026</div>
+<!--reader--><div class="tip"><p>Не хочешь разбирать файл вручную? <a href="../crash-report-reader/">Проверь его онлайн</a>: страница покажет, какой мод упомянут в ошибке. Файл никуда не отправляется.</p></div><!--/reader-->
+
 <h2>Что значит это окно</h2>
 <p>Начиная с версии 3.5.0 MCCC следит за журналом ошибок игры. Как только в игре случается исключение (ошибка в коде игры или мода), MCCC показывает уведомление. По словам автора MCCC, сами ошибки создаёт не MCCC: он только сообщает о них.</p>
 <p>У MCCC два вида уведомлений:</p>
@@ -143,7 +143,7 @@ else if(h.indexOf('t.me/')>=0)ym(114937918,'reachGoal','telegram');},true);
 </article>
 <div class="cta"><img src="/img/avatar_channel.webp" alt=""><div>
   <h2>Пусть Доктор Модди проверит за тебя</h2><p>Sims 4 Mod Doctor бесплатно осмотрит папку Mods, найдёт сломанные, устаревшие и лишние файлы и уберёт их в карантин. Всё убранное возвращается одной кнопкой.</p>
-  <a class="btn" href="https://apps.microsoft.com/detail/9NVDN0L32K43">⬇ Скачать бесплатно</a>
+  <a class="btn" href="https://apps.microsoft.com/detail/9NVDN0L32K43?cid=site-guide">⬇ Скачать бесплатно</a>
   <p class="note">Windows 10/11 · из Microsoft Store · проверка модов бесплатна навсегда</p>
 </div></div>
 

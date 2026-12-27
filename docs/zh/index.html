@@ -39,9 +39,7 @@ d.children[0].textContent=T[w][0];var a=d.children[1];a.textContent=T[w][1];a.hr
 d.children[2].onclick=function(){keep(cur);d.remove()};document.body.insertBefore(d,document.body.firstChild)})})();
 function mdSiteLang(v){try{localStorage.setItem("md_site_lang",v)}catch(e){}location.href=v==="ru"?"/":"/"+v+"/"}</script>
 <script>if(/\.pages\.dev$/.test(location.hostname))location.replace("https://sims4moddoctor.com"+location.pathname+location.search+location.hash)</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link href="/fonts/nunito.css" rel="stylesheet">
 <style>
 :root{
   --bg:#fbf8ff; --bg2:#f3edff; --card:#ffffff; --ink:#2a2344; --ink2:#5e577c; --line:#ebe4fb;
@@ -205,6 +203,7 @@ nav.links a[href="#how"],nav.links a[href="#community"]{display:none}
 /* частые проблемы */
 .topg{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:28px}
 .topg a{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 20px;box-shadow:var(--sh);font-weight:800;text-decoration:none;color:var(--ink)}.topg a:hover{color:var(--violet)}
+.topg a:first-child{grid-column:1/-1;border:2px solid var(--violet)}
 @media (max-width:640px){.topg{grid-template-columns:1fr}}
 /* /частые проблемы */
 </style>
@@ -230,7 +229,7 @@ else if(h.indexOf('t.me/')>=0)ym(114937918,'reachGoal','telegram');},true);
   <a class="logo" href="#"><img src="../img/avatar_channel.webp" alt="">Sims 4 Mod Doctor</a>
   <nav class="links"><a href="#features">功能</a><a href="#how">使用方法</a><a href="#pro">PRO 版</a><a href="#faq">常见问题</a><a href="#community">社区</a><a href="guides/" data-seo="guides">教程</a></nav>
   <select class="langsel" aria-label="语言" onchange="mdSiteLang(this.value)" translate="no"><option value="ru">🇷🇺 Русский</option><option value="en">🇺🇸 English</option><option value="pt">🇧🇷 Português</option><option value="es">🇪🇸 Español</option><option value="de">🇩🇪 Deutsch</option><option value="fr">🇫🇷 Français</option><option value="pl">🇵🇱 Polski</option><option value="it">🇮🇹 Italiano</option><option value="uk">🇺🇦 Українська</option><option value="zh" selected>🇨🇳 简体中文</option></select>
-  <a class="btn pri sm" href="https://apps.microsoft.com/detail/9NVDN0L32K43">⬇ Microsoft Store</a>
+  <a class="btn pri sm" href="https://apps.microsoft.com/detail/9NVDN0L32K43?cid=site-home">⬇ Microsoft Store</a>
   <a class="btn ghost sm" href="https://github.com/leva000111/Sims4ModDoctor-App/releases/latest/download/Sims4ModDoctor.exe">⬇ GitHub (.exe)</a>
 </div></header>
 
@@ -245,7 +244,7 @@ else if(h.indexOf('t.me/')>=0)ym(114937918,'reachGoal','telegram');},true);
       <h1>莫迪医生<span class="grad">来治好你的模组</span></h1>
       <p class="lead">换了个新发型，游戏就闪退？补丁一更新，一半模组都罢工了？我来找出坏掉的那个，把用不上的先收起来，让你的游戏重新跑起来。我移走的任何东西，都能一键还原 💚</p>
       <div id="download"><strong>免费下载</strong>
-        <div class="cta downloads"><a class="btn pri" href="https://apps.microsoft.com/detail/9NVDN0L32K43">⬇ Microsoft Store</a><a class="btn ghost" href="https://github.com/leva000111/Sims4ModDoctor-App/releases/latest/download/Sims4ModDoctor.exe">⬇ GitHub (.exe)</a></div>
+        <div class="cta downloads"><a class="btn pri" href="https://apps.microsoft.com/detail/9NVDN0L32K43?cid=site-home">⬇ Microsoft Store</a><a class="btn ghost" href="https://github.com/leva000111/Sims4ModDoctor-App/releases/latest/download/Sims4ModDoctor.exe">⬇ GitHub (.exe)</a></div>
         <div class="note">无法通过 Microsoft Store 安装？请从 GitHub 下载并运行 .exe 文件。</div>
       </div>
       <div class="cta">
@@ -310,6 +309,7 @@ else if(h.indexOf('t.me/')>=0)ym(114937918,'reachGoal','telegram');},true);
 <section id="problems" data-seo="top"><div class="wrap">
   <h2>常见问题排查</h2>
   <div class="topg">
+    <a href="guides/crash-report-reader/">模拟人生4报错文件检查</a>
     <a href="guides/broken-mods/">模拟人生4损坏的模组：1.130 补丁</a>
     <a href="guides/crash-to-desktop/">模拟人生4 闪退且没有报错：一步步排查</a>
     <a href="guides/game-wont-start/">模拟人生4无法启动：按顺序检查这些</a>
@@ -338,7 +338,7 @@ else if(h.indexOf('t.me/')>=0)ym(114937918,'reachGoal','telegram');},true);
     <div class="plan">
       <h3>免费版</h3><div class="price">0 ⭐</div><div class="note">永久免费，无需注册</div>
       <ul><li>模组检查，并修复检查出的问题</li><li>手动 50/50 排查</li><li>隔离区、备份与“我做过什么”</li><li>存档与游戏历史</li><li>“卡顿原因”和模组在线检查</li><li>错误代码与求助报告</li></ul>
-      <div class="cta downloads"><a class="btn pri" href="https://apps.microsoft.com/detail/9NVDN0L32K43">⬇ Microsoft Store</a><a class="btn ghost" href="https://github.com/leva000111/Sims4ModDoctor-App/releases/latest/download/Sims4ModDoctor.exe">⬇ GitHub (.exe)</a></div>
+      <div class="cta downloads"><a class="btn pri" href="https://apps.microsoft.com/detail/9NVDN0L32K43?cid=site-home">⬇ Microsoft Store</a><a class="btn ghost" href="https://github.com/leva000111/Sims4ModDoctor-App/releases/latest/download/Sims4ModDoctor.exe">⬇ GitHub (.exe)</a></div>
     </div>
     <div class="plan pro">
       <h3>💎 PRO 版</h3><div class="note">包含免费版的全部功能，外加所有自动化功能</div>
@@ -383,7 +383,7 @@ else if(h.indexOf('t.me/')>=0)ym(114937918,'reachGoal','telegram');},true);
 </div></section>
 
 <footer><div class="wrap">
-  © Sims 4 Mod Doctor · <a href="https://apps.microsoft.com/detail/9NVDN0L32K43">下载</a> · <a href="https://github.com/leva000111/Sims4ModDoctor-App">GitHub 上的程序</a> · <a href="https://t.me/sims4moddoctor">频道</a> · <a href="https://t.me/sims4moddoctor_chat">社区</a> · <a href="guides/" data-seo="guides">教程</a><br>
+  © Sims 4 Mod Doctor · <a href="https://apps.microsoft.com/detail/9NVDN0L32K43?cid=site-home">下载</a> · <a href="https://github.com/leva000111/Sims4ModDoctor-App">GitHub 上的程序</a> · <a href="https://t.me/sims4moddoctor">频道</a> · <a href="https://t.me/sims4moddoctor_chat">社区</a> · <a href="guides/" data-seo="guides">教程</a><br>
   Sims 4 Mod Doctor 是一款独立的程序，与 Electronic Arts 无任何关联。模拟人生（The Sims）是 Electronic Arts Inc. 的商标。
 </div></footer>
 

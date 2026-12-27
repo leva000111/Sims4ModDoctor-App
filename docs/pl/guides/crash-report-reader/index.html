@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sims 4 lastException: sprawdź plik błędu online</title>
+<meta name="description" content="Przeciągnij lastException.txt lub mc_lastexception.html i zobacz, który mod prawdopodobnie zepsuł The Sims 4. Za darmo, plik zostaje na twoim komputerze.">
+<meta property="og:title" content="Sims 4 lastException: sprawdź plik błędu online">
+<meta property="og:description" content="Przeciągnij lastException.txt lub mc_lastexception.html i zobacz, który mod prawdopodobnie zepsuł The Sims 4. Za darmo, plik zostaje na twoim komputerze.">
+<meta property="og:image" content="https://sims4moddoctor.com/img/pl/home.webp">
+<meta property="og:url" content="https://sims4moddoctor.com/pl/guides/crash-report-reader/">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://sims4moddoctor.com/pl/guides/crash-report-reader/">
+<link rel="icon" href="/img/favicon.png">
+<link rel="alternate" hreflang="ru" href="https://sims4moddoctor.com/guides/crash-report-reader/">
+<link rel="alternate" hreflang="en" href="https://sims4moddoctor.com/en/guides/crash-report-reader/">
+<link rel="alternate" hreflang="pt-BR" href="https://sims4moddoctor.com/pt/guides/crash-report-reader/">
+<link rel="alternate" hreflang="es" href="https://sims4moddoctor.com/es/guides/crash-report-reader/">
+<link rel="alternate" hreflang="de" href="https://sims4moddoctor.com/de/guides/crash-report-reader/">
+<link rel="alternate" hreflang="fr" href="https://sims4moddoctor.com/fr/guides/crash-report-reader/">
+<link rel="alternate" hreflang="pl" href="https://sims4moddoctor.com/pl/guides/crash-report-reader/">
+<link rel="alternate" hreflang="it" href="https://sims4moddoctor.com/it/guides/crash-report-reader/">
+<link rel="alternate" hreflang="uk" href="https://sims4moddoctor.com/uk/guides/crash-report-reader/">
+<link rel="alternate" hreflang="zh-Hans" href="https://sims4moddoctor.com/zh/guides/crash-report-reader/">
+<link rel="alternate" hreflang="x-default" href="https://sims4moddoctor.com/en/guides/crash-report-reader/">
+<script>if(/\.pages\.dev$/.test(location.hostname))location.replace("https://sims4moddoctor.com"+location.pathname+location.search+location.hash)</script>
+<link href="/fonts/nunito.css" rel="stylesheet">
+<style>
+:root{--bg:#fbf8ff;--bg2:#f3edff;--card:#fff;--ink:#2a2344;--ink2:#5e577c;--line:#ebe4fb;--pink:#ff6fae;--pink2:#ffd2e7;--violet:#8b6cff;--violet2:#e7e0ff;--mint:#3fcf9d;--mint2:#d4f6e9;--sun:#ffc547;--sh:0 10px 30px rgba(110,80,200,.12);--r:22px}
+@media (prefers-color-scheme:dark){:root{--bg:#15121f;--bg2:#1d1830;--card:#221c35;--ink:#f1ecff;--ink2:#b5acd6;--line:#342c4f;--pink2:#4a2440;--violet2:#2f2656;--mint2:#183a30;--sh:0 10px 30px rgba(0,0,0,.35)}}
+*{box-sizing:border-box}
+body{margin:0;font-family:Nunito,system-ui,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;font-size:18px}
+a{color:var(--violet)}
+.wrap{max-width:820px;margin:0 auto;padding:0 20px}
+header.top{position:sticky;top:0;z-index:30;backdrop-filter:blur(12px);background:color-mix(in srgb,var(--bg) 80%,transparent);border-bottom:1px solid var(--line)}
+header.top .wrap{max-width:1160px;display:flex;align-items:center;gap:14px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:18px;text-decoration:none;color:var(--ink)}
+.logo img{width:38px;height:38px;border-radius:50%;box-shadow:0 3px 10px rgba(139,108,255,.35)}
+header.top nav{margin-left:auto;display:flex;gap:18px;align-items:center;font-weight:700}
+header.top nav a.lnk{text-decoration:none;color:var(--ink2)}header.top nav a.lnk:hover{color:var(--violet)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:999px;font-weight:800;text-decoration:none;border:0;font-size:16px;background:linear-gradient(135deg,var(--pink),var(--violet));color:#fff;box-shadow:0 10px 24px rgba(255,111,174,.35)}
+.btn.sm{padding:9px 16px;font-size:14px}
+@media (max-width:640px){header.top nav a.lnk{display:none}}
+.crumbs{font-size:14px;color:var(--ink2);margin:26px 0 0}.crumbs a{color:var(--ink2)}
+h1{font-size:clamp(30px,4.6vw,44px);line-height:1.12;margin:14px 0 12px;font-weight:900;letter-spacing:-.3px}
+.lead{font-size:20px;color:var(--ink2);margin:0 0 8px}
+.meta{font-size:14px;color:var(--ink2);margin-bottom:26px}
+article h2{font-size:27px;line-height:1.2;margin:38px 0 10px;font-weight:900}
+article h3{font-size:21px;margin:26px 0 8px}
+article p,article li{color:var(--ink)}
+article li{margin:6px 0}
+article code{background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:1px 7px;font-size:.88em;word-break:break-word}
+article .tip,article .warn{border-radius:18px;padding:14px 18px;margin:18px 0;border:1px solid var(--line)}
+article .tip{background:var(--mint2)}article .warn{background:var(--pink2)}
+article .tip p,article .warn p{margin:0}
+article table{width:100%;border-collapse:collapse;margin:16px 0;font-size:16px}
+article th,article td{border:1px solid var(--line);padding:8px 10px;text-align:left;overflow-wrap:anywhere}article th{background:var(--bg2)}
+.cta{background:linear-gradient(135deg,var(--violet2),var(--pink2));border-radius:28px;padding:28px;margin:44px 0 10px;display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center}
+.cta img{width:96px;height:96px;border-radius:50%;border:4px solid #fff;box-shadow:var(--sh)}
+.cta h2{margin:0 0 6px;font-size:24px}.cta p{margin:0 0 14px;color:var(--ink2)}.cta .note{font-size:13px;margin:10px 0 0}
+@media (max-width:600px){.cta{grid-template-columns:1fr;text-align:center}.cta img{margin:0 auto}}
+article details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 18px;margin:10px 0}
+article summary{font-weight:800;cursor:pointer}article details p{margin:10px 0 2px}
+article figure{margin:20px 0}article figure img{max-width:100%;height:auto;border-radius:16px;border:1px solid var(--line);box-shadow:var(--sh)}
+article figcaption{font-size:14px;color:var(--ink2);margin-top:6px}
+.related{margin:34px 0}.related h2{font-size:22px}
+.cards{display:grid;gap:14px}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;box-shadow:var(--sh);text-decoration:none;color:var(--ink)}
+.card b{display:block;font-size:19px;margin-bottom:4px}.card span{color:var(--ink2);font-size:15.5px}
+.card:hover b{color:var(--violet)}
+.langs{font-size:15px;color:var(--ink2);margin:26px 0}
+footer{padding:40px 0 60px;color:var(--ink2);font-size:14px;text-align:center}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Sprawdzanie pliku błędu The Sims 4","description":"Przeciągnij lastException.txt lub mc_lastexception.html i zobacz, który mod prawdopodobnie zepsuł The Sims 4. Za darmo, plik zostaje na twoim komputerze.","inLanguage":"pl","datePublished":"2026-12-27","dateModified":"2026-12-27","image":"https://sims4moddoctor.com/img/pl/home.webp","mainEntityOfPage":"https://sims4moddoctor.com/pl/guides/crash-report-reader/","author":{"@type":"Organization","@id":"https://sims4moddoctor.com/#org","name":"Sims 4 Mod Doctor","url":"https://sims4moddoctor.com/"},"publisher":{"@type":"Organization","@id":"https://sims4moddoctor.com/#org","name":"Sims 4 Mod Doctor","url":"https://sims4moddoctor.com/","logo":{"@type":"ImageObject","url":"https://sims4moddoctor.com/img/favicon.png"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Strona główna","item":"https://sims4moddoctor.com/pl/"},{"@type":"ListItem","position":2,"name":"Poradniki","item":"https://sims4moddoctor.com/pl/guides/"},{"@type":"ListItem","position":3,"name":"Sprawdzanie pliku błędu The Sims 4"}]},{"@type":"WebApplication","name":"Sprawdzanie pliku błędu The Sims 4","description":"Przeciągnij lastException.txt lub mc_lastexception.html i zobacz, który mod prawdopodobnie zepsuł The Sims 4. Za darmo, plik zostaje na twoim komputerze.","url":"https://sims4moddoctor.com/pl/guides/crash-report-reader/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"inLanguage":"pl","publisher":{"@id":"https://sims4moddoctor.com/#org"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"FAQPage","url":"https://sims4moddoctor.com/pl/guides/crash-report-reader/","inLanguage":"pl","mainEntity":[{"@type":"Question","name":"Czy mój plik jest gdzieś wysyłany?","acceptedAnswer":{"@type":"Answer","text":"Nie. Czyta go skrypt w twojej przeglądarce i nic nie trafia na serwer. Treść pliku nie trafia też do statystyk strony."}},{"@type":"Question","name":"W pliku jest tylko kod gry. Co to znaczy?","acceptedAnswer":{"@type":"Answer","text":"Z takiego pliku nie da się wskazać moda. To może być błąd samej gry, ale modów też nie można wykluczyć. Sprawdź grę bez modów, a potem użyj metody 50/50."}},{"@type":"Question","name":"Czy mogę od razu usunąć wskazany mod?","acceptedAnswer":{"@type":"Answer","text":"Najpierw go zaktualizuj. Jeśli nie ma aktualizacji, przenieś plik z Mods na pulpit i sprawdź grę: łatwo go potem przywrócić."}}]}]}</script>
+<!-- Yandex.Metrika counter -->
+<script>
+(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();
+for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return}}
+k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=114937918','ym');
+ym(114937918,'init',{ssr:true,webvisor:false,clickmap:false,referrer:document.referrer,url:location.href,accurateTrackBounce:true,trackLinks:false});
+document.addEventListener('click',function(e){var t=e.target;if(!t||!t.closest)return;
+if(t.closest('.yt button.play,.chapters button')){ym(114937918,'reachGoal','video');return}
+var a=t.closest('a[href]');if(!a)return;var h=a.href;
+if(h.indexOf('apps.microsoft.com')>=0||h.indexOf('/releases')>=0)ym(114937918,'reachGoal','download');
+else if(h.indexOf('t.me/')>=0)ym(114937918,'reachGoal','telegram');},true);
+</script>
+<!-- /Yandex.Metrika counter -->
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="/pl/"><img src="/img/avatar_channel.webp" alt="">Sims 4 Mod Doctor</a>
+  <nav><a class="lnk" href="/pl/guides/">Wszystkie poradniki</a><a class="btn sm" href="https://apps.microsoft.com/detail/9NVDN0L32K43?cid=site-check">⬇ Pobierz</a></nav>
+</div></header>
+<main class="wrap">
+<div class="crumbs"><a href="/pl/">Strona główna</a> › <a href="/pl/guides/">Poradniki</a> › Sprawdzanie pliku błędu The Sims 4</div>
+<article>
+<h1>Sprawdzanie pliku błędu The Sims 4</h1>
+<p class="lead">Gra albo MCCC zapisały błąd, a plik jest niezrozumiały? Przeciągnij go tutaj: strona znajdzie mody wymienione w błędzie i wyjaśni go prostymi słowami.</p>
+<div class="meta">Zaktualizowano: 27 grudnia 2026</div>
+<style>
+.lr-drop{border:3px dashed var(--violet);border-radius:var(--r);background:var(--bg2);padding:30px 20px;text-align:center;margin:22px 0 14px}
+.lr-drop.over{background:var(--violet2);border-style:solid}
+.lr-drop b{display:block;font-size:22px;font-weight:900;margin-bottom:4px}.lr-drop .or{color:var(--ink2);margin:4px 0 10px}
+.lr-drop input{position:absolute;width:1px;height:1px;opacity:0}.lr-drop label{cursor:pointer}
+.lr-drop input:focus-visible+label,.lr-row button:focus-visible{outline:3px solid var(--violet);outline-offset:3px}
+.lr-priv{font-size:16px;color:var(--ink2)!important;margin:14px 0 0}
+#lr textarea{width:100%;min-height:110px;font:15px/1.5 ui-monospace,Consolas,monospace;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.lr-row{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}.lr-row button{font-family:inherit;cursor:pointer}
+.lr-row .lr-ghost{background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.lr-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;margin:14px 0;box-shadow:var(--sh);overflow-wrap:anywhere}
+.lr-card.hot{border:2px solid var(--pink)}.lr-card h3{margin:2px 0 6px}.lr-card p{margin:8px 0}.lr-sub{font-weight:700}
+.lr-tag{font-size:14px;font-weight:800;color:var(--ink2)}
+.lr-warn{background:var(--pink2);border-radius:16px;padding:12px 16px}.lr-note{color:var(--ink2)!important}
+#lr-out{scroll-margin-top:80px}#lr-out h2{overflow-wrap:anywhere}
+</style>
+<div id="lr" class="ym-hide-content">
+<div class="lr-drop" id="lr-drop"><b>Przeciągnij tutaj plik błędu</b><div class="or">lub</div>
+<input type="file" id="lr-file" class="ym-disable-keys" accept=".txt,.html,.htm,.log"><label class="btn" for="lr-file">Wybierz plik</label>
+<p class="lr-priv">🔒 Plik jest czytany tylko w twojej przeglądarce i nigdzie nie jest wysyłany.</p></div>
+<p><label for="lr-text"><b>Albo wklej tekst błędu</b></label></p>
+<textarea id="lr-text" class="ym-disable-keys" spellcheck="false" autocomplete="off" placeholder="Tekst z lastException.txt lub mc_lastexception.html albo kod błędu"></textarea>
+<div class="lr-row"><button type="button" class="btn sm" id="lr-go">Sprawdź tekst</button><button type="button" class="btn sm lr-ghost" id="lr-clear">Wyczyść</button></div>
+<div id="lr-out" aria-live="polite"></div>
+<div id="lr-next" hidden><h2>Co dalej</h2><ul><li><a href="../lastexception/">Pliki LastException: co to jest i jak znaleźć dzięki nim zepsuty mod</a></li><li><a href="../find-broken-mod-50-50/">Jak znaleźć zepsuty mod metodą 50/50</a></li><li><a href="../broken-mods/">Zepsute mody Sims 4: patch 1.130</a></li></ul><p><a class="btn" href="https://apps.microsoft.com/detail/9NVDN0L32K43?cid=site-check">⬇ Pobierz za darmo</a></p></div>
+</div>
+<script type="application/json" id="lr-t">{"det":"Szczegóły","h_res":"Co jest w pliku","e_empty":"Plik jest pusty: nie ma w nim błędów.","e_binary":"To nie jest plik tekstowy. Potrzebny jest plik błędu gry: lastException.txt, lastUIException.txt lub mc_lastexception.html.","e_foreign":"To nie wygląda na plik błędu The Sims 4. Potrzebny jest lastException.txt, lastUIException.txt, mc_lastexception.html albo raport Better Exceptions.","e_unclear":"To plik błędu, ale bez czytelnego opisu. Wywołaj błąd w grze jeszcze raz i sprawdź nowy plik.","e_crash":"Plik lastCrash nie pokazuje winowajcy: to tylko zapis, że gra się wysypała. Sprawdź lastException z tą samą godziną, a jeśli go nie ma, użyj metody 50/50.","e_read":"Nie udało się odczytać pliku. Spróbuj ponownie albo wklej jego tekst.","n_cut":"Plik jest duży, więc odczytano tylko jego koniec: tam są najnowsze błędy.","n_old":"Ostatni błąd ma ponad miesiąc. Możliwe, że już go nie ma: sprawdź świeży plik.","v_high":"Prawdopodobny winowajca","v_med":"Możliwy winowajca","v_low":"Wymieniony w błędzie","v_none":"Nie wskazano moda","v_lib":"Wspólna biblioteka modów","w_high":"Ten mod jest wymieniony w błędzie i nie widać w nim innych modów. To mocna wskazówka, ale nie dowód.","w_med":"Ten mod jest wymieniony w błędzie, ale są tam też inne: {o}. Winowajca może być wśród nich.","w_low":"Ten plik jest tylko wspomniany w tekście błędu. Możliwe, że to on jest przyczyną.","w_guess":"Skrypt {m} nie pochodzi z gry, prawdopodobnie to część moda. Poszukaj w folderze Mods pliku o podobnej nazwie.","w_via":"Błąd pojawił się wewnątrz {lib}, ale prawdopodobnie wywołał go {m}. Najpierw zaktualizuj oba.","w_libbug":"Różne mody ({n}) wywołują ten sam błąd w {lib}. Prawdopodobnie problemem jest sama biblioteka: zaktualizuj ją najpierw.","w_lib":"Błąd wystąpił wewnątrz {m}. Bez tej biblioteki inne mody nie zadziałają, więc zaktualizuj ją zamiast usuwać.","w_wrap":"W błędzie są wymienione {o}, ale prawdopodobnie tylko przekazały go dalej. Sam błąd wystąpił w kodzie gry.","w_tn":"W błędzie jest nazwa ustawienia {t}. Takie nazwy często zaczynają się od nicku twórcy lub nazwy moda: poszukaj jej w folderze Mods.","todo":"Co zrobić:","d_exc":"Tekst błędu","d_where":"Miejsce w modzie","d_count":"Ile razy","d_when":"Kiedy","d_ver":"Wersja gry","be_cause":"Better Exceptions uważa ten mod za prawdopodobną przyczynę ({n}%)","be_bad":"Better Exceptions oznaczył te mody jako zepsute, przestarzałe lub niekompletne","be_risky":"Better Exceptions: te mody mogą nie pasować do nowej wersji gry","more":"Więcej błędów w pliku: {n}. Zacznij od tych powyżej.","codes":"Kody błędów w tekście","a_upd":"Pobierz najnowszą wersję od twórcy. Jeśli jej nie ma, wyjmij mod z folderu Mods i sprawdź grę bez niego.","busy":"Czytam plik…","rules":{"memory":["Grze zabrakło pamięci","Grze zabrakło pamięci RAM i nie mogła dokończyć rozpoczętego.","Przed grą zamknij przeglądarkę i inne programy. Jeśli masz bardzo dużo modów i CC, wyjmij część najcięższych."],"recursion":["Mody zapętliły się","Kod poszedł w koło i nie mógł się zatrzymać. Zwykle tak bywa, gdy dwa mody przechwytują to samo miejsce w grze albo jeden mod jest zainstalowany dwa razy.","Sprawdź, czy w Mods nie ma dwóch kopii tego samego moda, i zaktualizuj mody z tego błędu. Jeśli to nie pomoże, znajdź winowajcę metodą 50/50."],"file_locked":["Mod nie mógł otworzyć pliku","Mod nie mógł odczytać ani zapisać pliku: trzyma go inny program — najczęściej OneDrive, antywirus lub otwarty edytor.","Wyłącz folder „Electronic Arts” z synchronizacji OneDrive i dodaj go do wyjątków antywirusa. Zamknij programy, które mogły otworzyć pliki moda, i uruchom grę ponownie."],"file_missing":["Mod nie znalazł swojego pliku","Mod szukał swojego pliku (ustawień albo własnej części) i nie znalazł. Wygląda na to, że mod jest zainstalowany niecałkowicie.","Pobierz moda jeszcze raz od autora i połóż w Mods wszystkie pliki z archiwum, a nie tylko jeden."],"os_error":["Błąd przy pracy z plikami","Mod albo gra potknęły się o plik na dysku: jest zajęty, uszkodzony albo ścieżka do niego jest za długa.","Sprawdź, czy na dysku jest miejsce, folder „Electronic Arts” nie jest w OneDrive, a antywirus go nie rusza. Zbyt długie nazwy folderów z modami lepiej skrócić."],"encoding":["Mod nie mógł odczytać tekstu","Mod nie mógł odczytać pliku tekstowego: zwykle to krzywo zapisane tłumaczenie albo plik ustawień moda w złym kodowaniu. Tak bywa też, gdy w ścieżce do folderu gry są rosyjskie litery.","Usuń tłumaczenie tego moda (albo pobierz tłumaczenie jeszcze raz) i usuń pliki ustawień moda — stworzy je od nowa. Jeśli nazwa folderu użytkownika Windows jest po rosyjsku — napisz do autora moda, to jego błąd."],"import_library":["Mod potrzebuje innego moda","Ten mod potrzebuje innego moda — {lib}, a gra go nie znalazła (albo jest za stary).","Zainstaluj {lib} ze strony autora i połóż w Mods. Jeśli już jest zainstalowany — zaktualizuj go do ostatniej wersji i sprawdź, czy jego plik .ts4script leży nie głębiej niż jeden folder."],"import_generic":["Mod nie mógł się wczytać","Mod nie mógł podłączyć swojej części ani części gry ({module}). Zwykle oznacza to, że mod jest przestarzały po aktualizacji gry albo zainstalowany niecałkowicie, albo potrzebuje innego moda, którego nie ma.","Najpierw zainstaluj to, czego brakuje ({module}): przeczytaj na stronie moda, czego potrzebuje, i połóż w Mods wszystkie pliki z archiwum. Potem pobierz świeżą wersję moda od autora. Jeśli aktualizacji nie ma — usuń moda i poczekaj, aż autor go naprawi."],"pack_safe":["Mod odwołuje się do czegoś, czego nie ma w grze","Mod odwołuje się do czegoś, czego nie ma w grze (często z dodatku, którego nie masz, albo usuniętego w aktualizacji gry). Gra to pomija i działa dalej — zwykle jest to nieszkodliwe.","Nic nie trzeba robić. Jeśli akurat z tym modem coś jest nie tak w grze — zajrzyj na jego stronę."],"missing_pack":["Mod potrzebuje dodatku, którego nie ma","Mod potrzebuje zawartości z dodatku (albo pakietu gry, katalogu), którego nie masz, albo nie zainstalował się do końca.","Zobacz na stronie moda, jakich dodatków wymaga. Jeśli je masz — napraw grę: w EA app — „Moja kolekcja” → trzy kropki przy grze → „Napraw”; w Steam — „Właściwości” → „Zainstalowane pliki” → „Sprawdź spójność plików gry”. Jeśli nie — tego moda lepiej usunąć."],"tuning":["Gra nie mogła odczytać ustawień moda","Gra nie mogła wczytać ustawień z jakiegoś moda. Zwykle mod jest zrobiony pod inną wersję gry, potrzebuje dodatku, którego nie ma, albo innego moda, którego brakuje.","Zaktualizuj mody, które dodają interakcje, cechy i obiekty. Sprawdź na stronach twórców, czy nie wymagają dodatków lub innych modów."],"attr_module":["Mod jest przestarzały po aktualizacji gry","Mod sięgnął do części gry, którą EA usunęła lub przemianowała w aktualizacji. Czyli mod jest zrobiony pod starą wersję gry.","Pobierz świeżą wersję moda od autora. Jeśli jej jeszcze nie ma — usuń moda i poczekaj: po patchach autorzy zwykle naprawiają mody w kilka dni."],"attr_none":["Mod nie znalazł tego, z czym pracuje","Mod oczekiwał Sima, przedmiotu lub parceli, a zamiast tego była pustka. Tak bywa, jeśli mod jest przestarzały albo pracuje z obiektem, którego już nie ma (usunięty mod, Sim, przedmiot).","Zaktualizuj moda. Jeśli błąd pojawił się po usunięciu innego moda — to resztki w zapisie: zwykle wystarczy wejść na parcelę i z niej wyjść. Jeśli się powtarza — napisz do autora moda."],"attr_object":["Mod jest przestarzały albo konfliktuje","Mod sięgnął do właściwości, której już nie ma. Zwykle mod jest przestarzały po aktualizacji gry albo zepsuł go inny mod, który zmienia to samo.","Zaktualizuj ten mod. Jeśli nie pomogło — zaktualizuj mody, które zmieniają to samo, albo usuń ten."],"type_args":["Mod jest przestarzały: gra się zmieniła","Mod wywołuje funkcję gry po staremu, a w aktualizacji EA zmieniła, co jej trzeba przekazywać. Mod jest zrobiony pod starą wersję gry.","Pobierz świeżą wersję moda od autora. Jeśli jej nie ma — usuń moda do czasu aktualizacji."],"key_error":["Mod nie znalazł potrzebnego wpisu","Mod szukał wpisu (Sima, przedmiotu, ustawienia) po nazwie i nie znalazł. Najczęściej mod jest przestarzały albo czeka na innego moda, którego nie ma.","Zaktualizuj moda i wszystko, czego potrzebuje (zobacz stronę moda). Jeśli błąd pojawił się po usunięciu innego moda — to resztki w zapisie, napisz do autora."],"index_error":["Mod pomylił się w obliczeniach","Mod oczekiwał więcej danych, niż dostał (na przykład lista Simów okazała się pusta).","Zaktualizuj moda. Jeśli aktualizacji nie ma, a błąd przeszkadza — usuń go albo napisz do autora."],"value_error":["Mod dostał nieodpowiednią wartość","Mod dostał wartość, z którą nie umie pracować: na przykład złe ustawienie albo dane zmienione po aktualizacji gry.","Zaktualizuj moda. Jeśli mod ma własne ustawienia — zresetuj je. Nie pomogło — usuń moda albo napisz do autora."],"zone_load":["Błąd przy wczytywaniu parceli","Błąd wystąpił, gdy gra wczytywała parcelę. Przez takie błędy gra może zawiesić się na ekranie ładowania albo wyrzucić do menu. Modów w tym błędzie nie widać.","Zamknij grę i usuń localthumbcache.package w folderze The Sims 4: to bezpieczne, gra utworzy nowy. Jeśli błąd pojawia się tylko z modami, użyj metody 50/50."],"game_only":["Błąd w kodzie samej gry","W tym błędzie widać tylko kod gry, modów w nim nie ma. Najpewniej to bug gry albo zepsuta pamięć podręczna. Mod też może być winny, ale po pliku błędów tego nie widać.","Zamknij grę i usuń localthumbcache.package w folderze The Sims 4: to bezpieczne, gra utworzy nowy. Jeśli błąd pojawia się tylko z modami, użyj metody 50/50."],"mod_generic":["Błąd w modzie","W tym modzie wystąpił błąd. Przyczyna po pliku błędów jest niejasna, ale błąd wystąpił w jego kodzie.","Zaktualizuj moda u autora. Jeśli aktualizacji nie ma, a błąd przeszkadza w grze — usuń moda."],"ui_game":["Błąd w oknie gry (interfejs)","Zepsuło się okno lub menu gry. W stosie błędu widać tylko kod gry (albo mody-przechwytywacze, które go tylko przekazały), więc z pliku nie da się poznać, czy winny jest jakiś mod.","Jeśli okno działa normalnie, nic nie rób. Jeśli psuje się ciągle, zaktualizuj mody zmieniające menu i okna, a potem użyj metody 50/50."],"ui_mod":["Błąd w oknie gry z powodu modu","Okno lub menu gry zepsuło się na kodzie modu: jego plik jest w stosie błędu.","Zaktualizuj ten mod u autora. Jeśli aktualizacji nie ma, a okno przeszkadza w grze — usuń mod."]},"ctx":["Stało się to podczas wczytywania parceli — dlatego gra mogła zawiesić się na ładowaniu.","Stało się to przy zapisie — na wszelki wypadek zapisuj w nowy slot."],"windows":["kołowe menu działań","okno wyboru z listy","wyskakujące powiadomienie","okno dialogowe","tworzenie postaci (CAS)","tryb budowania i kupowania","Galeria","ekran wczytywania","pliki wyglądu okien (GFX)"],"win":"Wygląda na to, że zepsuło się: {w}."}</script>
+<script src="/js/log-reader.js?v=d4f27bac" defer></script>
+
+<h2>Jakie pliki pasują</h2>
+<ul><li><code>lastException.txt</code>: błąd w logice gry, najbardziej przydatny plik;</li><li><code>lastUIException.txt</code>: błąd w oknach i menu;</li><li><code>mc_lastexception.html</code>: raport MCCC, leży w folderze MCCC wewnątrz Mods;</li><li><code>BE-ExceptionReport.html</code>: raport moda Better Exceptions;</li><li><code>lastCrash.txt</code>: tylko zapis awarii, bez winowajcy.</li></ul>
+
+<h2>Jak sprawdzić plik</h2>
+<ol><li>Otwórz folder <code>Dokumenty\Electronic Arts\The Sims 4</code> i znajdź najnowszy plik <code>lastException</code>.</li><li>Przeciągnij go na pole powyżej albo kliknij „Wybierz plik”.</li><li>Zaktualizuj lub usuń wskazany mod i sprawdź grę. Jeśli błąd został, sprawdź nowy plik.</li></ol>
+
+<h2>Czego ta strona nie potrafi</h2>
+<p>Strona widzi tylko tekst błędu, a nie twój folder Mods. Pokazuje, który mod jest wymieniony, ale nie może udowodnić jego winy. Czasem mod psuje grę pośrednio i w pliku widać tylko kod gry. Wtedy pomaga <a href="../find-broken-mod-50-50/">metoda 50/50</a>.</p>
+
+<details><summary>Czy mój plik jest gdzieś wysyłany?</summary><p>Nie. Czyta go skrypt w twojej przeglądarce i nic nie trafia na serwer. Treść pliku nie trafia też do statystyk strony.</p></details>
+<details><summary>W pliku jest tylko kod gry. Co to znaczy?</summary><p>Z takiego pliku nie da się wskazać moda. To może być błąd samej gry, ale modów też nie można wykluczyć. Sprawdź grę bez modów, a potem użyj metody 50/50.</p></details>
+<details><summary>Czy mogę od razu usunąć wskazany mod?</summary><p>Najpierw go zaktualizuj. Jeśli nie ma aktualizacji, przenieś plik z Mods na pulpit i sprawdź grę: łatwo go potem przywrócić.</p></details>
+</article>
+<div class="cta"><img src="/img/avatar_channel.webp" alt=""><div>
+  <h2>Niech Doktor Moddi sprawdzi to za ciebie</h2><p>Sims 4 Mod Doctor za darmo sprawdzi folder Mods, znajdzie uszkodzone, przestarzałe i zdublowane pliki i przeniesie je do kwarantanny. Wszystko, co usunięte, wraca jednym kliknięciem.</p>
+  <a class="btn" href="https://apps.microsoft.com/detail/9NVDN0L32K43?cid=site-check">⬇ Pobierz za darmo</a>
+  <p class="note">Windows 10/11 · w Microsoft Store · sprawdzanie modów za darmo na zawsze</p>
+</div></div>
+
+<div class="related"><h2>Więcej poradników</h2><div class="cards"><a class="card" href="/pl/guides/lastexception/"><b>Pliki LastException: co to jest i jak znaleźć dzięki nim zepsuty mod</b><span>W folderze The Sims 4 pojawiły się pliki lastException.txt? Co to jest, jak je przeczytać bez programowania i jak dzięki nim znaleźć zepsuty mod.</span></a><a class="card" href="/pl/guides/mccc-error/"><b>Błąd MCCC: co znaczy okno z błędem i jak znaleźć winowajcę</b><span>W grze wyskoczyło okno MCCC z błędem i plikiem mc_lastexception.html? Wyjaśniamy, co znaczy, jak znaleźć winny mod i dlaczego zwykle nie zawinił sam MCCC.</span></a><a class="card" href="/pl/guides/broken-mods/"><b>Zepsute mody Sims 4: patch 1.130</b><span>Które mody do The Sims 4 zepsuł patch 1.130, które trzeba zaktualizować, a które działają. Lista ze źródłami, sprawdzona 27 grudnia 2026.</span></a><a class="card" href="/pl/guides/find-broken-mod-50-50/"><b>Jak znaleźć zepsuty mod metodą 50/50</b><span>Gra się wywala, a nie wiadomo, który mod zawinił? Metoda 50/50 znajdzie zepsuty mod nawet wśród tysięcy plików w 10–12 uruchomień. Krok po kroku.</span></a></div></div>
+<div class="langs">Ten poradnik w innych językach: <a href="/guides/crash-report-reader/" hreflang="ru">Русский</a> · <a href="/en/guides/crash-report-reader/" hreflang="en">English</a> · <a href="/pt/guides/crash-report-reader/" hreflang="pt-BR">Português</a> · <a href="/es/guides/crash-report-reader/" hreflang="es">Español</a> · <a href="/de/guides/crash-report-reader/" hreflang="de">Deutsch</a> · <a href="/fr/guides/crash-report-reader/" hreflang="fr">Français</a> · <a href="/it/guides/crash-report-reader/" hreflang="it">Italiano</a> · <a href="/uk/guides/crash-report-reader/" hreflang="uk">Українська</a> · <a href="/zh/guides/crash-report-reader/" hreflang="zh-Hans">简体中文</a></div>
+</main>
+<footer><div class="wrap">
+  © Sims 4 Mod Doctor · <a href="/pl/">Strona główna</a> · <a href="/pl/guides/">Poradniki</a> · <a href="https://github.com/leva000111/Sims4ModDoctor-App">Program na GitHubie</a> · <a href="https://t.me/sims4moddoctor">Kanał</a> · <a href="https://t.me/sims4moddoctor_chat">Społeczność</a><br>
+  Sims 4 Mod Doctor to niezależny program, niepowiązany z Electronic Arts. The Sims to znak towarowy Electronic Arts Inc.
+</div></footer>
+</body>
+</html>

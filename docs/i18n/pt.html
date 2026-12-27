@@ -39,9 +39,7 @@ d.children[0].textContent=T[w][0];var a=d.children[1];a.textContent=T[w][1];a.hr
 d.children[2].onclick=function(){keep(cur);d.remove()};document.body.insertBefore(d,document.body.firstChild)})})();
 function mdSiteLang(v){try{localStorage.setItem("md_site_lang",v)}catch(e){}location.href=v==="ru"?"/":"/"+v+"/"}</script>
 <script>if(/\.pages\.dev$/.test(location.hostname))location.replace("https://sims4moddoctor.com"+location.pathname+location.search+location.hash)</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link href="/fonts/nunito.css" rel="stylesheet">
 <style>
 :root{
   --bg:#fbf8ff; --bg2:#f3edff; --card:#ffffff; --ink:#2a2344; --ink2:#5e577c; --line:#ebe4fb;
@@ -205,6 +203,7 @@ nav.links a[href="#how"],nav.links a[href="#community"]{display:none}
 /* частые проблемы */
 .topg{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:28px}
 .topg a{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 20px;box-shadow:var(--sh);font-weight:800;text-decoration:none;color:var(--ink)}.topg a:hover{color:var(--violet)}
+.topg a:first-child{grid-column:1/-1;border:2px solid var(--violet)}
 @media (max-width:640px){.topg{grid-template-columns:1fr}}
 /* /частые проблемы */
 </style>
@@ -216,7 +215,7 @@ nav.links a[href="#how"],nav.links a[href="#community"]{display:none}
   <a class="logo" href="#"><img src="img/avatar_channel.webp" alt="">Sims 4 Mod Doctor</a>
   <nav class="links"><a href="#features">Recursos</a><a href="#how">Como funciona</a><a href="#pro">Versão PRO</a><a href="#faq">Dúvidas</a><a href="#community">Comunidade</a><a href="guides/" data-seo="guides">Guias</a></nav>
   <select class="langsel" aria-label="Language" onchange="mdSiteLang(this.value)" translate="no"><option value="ru" selected>🇷🇺 Русский</option><option value="en">🇺🇸 English</option><option value="pt">🇧🇷 Português</option><option value="es">🇪🇸 Español</option><option value="de">🇩🇪 Deutsch</option><option value="fr">🇫🇷 Français</option><option value="pl">🇵🇱 Polski</option><option value="it">🇮🇹 Italiano</option><option value="uk">🇺🇦 Українська</option><option value="zh">🇨🇳 简体中文</option></select>
-  <a class="btn pri sm" href="https://apps.microsoft.com/detail/9NVDN0L32K43">⬇ Microsoft Store</a>
+  <a class="btn pri sm" href="https://apps.microsoft.com/detail/9NVDN0L32K43?cid=site-home">⬇ Microsoft Store</a>
   <a class="btn ghost sm" href="https://github.com/leva000111/Sims4ModDoctor-App/releases/latest/download/Sims4ModDoctor.exe">⬇ GitHub (.exe)</a>
 </div></header>
 
@@ -231,7 +230,7 @@ nav.links a[href="#how"],nav.links a[href="#community"]{display:none}
       <h1>Doutor Moddi <span class="grad">cuida dos seus mods</span></h1>
       <p class="lead">O jogo trava depois de um cabelo novo? Saiu um patch e metade dos mods parou de funcionar? Eu encontro o que está quebrado, tiro o que sobra e deixo o jogo nos trinques. E tudo o que eu tirar volta com um clique só 💚</p>
       <div id="download"><strong>Baixar grátis</strong>
-        <div class="cta downloads"><a class="btn pri" href="https://apps.microsoft.com/detail/9NVDN0L32K43">⬇ Microsoft Store</a><a class="btn ghost" href="https://github.com/leva000111/Sims4ModDoctor-App/releases/latest/download/Sims4ModDoctor.exe">⬇ GitHub (.exe)</a></div>
+        <div class="cta downloads"><a class="btn pri" href="https://apps.microsoft.com/detail/9NVDN0L32K43?cid=site-home">⬇ Microsoft Store</a><a class="btn ghost" href="https://github.com/leva000111/Sims4ModDoctor-App/releases/latest/download/Sims4ModDoctor.exe">⬇ GitHub (.exe)</a></div>
         <div class="note">Não consegue instalar pela Store? Baixe o arquivo .exe do GitHub e execute-o.</div>
       </div>
       <div class="cta">
@@ -296,6 +295,7 @@ nav.links a[href="#how"],nav.links a[href="#community"]{display:none}
 <section id="problems" data-seo="top"><div class="wrap">
   <h2>Problemas comuns</h2>
   <div class="topg">
+    <a href="guides/crash-report-reader/">Leitor de arquivos de erro do The Sims 4</a>
     <a href="guides/broken-mods/">Mods quebrados do The Sims 4: patch 1.130</a>
     <a href="guides/crash-to-desktop/">The Sims 4 fecha sozinho sem erro: passo a passo para resolver</a>
     <a href="guides/game-wont-start/">The Sims 4 não abre: o que conferir, em ordem</a>
@@ -324,7 +324,7 @@ nav.links a[href="#how"],nav.links a[href="#community"]{display:none}
     <div class="plan">
       <h3>Grátis</h3><div class="price">0 ⭐</div><div class="note">para sempre, sem cadastro</div>
       <ul><li>Verificação de mods e correção do que for encontrado</li><li>Busca 50/50 manual</li><li>Quarentena, cópias e "O que eu fiz"</li><li>Jogos salvos e histórico de jogos</li><li>“O que trava” e verificação online dos mods</li><li>Códigos de erro e relatório de ajuda</li></ul>
-      <div class="cta downloads"><a class="btn pri" href="https://apps.microsoft.com/detail/9NVDN0L32K43">⬇ Microsoft Store</a><a class="btn ghost" href="https://github.com/leva000111/Sims4ModDoctor-App/releases/latest/download/Sims4ModDoctor.exe">⬇ GitHub (.exe)</a></div>
+      <div class="cta downloads"><a class="btn pri" href="https://apps.microsoft.com/detail/9NVDN0L32K43?cid=site-home">⬇ Microsoft Store</a><a class="btn ghost" href="https://github.com/leva000111/Sims4ModDoctor-App/releases/latest/download/Sims4ModDoctor.exe">⬇ GitHub (.exe)</a></div>
     </div>
     <div class="plan pro">
       <h3>💎 Versão PRO</h3><div class="note">tudo da versão grátis — e toda a automação</div>
@@ -369,7 +369,7 @@ nav.links a[href="#how"],nav.links a[href="#community"]{display:none}
 </div></section>
 
 <footer><div class="wrap">
-  © Sims 4 Mod Doctor · <a href="https://apps.microsoft.com/detail/9NVDN0L32K43">Baixar</a> · <a href="https://github.com/leva000111/Sims4ModDoctor-App">Programa no GitHub</a> · <a href="https://t.me/sims4moddoctor">Canal</a> · <a href="https://t.me/sims4moddoctor_chat">Comunidade</a> · <a href="guides/" data-seo="guides">Guias</a><br>
+  © Sims 4 Mod Doctor · <a href="https://apps.microsoft.com/detail/9NVDN0L32K43?cid=site-home">Baixar</a> · <a href="https://github.com/leva000111/Sims4ModDoctor-App">Programa no GitHub</a> · <a href="https://t.me/sims4moddoctor">Canal</a> · <a href="https://t.me/sims4moddoctor_chat">Comunidade</a> · <a href="guides/" data-seo="guides">Guias</a><br>
   Sims 4 Mod Doctor é um programa independente, sem ligação com a Electronic Arts. The Sims é marca registrada da Electronic Arts Inc.
 </div></footer>
 
