@@ -24,6 +24,7 @@ Key facts:
 
 - [Sims 4 mod checker](https://sims4moddoctor.com/en/guides/mod-checker/): how to find broken and outdated mods
 - [How Mod Doctor checks your mods](https://sims4moddoctor.com/en/guides/how-it-checks/): what it reads, where it can be wrong, what goes online
+- [Sims 4 mod checking tools compared](https://sims4moddoctor.com/en/guides/compare-mod-tools/): Mod Doctor, PlumbBuddy, TS4 Mod Hound, Better Exceptions, Sims 4 Mod Manager; published by the maker of Mod Doctor
 - [Find a broken mod with the 50/50 method](https://sims4moddoctor.com/en/guides/find-broken-mod-50-50/)
 - [Mods not working after an update](https://sims4moddoctor.com/en/guides/mods-broken-after-patch/)
 - [Mods not showing up](https://sims4moddoctor.com/en/guides/mods-not-showing/): 8 causes and fixes
