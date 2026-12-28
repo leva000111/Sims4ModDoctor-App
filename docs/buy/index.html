@@ -7,6 +7,11 @@
 <title>Sims 4 Mod Doctor — PRO</title>
 <link rel="icon" href="../img/favicon.png">
 <script>if(/\.pages\.dev$/.test(location.hostname))location.replace("https://sims4moddoctor.com"+location.pathname+location.search+location.hash)</script>
+<script>
+// ключ продления убираем из адреса ДО Метрики (её код ниже, перед концом head): в аналитику он попасть не должен
+(function(){var q=new URLSearchParams(location.search),k=new URLSearchParams(location.hash.slice(1)).get("renew")||q.get("renew");
+if(k){window.renewKey=k;q.delete("renew");try{history.replaceState(null,"",location.pathname+(q.toString()?"?"+q:""))}catch(e){}}})();
+</script>
 <link href="/fonts/nunito.css" rel="stylesheet">
 <style>
 :root{--bg:#fbf8ff;--bg2:#f3edff;--card:#fff;--ink:#2a2344;--ink2:#5e577c;--line:#ebe4fb;--pink:#ff6fae;--violet:#8b6cff;--violet2:#e7e0ff;--mint:#3fcf9d;--mint2:#d4f6e9;--sh:0 10px 30px rgba(139,108,255,.12)}
@@ -37,7 +42,7 @@ ol{padding-left:22px}li{margin:4px 0}
 for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return}}
 k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
 (window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=114937918','ym');
-ym(114937918,'init',{ssr:true,webvisor:true,clickmap:true,referrer:document.referrer,url:location.href,accurateTrackBounce:true,trackLinks:true});
+ym(114937918,'init',{ssr:true,webvisor:false,clickmap:false,referrer:document.referrer,url:location.href.split('#')[0].replace(/([?&])renew=[^&]*/,'$1'),accurateTrackBounce:true,trackLinks:false});
 document.addEventListener('click',function(e){var t=e.target;if(!t||!t.closest)return;
 if(t.closest('.yt button.play,.chapters button')){ym(114937918,'reachGoal','video');return}
 var a=t.closest('a[href]');if(!a)return;var h=a.href;
@@ -71,7 +76,7 @@ else if(h.indexOf('t.me/')>=0)ym(114937918,'reachGoal','telegram');},true);
 </div>
 <div class="card hide" id="done">
   <p class="ok"><b id="t_done"></b></p>
-  <div class="key" id="key"></div>
+  <div class="key ym-hide-content" id="key"></div>
   <p><button class="btn pri" id="copy"></button></p>
   <ol id="t_steps"></ol>
 </div>
@@ -213,7 +218,7 @@ if (!T[lang]) { const b = String(navigator.language || "").toLowerCase().split("
 const hq = new URLSearchParams(location.hash.slice(1));
 // ?pay=other — кнопка «Другие способы оплаты» в боте и на главной (на этой странице она переключает вид, ключ продления остаётся): цены сразу в долларах, выбор срока сразу создаёт счёт в @CryptoBot
 let other = q.get("pay") === "other";
-const renew = (hq.get("renew") || q.get("renew") || "").trim();
+const renew = (window.renewKey || hq.get("renew") || q.get("renew") || "").trim();
 if (renew) { try { history.replaceState(null, "", location.pathname + "?lang=" + encodeURIComponent(lang) + (other ? "&pay=other" : "")); } catch (e) { /* старый браузер */ } }
 // приглашение друга: ?ref=КОД (или код, запомненный при прошлом заходе, — 30 дней). Продление по ссылке не считается
 const REF_TTL = 30 * 864e5;
