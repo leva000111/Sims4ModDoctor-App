@@ -4,13 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Sims 4 Mod Doctor — PRO</title>
+<title>Mod Doctor — PRO</title>
 <link rel="icon" href="../img/favicon.png">
 <script>if(/\.pages\.dev$/.test(location.hostname))location.replace("https://sims4moddoctor.com"+location.pathname+location.search+location.hash)</script>
 <script>
 // ключ продления убираем из адреса ДО Метрики (её код ниже, перед концом head): в аналитику он попасть не должен
 (function(){var q=new URLSearchParams(location.search),k=new URLSearchParams(location.hash.slice(1)).get("renew")||q.get("renew");
-if(k){window.renewKey=k;q.delete("renew");try{history.replaceState(null,"",location.pathname+(q.toString()?"?"+q:""))}catch(e){}}})();
+if(k){window.renewKey=k;q.delete("renew");try{history.replaceState(null,"",location.pathname+(q.toString()?"?"+q:""))}catch(e){}}
+// вернулись с оплаты картой: Creem дописывает в адрес номера заказа и покупателя — их в аналитику тоже не отдаём
+if(q.get("card")==="done"||q.get("card")==="app"){window.cardDone=true;window.cardApp=q.get("card")==="app";var l=q.get("lang")||"";try{history.replaceState(null,"",location.pathname+(/^[a-z]{2}$/.test(l)?"?lang="+l:""))}catch(e){}}})();
 </script>
 <link href="/fonts/nunito.css" rel="stylesheet">
 <style>
@@ -31,7 +33,7 @@ h1{font-size:30px;line-height:1.2;margin:6px 0 8px;font-weight:900}.lead{color:v
 .btn.pri{background:linear-gradient(135deg,var(--pink),var(--violet));color:#fff}.btn.sec{background:var(--bg2);color:var(--ink)}
 .ways{display:flex;flex-wrap:wrap;gap:10px}
 .key{font-family:ui-monospace,Consolas,monospace;font-size:22px;font-weight:800;letter-spacing:1px;background:var(--bg2);padding:12px;border-radius:12px;user-select:all;word-break:break-all;margin:10px 0}
-.mut{color:var(--ink2);font-size:15px}.err{color:#d64545}.ok{color:var(--mint)}.hide{display:none}
+.mut a{color:var(--violet)}.mut{color:var(--ink2);font-size:15px}.err{color:#d64545}.ok{color:var(--mint)}.hide{display:none}
 ol{padding-left:22px}li{margin:4px 0}
 .refbox{background:var(--mint2);color:var(--ink);border-radius:14px;padding:12px 16px;margin:0 0 16px;font-weight:800}
 .spin{display:inline-block;width:16px;height:16px;border:3px solid var(--violet2);border-top-color:var(--violet);border-radius:50%;animation:s 1s linear infinite;vertical-align:-3px;margin-right:6px}@keyframes s{to{transform:rotate(360deg)}}
@@ -52,7 +54,7 @@ else if(h.indexOf('t.me/')>=0)ym(114937918,'reachGoal','telegram');},true);
 <!-- /Yandex.Metrika counter -->
 </head>
 <body><div class="wrap">
-<header><img src="../img/avatar_channel.webp" alt=""><b>Sims 4 Mod Doctor</b><span class="sp"></span>
+<header><img src="../img/avatar_channel.webp" alt=""><b>Mod Doctor</b><span class="sp"></span>
 <select id="lang" aria-label="Language"></select></header>
 
 <h1 id="t_h1"></h1>
@@ -60,15 +62,13 @@ else if(h.indexOf('t.me/')>=0)ym(114937918,'reachGoal','telegram');},true);
 <div class="refbox hide" id="refbox"></div>
 <p class="mut"><span id="metricsText"></span> <a href="/privacy/" aria-label="Privacy">ⓘ</a></p>
 <div class="plans" id="plans"></div>
-<p><button class="btn sec" id="otherBtn"></button></p>
+<p class="ways"><button class="btn sec" id="swStars"></button><button class="btn sec" id="swCard"></button><button class="btn sec" id="swCrypto"></button></p>
+<div class="card hide" id="appdone"><p class="ok"><b id="t_app"></b></p></div>
 <p class="mut" id="t_pay"></p>
 
-<div class="card hide" id="method">
-  <p><b id="t_how"></b></p>
-  <div class="ways"><button class="btn pri" id="byStars"></button><button class="btn sec" id="byCrypto"></button></div>
-  <p class="mut" id="t_starTip"></p>
-  <p class="mut" id="t_payNote"></p>
-</div>
+<p class="mut" id="t_cardNote"></p>
+<p class="mut" id="t_starTip"></p>
+<div class="card hide" id="method"><div class="ways"><button class="btn pri" id="payNow"></button></div></div>
 <div class="card hide" id="wait">
   <p><span class="spin"></span><b id="t_wait"></b></p>
   <p class="mut" id="t_wait2"></p>
@@ -81,13 +81,14 @@ else if(h.indexOf('t.me/')>=0)ym(114937918,'reachGoal','telegram');},true);
   <ol id="t_steps"></ol>
 </div>
 <p class="err" id="err"></p>
+<p class="mut"><a href="/terms/" id="lnkTerms"></a> · <a href="/privacy/" id="lnkPriv"></a> · <a href="mailto:support@sims4moddoctor.com">support@sims4moddoctor.com</a></p>
 </div>
 <script>
 (function () {
 const API = "https://moddoctor-license.moddoctor.workers.dev";
 const LANGS = {ru: "Русский", en: "English", pt: "Português", es: "Español", de: "Deutsch", fr: "Français", pl: "Polski", it: "Italiano", uk: "Українська", zh: "简体中文"};
 const T = {
-  ru: {ref: "🎁 Тебя пригласил друг — к ключу на 1 месяц, 3 месяца или 1 год добавится +7 дней PRO в подарок", h1: "PRO-версия Sims 4 Mod Doctor", lead: "Вся автоматика: автопоиск сломанного мода, «День патча», новые моды с проверкой в игре, порядок в CC и многое другое. Проверка модов остаётся бесплатной навсегда.",
+  ru: {ref: "🎁 Тебя пригласил друг — к ключу на 1 месяц, 3 месяца или 1 год добавится +7 дней PRO в подарок", h1: "PRO-версия Mod Doctor", lead: "Вся автоматика: автопоиск сломанного мода, «День патча», новые моды с проверкой в игре, порядок в CC и многое другое. Проверка модов остаётся бесплатной навсегда.",
     week: "1 неделя", month: "1 месяц", quarter: "3 месяца", year: "1 год", lifetime: "Навсегда", best: "выгодно", renew: "Продление ключа",
     pay: "Цены указаны в звёздах Telegram. Заплатить можно звёздами или криптой: выбери тариф, потом способ. Ключ появится на этой странице сам, сразу после оплаты.",
     starTip: "💡 Нет звёзд? В официальном @PremiumBot они обычно дешевле, чем в приложении на телефоне. Если оплата там не прошла, купи звёзды в самом Telegram на телефоне.",
@@ -96,10 +97,10 @@ const T = {
     how: "Как хочешь оплатить?", stars: "Звёздами Telegram", crypto: "Криптой (@CryptoBot)", payNote: "Звёзды продаются в самом Telegram. Сумму в крипте покажет счёт в @CryptoBot (USDT, TON, BTC и другие монеты).",
     wait: "Жду оплату…", wait2: "Оплати счёт в Telegram и не закрывай эту страницу: ключ появится здесь.", open: "Открыть счёт ещё раз",
     done: "Оплата прошла! Твой ключ:", copy: "Скопировать ключ", copied: "Скопировано ✓",
-    steps: ["Открой Sims 4 Mod Doctor.", "Внизу главного экрана нажми «💎 PRO-версия» → «У меня есть ключ».", "Вставь ключ (Ctrl+V) — PRO включится сразу."],
+    steps: ["Открой Mod Doctor.", "Внизу главного экрана нажми «💎 PRO-версия» → «У меня есть ключ».", "Вставь ключ (Ctrl+V) — PRO включится сразу."],
     renewed: "Ключ продлён — в программе ничего вводить не нужно, новый срок подтянется сам.",
     err: "Не получилось создать счёт — попробуй через минуту.", expired: "Счёт устарел — выбери тариф ещё раз."},
-  en: {ref: "🎁 A friend invited you — a 1-month, 3-month or 1-year key gets +7 days of PRO as a gift", h1: "Sims 4 Mod Doctor PRO", lead: "All the automation: auto search for the broken mod, Patch Day, new mods tested in game, tidy CC and much more. Checking mods stays free forever.",
+  en: {ref: "🎁 A friend invited you — a 1-month, 3-month or 1-year key gets +7 days of PRO as a gift", h1: "Mod Doctor PRO", lead: "All the automation: auto search for the broken mod, Patch Day, new mods tested in game, tidy CC and much more. Checking mods stays free forever.",
     week: "1 week", month: "1 month", quarter: "3 months", year: "1 year", lifetime: "Lifetime", best: "best value", renew: "Key renewal",
     pay: "Prices are in Telegram Stars. You can pay with Stars or crypto: pick a plan, then a payment method. Your key appears on this page automatically right after payment.",
     starTip: "💡 No Stars yet? They are usually cheaper in the official @PremiumBot than in the phone app. If the payment there doesn't go through, buy Stars in Telegram itself on your phone.",
@@ -108,10 +109,10 @@ const T = {
     how: "How would you like to pay?", stars: "Telegram Stars", crypto: "Crypto (@CryptoBot)", payNote: "Stars are sold in Telegram itself. The invoice in @CryptoBot shows the amount in crypto (USDT, TON, BTC and other coins).",
     wait: "Waiting for payment…", wait2: "Pay the invoice in Telegram and keep this page open: your key will appear here.", open: "Open the invoice again",
     done: "Payment received! Your key:", copy: "Copy key", copied: "Copied ✓",
-    steps: ["Open Sims 4 Mod Doctor.", "At the bottom of the main screen click “💎 PRO version” → “I have a key”.", "Paste the key (Ctrl+V) — PRO turns on right away."],
+    steps: ["Open Mod Doctor.", "At the bottom of the main screen click “💎 PRO version” → “I have a key”.", "Paste the key (Ctrl+V) — PRO turns on right away."],
     renewed: "Your key is renewed — nothing to enter in the app, the new term is picked up automatically.",
     err: "Couldn't create the invoice — try again in a minute.", expired: "The invoice expired — pick a plan again."},
-  pt: {ref: "🎁 Um amigo te convidou — a chave de 1 mês, 3 meses ou 1 ano ganha +7 dias de PRO de presente", h1: "Sims 4 Mod Doctor PRO", lead: "Toda a automação: busca automática do mod quebrado, Dia do Patch, mods novos testados no jogo, CC organizado e muito mais. A verificação de mods continua grátis para sempre.",
+  pt: {ref: "🎁 Um amigo te convidou — a chave de 1 mês, 3 meses ou 1 ano ganha +7 dias de PRO de presente", h1: "Mod Doctor PRO", lead: "Toda a automação: busca automática do mod quebrado, Dia do Patch, mods novos testados no jogo, CC organizado e muito mais. A verificação de mods continua grátis para sempre.",
     week: "1 semana", month: "1 mês", quarter: "3 meses", year: "1 ano", lifetime: "Para sempre", best: "melhor valor", renew: "Renovação da chave",
     pay: "Os preços estão em Estrelas do Telegram. Você pode pagar com Estrelas ou cripto: escolha o plano e depois a forma de pagamento. A chave aparece nesta página sozinha, logo após o pagamento.",
     starTip: "💡 Não tem estrelas? No @PremiumBot oficial elas costumam ser mais baratas do que no app do celular. Se o pagamento não passar por lá, compre as estrelas no próprio Telegram, no celular.",
@@ -120,10 +121,10 @@ const T = {
     how: "Como você quer pagar?", stars: "Estrelas do Telegram", crypto: "Cripto (@CryptoBot)", payNote: "As estrelas são vendidas no próprio Telegram. O valor em cripto aparece na fatura do @CryptoBot (USDT, TON, BTC e outras moedas).",
     wait: "Aguardando o pagamento…", wait2: "Pague a fatura no Telegram e não feche esta página: a chave vai aparecer aqui.", open: "Abrir a fatura de novo",
     done: "Pagamento recebido! Sua chave:", copy: "Copiar chave", copied: "Copiado ✓",
-    steps: ["Abra o Sims 4 Mod Doctor.", "Na parte de baixo da tela principal, clique em \"💎 Versão PRO\" → \"Tenho uma chave\".", "Cole a chave (Ctrl+V) — o PRO é ativado na hora."],
+    steps: ["Abra o Mod Doctor.", "Na parte de baixo da tela principal, clique em \"💎 Versão PRO\" → \"Tenho uma chave\".", "Cole a chave (Ctrl+V) — o PRO é ativado na hora."],
     renewed: "Sua chave foi renovada — não precisa digitar nada no programa, o novo prazo entra sozinho.",
     err: "Não foi possível criar a fatura — tente de novo em um minuto.", expired: "A fatura expirou — escolha um plano de novo."},
-  es: {ref: "🎁 Te invitó un amigo: la clave de 1 mes, 3 meses o 1 año recibe +7 días de PRO de regalo", h1: "Sims 4 Mod Doctor PRO", lead: "Toda la automatización: búsqueda automática del mod roto, Día del parche, mods nuevos probados en el juego, CC ordenado y mucho más. Revisar mods sigue siendo gratis para siempre.",
+  es: {ref: "🎁 Te invitó un amigo: la clave de 1 mes, 3 meses o 1 año recibe +7 días de PRO de regalo", h1: "Mod Doctor PRO", lead: "Toda la automatización: búsqueda automática del mod roto, Día del parche, mods nuevos probados en el juego, CC ordenado y mucho más. Revisar mods sigue siendo gratis para siempre.",
     week: "1 semana", month: "1 mes", quarter: "3 meses", year: "1 año", lifetime: "Para siempre", best: "mejor precio", renew: "Renovación de la clave",
     pay: "Los precios están en Estrellas de Telegram. Puedes pagar con Estrellas o cripto: elige un plan y luego la forma de pago. La clave aparece en esta página sola, justo después del pago.",
     starTip: "💡 ¿No tienes estrellas? En el @PremiumBot oficial suelen ser más baratas que en la app del móvil. Si el pago no se completa allí, compra las estrellas en el propio Telegram desde el móvil.",
@@ -132,10 +133,10 @@ const T = {
     how: "¿Cómo quieres pagar?", stars: "Estrellas de Telegram", crypto: "Cripto (@CryptoBot)", payNote: "Las estrellas se venden en el propio Telegram. El importe en cripto aparece en la factura de @CryptoBot (USDT, TON, BTC y otras monedas).",
     wait: "Esperando el pago…", wait2: "Paga la factura en Telegram y no cierres esta página: la clave aparecerá aquí.", open: "Abrir la factura otra vez",
     done: "¡Pago recibido! Tu clave:", copy: "Copiar clave", copied: "Copiado ✓",
-    steps: ["Abre Sims 4 Mod Doctor.", "Abajo en la pantalla principal pulsa «💎 Versión PRO» → «Tengo una clave».", "Pega la clave (Ctrl+V): el PRO se activa al instante."],
+    steps: ["Abre Mod Doctor.", "Abajo en la pantalla principal pulsa «💎 Versión PRO» → «Tengo una clave».", "Pega la clave (Ctrl+V): el PRO se activa al instante."],
     renewed: "Tu clave está renovada: no hace falta escribir nada en el programa, el nuevo plazo se aplica solo.",
     err: "No se pudo crear la factura; inténtalo de nuevo en un minuto.", expired: "La factura caducó; elige un plan otra vez."},
-  de: {ref: "🎁 Ein Freund hat dich eingeladen – ein Schlüssel für 1 Monat, 3 Monate oder 1 Jahr bekommt +7 Tage PRO geschenkt", h1: "Sims 4 Mod Doctor PRO", lead: "Die ganze Automatik: automatische Suche nach dem kaputten Mod, Patch-Tag, neue Mods mit Test im Spiel, Ordnung im CC und vieles mehr. Mods prüfen bleibt für immer kostenlos.",
+  de: {ref: "🎁 Ein Freund hat dich eingeladen – ein Schlüssel für 1 Monat, 3 Monate oder 1 Jahr bekommt +7 Tage PRO geschenkt", h1: "Mod Doctor PRO", lead: "Die ganze Automatik: automatische Suche nach dem kaputten Mod, Patch-Tag, neue Mods mit Test im Spiel, Ordnung im CC und vieles mehr. Mods prüfen bleibt für immer kostenlos.",
     week: "1 Woche", month: "1 Monat", quarter: "3 Monate", year: "1 Jahr", lifetime: "Für immer", best: "am günstigsten", renew: "Schlüssel verlängern",
     pay: "Die Preise sind in Telegram-Sternen angegeben. Du kannst mit Sternen oder Krypto bezahlen: Wähl erst den Tarif, dann die Zahlungsart. Dein Schlüssel erscheint nach der Zahlung automatisch auf dieser Seite.",
     starTip: "💡 Keine Sterne? Im offiziellen @PremiumBot sind sie meist günstiger als in der Handy-App. Klappt die Zahlung dort nicht, kauf die Sterne direkt in Telegram auf dem Handy.",
@@ -144,10 +145,10 @@ const T = {
     how: "Wie möchtest du bezahlen?", stars: "Telegram-Sterne", crypto: "Krypto (@CryptoBot)", payNote: "Sterne gibt es direkt in Telegram zu kaufen. Den Betrag in Krypto zeigt die Rechnung in @CryptoBot (USDT, TON, BTC und andere Coins).",
     wait: "Warte auf die Zahlung…", wait2: "Bezahl die Rechnung in Telegram und lass diese Seite offen: Der Schlüssel erscheint hier.", open: "Rechnung erneut öffnen",
     done: "Zahlung erhalten! Dein Schlüssel:", copy: "Schlüssel kopieren", copied: "Kopiert ✓",
-    steps: ["Öffne Sims 4 Mod Doctor.", "Klick unten auf dem Hauptbildschirm auf „💎 PRO-Version“ → „Ich habe einen Schlüssel“.", "Füg den Schlüssel ein (Strg+V) – PRO ist sofort aktiv."],
+    steps: ["Öffne Mod Doctor.", "Klick unten auf dem Hauptbildschirm auf „💎 PRO-Version“ → „Ich habe einen Schlüssel“.", "Füg den Schlüssel ein (Strg+V) – PRO ist sofort aktiv."],
     renewed: "Dein Schlüssel ist verlängert – im Programm musst du nichts eingeben, die neue Laufzeit kommt von selbst.",
     err: "Die Rechnung konnte nicht erstellt werden – versuch es in einer Minute noch einmal.", expired: "Die Rechnung ist abgelaufen – wähl den Tarif noch einmal."},
-  fr: {ref: "🎁 Un ami t'a invité — une clé d'1 mois, 3 mois ou 1 an reçoit +7 jours de PRO en cadeau", h1: "Sims 4 Mod Doctor PRO", lead: "Toute l'automatisation : recherche automatique du mod cassé, Jour de patch, nouveaux mods testés en jeu, CC rangé et bien plus. La vérification des mods reste gratuite pour toujours.",
+  fr: {ref: "🎁 Un ami t'a invité — une clé d'1 mois, 3 mois ou 1 an reçoit +7 jours de PRO en cadeau", h1: "Mod Doctor PRO", lead: "Toute l'automatisation : recherche automatique du mod cassé, Jour de patch, nouveaux mods testés en jeu, CC rangé et bien plus. La vérification des mods reste gratuite pour toujours.",
     week: "1 semaine", month: "1 mois", quarter: "3 mois", year: "1 an", lifetime: "À vie", best: "meilleur prix", renew: "Prolongation de la clé",
     pay: "Les prix sont en Étoiles Telegram. Tu peux payer en Étoiles ou en crypto : choisis une offre, puis le moyen de paiement. Ta clé apparaît toute seule sur cette page juste après le paiement.",
     starTip: "💡 Pas d'étoiles ? Elles sont généralement moins chères dans le @PremiumBot officiel que dans l'appli mobile. Si le paiement n'y passe pas, achète les étoiles directement dans Telegram sur ton téléphone.",
@@ -156,10 +157,10 @@ const T = {
     how: "Comment veux-tu payer ?", stars: "Étoiles Telegram", crypto: "Crypto (@CryptoBot)", payNote: "Les étoiles se vendent dans Telegram même. Le montant en crypto s'affiche sur la facture de @CryptoBot (USDT, TON, BTC et d'autres cryptos).",
     wait: "En attente du paiement…", wait2: "Paie la facture dans Telegram et garde cette page ouverte : ta clé apparaîtra ici.", open: "Rouvrir la facture",
     done: "Paiement reçu ! Ta clé :", copy: "Copier la clé", copied: "Copié ✓",
-    steps: ["Ouvre Sims 4 Mod Doctor.", "En bas de l'écran principal, clique sur « 💎 Version PRO » → « J'ai une clé ».", "Colle la clé (Ctrl+V) — le PRO s'active tout de suite."],
+    steps: ["Ouvre Mod Doctor.", "En bas de l'écran principal, clique sur « 💎 Version PRO » → « J'ai une clé ».", "Colle la clé (Ctrl+V) — le PRO s'active tout de suite."],
     renewed: "Ta clé est prolongée — rien à saisir dans le programme, la nouvelle durée est prise en compte toute seule.",
     err: "Impossible de créer la facture — réessaie dans une minute.", expired: "La facture a expiré — choisis une offre à nouveau."},
-  pl: {ref: "🎁 Zaprosił cię znajomy — klucz na 1 miesiąc, 3 miesiące lub 1 rok dostanie +7 dni PRO w prezencie", h1: "Sims 4 Mod Doctor PRO", lead: "Cała automatyka: automatyczne szukanie zepsutego moda, Dzień patcha, nowe mody sprawdzane w grze, porządek w CC i wiele więcej. Sprawdzanie modów zostaje darmowe na zawsze.",
+  pl: {ref: "🎁 Zaprosił cię znajomy — klucz na 1 miesiąc, 3 miesiące lub 1 rok dostanie +7 dni PRO w prezencie", h1: "Mod Doctor PRO", lead: "Cała automatyka: automatyczne szukanie zepsutego moda, Dzień patcha, nowe mody sprawdzane w grze, porządek w CC i wiele więcej. Sprawdzanie modów zostaje darmowe na zawsze.",
     week: "1 tydzień", month: "1 miesiąc", quarter: "3 miesiące", year: "1 rok", lifetime: "Na zawsze", best: "najkorzystniej", renew: "Przedłużenie klucza",
     pay: "Ceny są w gwiazdkach Telegrama. Możesz zapłacić gwiazdkami lub kryptowalutą: wybierz plan, a potem sposób płatności. Klucz pojawi się na tej stronie sam, zaraz po płatności.",
     starTip: "💡 Nie masz gwiazdek? W oficjalnym @PremiumBot są zwykle tańsze niż w aplikacji na telefonie. Jeśli płatność tam nie przejdzie, kup gwiazdki w samym Telegramie na telefonie.",
@@ -168,10 +169,10 @@ const T = {
     how: "Jak chcesz zapłacić?", stars: "Gwiazdki Telegrama", crypto: "Krypto (@CryptoBot)", payNote: "Gwiazdki kupisz w samym Telegramie. Kwotę w krypto pokaże rachunek w @CryptoBot (USDT, TON, BTC i inne monety).",
     wait: "Czekam na płatność…", wait2: "Opłać rachunek w Telegramie i nie zamykaj tej strony: klucz pojawi się tutaj.", open: "Otwórz rachunek ponownie",
     done: "Płatność przyszła! Twój klucz:", copy: "Kopiuj klucz", copied: "Skopiowano ✓",
-    steps: ["Otwórz Sims 4 Mod Doctor.", "Na dole ekranu głównego kliknij „💎 Wersja PRO” → „Mam klucz”.", "Wklej klucz (Ctrl+V) — PRO włączy się od razu."],
+    steps: ["Otwórz Mod Doctor.", "Na dole ekranu głównego kliknij „💎 Wersja PRO” → „Mam klucz”.", "Wklej klucz (Ctrl+V) — PRO włączy się od razu."],
     renewed: "Klucz przedłużony — w programie nic nie trzeba wpisywać, nowy termin pojawi się sam.",
     err: "Nie udało się utworzyć rachunku — spróbuj za minutę.", expired: "Rachunek wygasł — wybierz plan jeszcze raz."},
-  it: {ref: "🎁 Ti ha invitato un amico: la chiave da 1 mese, 3 mesi o 1 anno riceve +7 giorni di PRO in regalo", h1: "Sims 4 Mod Doctor PRO", lead: "Tutta l'automazione: ricerca automatica della mod rotta, Giorno della patch, nuove mod provate in gioco, CC in ordine e molto altro. Il controllo delle mod resta gratis per sempre.",
+  it: {ref: "🎁 Ti ha invitato un amico: la chiave da 1 mese, 3 mesi o 1 anno riceve +7 giorni di PRO in regalo", h1: "Mod Doctor PRO", lead: "Tutta l'automazione: ricerca automatica della mod rotta, Giorno della patch, nuove mod provate in gioco, CC in ordine e molto altro. Il controllo delle mod resta gratis per sempre.",
     week: "1 settimana", month: "1 mese", quarter: "3 mesi", year: "1 anno", lifetime: "Per sempre", best: "più conveniente", renew: "Rinnovo della chiave",
     pay: "I prezzi sono in Stelle di Telegram. Puoi pagare con le Stelle o in cripto: scegli il piano, poi il metodo. La chiave compare da sola su questa pagina subito dopo il pagamento.",
     starTip: "💡 Non hai stelle? Nel @PremiumBot ufficiale di solito costano meno che nell'app sul telefono. Se lì il pagamento non va a buon fine, compra le stelle direttamente in Telegram dal telefono.",
@@ -180,10 +181,10 @@ const T = {
     how: "Come vuoi pagare?", stars: "Stelle di Telegram", crypto: "Cripto (@CryptoBot)", payNote: "Le stelle si comprano in Telegram stesso. L'importo in cripto è indicato nella fattura di @CryptoBot (USDT, TON, BTC e altre monete).",
     wait: "In attesa del pagamento…", wait2: "Paga la fattura in Telegram e non chiudere questa pagina: la chiave comparirà qui.", open: "Riapri la fattura",
     done: "Pagamento ricevuto! La tua chiave:", copy: "Copia la chiave", copied: "Copiato ✓",
-    steps: ["Apri Sims 4 Mod Doctor.", "In basso nella schermata principale clicca «💎 Versione PRO» → «Ho una chiave».", "Incolla la chiave (Ctrl+V): il PRO si attiva subito."],
+    steps: ["Apri Mod Doctor.", "In basso nella schermata principale clicca «💎 Versione PRO» → «Ho una chiave».", "Incolla la chiave (Ctrl+V): il PRO si attiva subito."],
     renewed: "La chiave è rinnovata: nel programma non devi inserire nulla, la nuova scadenza arriva da sola.",
     err: "Impossibile creare la fattura: riprova tra un minuto.", expired: "La fattura è scaduta: scegli di nuovo un piano."},
-  uk: {ref: "🎁 Тебе запросив друг — до ключа на 1 місяць, 3 місяці або 1 рік додасться +7 днів PRO у подарунок", h1: "PRO-версія Sims 4 Mod Doctor", lead: "Уся автоматика: автопошук зламаного мода, «День патча», нові моди з перевіркою в грі, лад у CC і багато іншого. Перевірка модів лишається безкоштовною назавжди.",
+  uk: {ref: "🎁 Тебе запросив друг — до ключа на 1 місяць, 3 місяці або 1 рік додасться +7 днів PRO у подарунок", h1: "PRO-версія Mod Doctor", lead: "Уся автоматика: автопошук зламаного мода, «День патча», нові моди з перевіркою в грі, лад у CC і багато іншого. Перевірка модів лишається безкоштовною назавжди.",
     week: "1 тиждень", month: "1 місяць", quarter: "3 місяці", year: "1 рік", lifetime: "Назавжди", best: "вигідно", renew: "Продовження ключа",
     pay: "Ціни вказано в зірках Telegram. Заплатити можна зірками або криптою: обери тариф, потім спосіб. Ключ з'явиться на цій сторінці сам, одразу після оплати.",
     starTip: "💡 Немає зірок? В офіційному @PremiumBot вони зазвичай дешевші, ніж у застосунку на телефоні. Якщо оплата там не пройшла, купи зірки в самому Telegram на телефоні.",
@@ -192,10 +193,10 @@ const T = {
     how: "Як хочеш оплатити?", stars: "Зірками Telegram", crypto: "Криптою (@CryptoBot)", payNote: "Зірки продаються в самому Telegram. Суму в крипті покаже рахунок у @CryptoBot (USDT, TON, BTC та інші монети).",
     wait: "Чекаю на оплату…", wait2: "Оплати рахунок у Telegram і не закривай цю сторінку: ключ з'явиться тут.", open: "Відкрити рахунок ще раз",
     done: "Оплата пройшла! Твій ключ:", copy: "Скопіювати ключ", copied: "Скопійовано ✓",
-    steps: ["Відкрий Sims 4 Mod Doctor.", "Унизу головного екрана натисни «💎 PRO-версія» → «У мене є ключ».", "Встав ключ (Ctrl+V) — PRO увімкнеться одразу."],
+    steps: ["Відкрий Mod Doctor.", "Унизу головного екрана натисни «💎 PRO-версія» → «У мене є ключ».", "Встав ключ (Ctrl+V) — PRO увімкнеться одразу."],
     renewed: "Ключ продовжено — у програмі нічого вводити не треба, новий строк підтягнеться сам.",
     err: "Не вдалося створити рахунок — спробуй за хвилину.", expired: "Рахунок застарів — обери тариф ще раз."},
-  zh: {ref: "🎁 好友邀请了你——购买 1 个月、3 个月或 1 年的密钥，可额外获赠 7 天 PRO", h1: "Sims 4 Mod Doctor PRO 版", lead: "全部自动化功能：自动排查损坏的模组、补丁日、在游戏中测试新模组、整理 CC 等等。模组检查永久免费。",
+  zh: {ref: "🎁 好友邀请了你——购买 1 个月、3 个月或 1 年的密钥，可额外获赠 7 天 PRO", h1: "Mod Doctor PRO 版", lead: "全部自动化功能：自动排查损坏的模组、补丁日、在游戏中测试新模组、整理 CC 等等。模组检查永久免费。",
     week: "1 周", month: "1 个月", quarter: "3 个月", year: "1 年", lifetime: "永久", best: "超值", renew: "密钥续期",
     pay: "价格以 Telegram 星星计。可用星星或加密货币付款：先选择套餐，再选择付款方式。付款后，密钥会自动显示在本页面。",
     starTip: "💡 没有星星？在官方 @PremiumBot 购买通常比手机应用内便宜。如果在那里付款失败，请在手机上的 Telegram 内直接购买星星。",
@@ -204,10 +205,14 @@ const T = {
     how: "你想如何付款？", stars: "Telegram 星星", crypto: "加密货币（@CryptoBot）", payNote: "星星可在 Telegram 内购买。加密货币金额会显示在 @CryptoBot 的账单中（USDT、TON、BTC 等币种）。",
     wait: "等待付款中…", wait2: "请在 Telegram 中支付账单，不要关闭本页面，密钥会显示在这里。", open: "重新打开账单",
     done: "付款成功！你的密钥：", copy: "复制密钥", copied: "已复制 ✓",
-    steps: ["打开 Sims 4 Mod Doctor。", "在主界面底部点击“💎 PRO 版”→“我有密钥”。", "粘贴密钥（Ctrl+V）——PRO 立即生效。"],
+    steps: ["打开 Mod Doctor。", "在主界面底部点击“💎 PRO 版”→“我有密钥”。", "粘贴密钥（Ctrl+V）——PRO 立即生效。"],
     renewed: "密钥已续期——无需在程序中输入任何内容，新的期限会自动同步。",
     err: "无法创建账单——请一分钟后重试。", expired: "账单已过期——请重新选择套餐。"},
 };
+const CARD = {"ru": {"card": "Картой", "note": "Карту принимает Creem, чек придёт на почту. Карты России и Беларуси не подходят.", "wait": "Заплати картой на открывшейся странице Creem и не закрывай эту: ключ появится здесь.", "payOther": "Заплатить можно картой или криптой: выбери тариф, потом способ. Ключ появится на этой странице сам, сразу после оплаты."}, "en": {"card": "Card", "note": "Card payments are handled by Creem, and the receipt comes by email. Cards from Russia and Belarus are not accepted.", "wait": "Pay by card on the Creem page that opened and keep this page open: your key will appear here.", "payOther": "You can pay by card or crypto: pick a plan, then a payment method. Your key appears on this page automatically right after payment."}, "pt": {"card": "Cartão", "note": "O pagamento com cartão é processado pela Creem, e o recibo chega por e-mail. Cartões da Rússia e de Belarus não são aceitos.", "wait": "Pague com cartão na página da Creem que abriu e não feche esta página: a chave vai aparecer aqui.", "payOther": "Você pode pagar com cartão ou cripto: escolha o plano e depois a forma de pagamento. A chave aparece nesta página sozinha, logo após o pagamento."}, "es": {"card": "Tarjeta", "note": "Creem procesa el pago con tarjeta y el recibo llega por correo. No se aceptan tarjetas de Rusia ni Bielorrusia.", "wait": "Paga con tarjeta en la página de Creem que se abrió y no cierres esta: la clave aparecerá aquí.", "payOther": "Puedes pagar con tarjeta o cripto: elige un plan y luego la forma de pago. La clave aparece en esta página sola, justo después del pago."}, "de": {"card": "Karte", "note": "Kartenzahlungen laufen über Creem, der Beleg kommt per E-Mail. Karten aus Russland und Belarus werden nicht akzeptiert.", "wait": "Bezahl mit Karte auf der geöffneten Creem-Seite und lass diese Seite offen: Der Schlüssel erscheint hier.", "payOther": "Du kannst mit Karte oder Krypto bezahlen: Wähl erst den Tarif, dann die Zahlungsart. Dein Schlüssel erscheint nach der Zahlung automatisch auf dieser Seite."}, "fr": {"card": "Carte bancaire", "note": "Le paiement par carte passe par Creem, le reçu arrive par e-mail. Les cartes de Russie et de Biélorussie ne sont pas acceptées.", "wait": "Paie par carte sur la page Creem qui s'est ouverte et garde cette page ouverte : ta clé apparaîtra ici.", "payOther": "Tu peux payer par carte ou en crypto : choisis une offre, puis le moyen de paiement. Ta clé apparaît toute seule sur cette page juste après le paiement."}, "pl": {"card": "Kartą", "note": "Płatność kartą obsługuje Creem, potwierdzenie przyjdzie e-mailem. Karty z Rosji i Białorusi nie są przyjmowane.", "wait": "Zapłać kartą na otwartej stronie Creem i nie zamykaj tej strony: klucz pojawi się tutaj.", "payOther": "Możesz zapłacić kartą lub kryptowalutą: wybierz plan, a potem sposób płatności. Klucz pojawi się na tej stronie sam, zaraz po płatności."}, "it": {"card": "Carta", "note": "Il pagamento con carta è gestito da Creem, la ricevuta arriva via e-mail. Le carte di Russia e Bielorussia non sono accettate.", "wait": "Paga con carta nella pagina Creem che si è aperta e non chiudere questa: la chiave comparirà qui.", "payOther": "Puoi pagare con carta o in cripto: scegli il piano, poi il metodo. La chiave compare da sola su questa pagina subito dopo il pagamento."}, "uk": {"card": "Карткою", "note": "Картку приймає Creem, чек прийде на пошту. Картки Росії та Білорусі не підходять.", "wait": "Заплати карткою на сторінці Creem, що відкрилася, і не закривай цю: ключ з'явиться тут.", "payOther": "Заплатити можна карткою або криптою: обери тариф, потім спосіб. Ключ з'явиться на цій сторінці сам, одразу після оплати."}, "zh": {"card": "银行卡", "note": "银行卡付款由 Creem 处理，收据会发送到邮箱。不接受俄罗斯和白俄罗斯的银行卡。", "wait": "请在打开的 Creem 页面用银行卡付款，不要关闭本页面，密钥会显示在这里。", "payOther": "可用银行卡或加密货币付款：先选择套餐，再选择付款方式。付款后，密钥会自动显示在本页面。"}};
+for (const k in CARD) T[k].cards = CARD[k];
+const PAY = {"ru": {"stars": "Цены в звёздах Telegram. Выбери тариф — счёт пришлёт бот @moddidoctorbot. Ключ появится на этой странице сам, сразу после оплаты.", "card": "Цены в долларах, налог уже внутри. Выбери тариф и оплати картой на странице Creem. Ключ появится на этой странице сам, сразу после оплаты.", "bStars": "Оплатить звёздами", "bCard": "Оплатить картой", "bCrypto": "Оплатить криптой", "app": "Оплата прошла! Вернись в программу Mod Doctor: ключ придёт туда сам. Эту страницу можно закрыть."}, "en": {"stars": "Prices are in Telegram Stars. Pick a plan and @moddidoctorbot will send the invoice. Your key appears on this page automatically right after payment.", "card": "Prices are in US dollars, tax included. Pick a plan and pay by card on the Creem page. Your key appears on this page automatically right after payment.", "bStars": "Pay with Stars", "bCard": "Pay by card", "bCrypto": "Pay with crypto", "app": "Payment received! Go back to the Mod Doctor app: your key will arrive there by itself. You can close this page."}, "pt": {"stars": "Preços em Estrelas do Telegram. Escolha o plano e o @moddidoctorbot envia a fatura. A chave aparece nesta página sozinha, logo após o pagamento.", "card": "Preços em dólares, com imposto incluído. Escolha o plano e pague com cartão na página da Creem. A chave aparece nesta página sozinha, logo após o pagamento.", "bStars": "Pagar com Estrelas", "bCard": "Pagar com cartão", "bCrypto": "Pagar com cripto", "app": "Pagamento recebido! Volte ao programa Mod Doctor: a chave chega lá sozinha. Pode fechar esta página."}, "es": {"stars": "Precios en Estrellas de Telegram. Elige un plan y @moddidoctorbot te enviará la factura. La clave aparece en esta página sola, justo después del pago.", "card": "Precios en dólares, impuestos incluidos. Elige un plan y paga con tarjeta en la página de Creem. La clave aparece en esta página sola, justo después del pago.", "bStars": "Pagar con Estrellas", "bCard": "Pagar con tarjeta", "bCrypto": "Pagar con cripto", "app": "¡Pago recibido! Vuelve al programa Mod Doctor: la clave llegará allí sola. Puedes cerrar esta página."}, "de": {"stars": "Preise in Telegram-Sternen. Wähl den Tarif, @moddidoctorbot schickt die Rechnung. Dein Schlüssel erscheint nach der Zahlung automatisch auf dieser Seite.", "card": "Preise in US-Dollar, Steuer inklusive. Wähl den Tarif und bezahl mit Karte auf der Creem-Seite. Dein Schlüssel erscheint nach der Zahlung automatisch auf dieser Seite.", "bStars": "Mit Sternen bezahlen", "bCard": "Mit Karte bezahlen", "bCrypto": "Mit Krypto bezahlen", "app": "Zahlung erhalten! Geh zurück zum Programm Mod Doctor: Der Schlüssel kommt dort von selbst an. Du kannst diese Seite schließen."}, "fr": {"stars": "Prix en Étoiles Telegram. Choisis une offre et @moddidoctorbot enverra la facture. Ta clé apparaît toute seule sur cette page juste après le paiement.", "card": "Prix en dollars, taxes comprises. Choisis une offre et paie par carte sur la page Creem. Ta clé apparaît toute seule sur cette page juste après le paiement.", "bStars": "Payer en Étoiles", "bCard": "Payer par carte", "bCrypto": "Payer en crypto", "app": "Paiement reçu ! Retourne dans le programme Mod Doctor : ta clé y arrivera toute seule. Tu peux fermer cette page."}, "pl": {"stars": "Ceny w gwiazdkach Telegrama. Wybierz plan, a @moddidoctorbot przyśle rachunek. Klucz pojawi się na tej stronie sam, zaraz po płatności.", "card": "Ceny w dolarach, podatek wliczony. Wybierz plan i zapłać kartą na stronie Creem. Klucz pojawi się na tej stronie sam, zaraz po płatności.", "bStars": "Zapłać gwiazdkami", "bCard": "Zapłać kartą", "bCrypto": "Zapłać kryptowalutą", "app": "Płatność przyjęta! Wróć do programu Mod Doctor: klucz przyjdzie tam sam. Tę stronę można zamknąć."}, "it": {"stars": "Prezzi in Stelle di Telegram. Scegli il piano e @moddidoctorbot invierà la fattura. La chiave compare da sola su questa pagina subito dopo il pagamento.", "card": "Prezzi in dollari, tasse incluse. Scegli il piano e paga con carta sulla pagina di Creem. La chiave compare da sola su questa pagina subito dopo il pagamento.", "bStars": "Paga con le Stelle", "bCard": "Paga con carta", "bCrypto": "Paga in cripto", "app": "Pagamento ricevuto! Torna nel programma Mod Doctor: la chiave arriverà lì da sola. Puoi chiudere questa pagina."}, "uk": {"stars": "Ціни в зірках Telegram. Обери тариф — рахунок надішле бот @moddidoctorbot. Ключ з'явиться на цій сторінці сам, одразу після оплати.", "card": "Ціни в доларах, податок уже всередині. Обери тариф і оплати карткою на сторінці Creem. Ключ з'явиться на цій сторінці сам, одразу після оплати.", "bStars": "Оплатити зірками", "bCard": "Оплатити карткою", "bCrypto": "Оплатити криптою", "app": "Оплата пройшла! Повернися до програми Mod Doctor: ключ прийде туди сам. Цю сторінку можна закрити."}, "zh": {"stars": "价格以 Telegram 星星计。选择套餐后，@moddidoctorbot 会发送账单。付款后，密钥会自动显示在本页面。", "card": "价格为美元，已含税。选择套餐，在 Creem 页面用银行卡付款。付款后，密钥会自动显示在本页面。", "bStars": "用星星付款", "bCard": "用银行卡付款", "bCrypto": "用加密货币付款", "app": "付款成功！请返回 Mod Doctor 程序，密钥会自动发送到那里。可以关闭本页面了。"}};
+const LEGAL = {"ru": "Условия|Конфиденциальность", "en": "Terms|Privacy", "pt": "Termos|Privacidade", "es": "Condiciones|Privacidad", "de": "Nutzungsbedingungen|Datenschutz", "fr": "Conditions|Confidentialité", "pl": "Warunki|Prywatność", "it": "Termini|Privacy", "uk": "Умови|Конфіденційність", "zh": "使用条款|隐私政策"};
 const $ = s => document.querySelector(s);
 const q = new URLSearchParams(location.search);
 const RU = ["ru", "be", "kk", "ky", "tg", "hy", "az", "uz"];
@@ -216,10 +221,13 @@ if (!T[lang]) { const b = String(navigator.language || "").toLowerCase().split("
 // ключ для продления приходит после «#» (новые версии программы; прежние — в ?renew=): сразу убираем его из адреса,
 // чтобы он не остался в истории браузера и не ушёл со ссылкой «поделиться»
 const hq = new URLSearchParams(location.hash.slice(1));
-// ?pay=other — кнопка «Другие способы оплаты» в боте и на главной (на этой странице она переключает вид, ключ продления остаётся): цены сразу в долларах, выбор срока сразу создаёт счёт в @CryptoBot
-let other = q.get("pay") === "other";
+// Способ оплаты: его цены стоят на тарифах, нажатие на тариф сразу создаёт счёт, два других способа — кнопками ниже.
+// Главный (решение владельца 30.12.2026): русский язык — звёзды (карты РФ и РБ Creem не принимает), остальные — карта.
+// Карту включает сервер (card в ответе GET /). ?pay=stars|card|crypto — выбрать самому; ?pay=other (старая кнопка
+// «Другие способы оплаты» в боте) — не звёзды: карта, а пока её нет — крипта.
+let want = ["other", "stars", "card", "crypto"].includes(q.get("pay")) ? q.get("pay") : "";
 const renew = (window.renewKey || hq.get("renew") || q.get("renew") || "").trim();
-if (renew) { try { history.replaceState(null, "", location.pathname + "?lang=" + encodeURIComponent(lang) + (other ? "&pay=other" : "")); } catch (e) { /* старый браузер */ } }
+if (renew) { try { history.replaceState(null, "", location.pathname + "?lang=" + encodeURIComponent(lang) + (want ? "&pay=" + want : "")); } catch (e) { /* старый браузер */ } }
 // приглашение друга: ?ref=КОД (или код, запомненный при прошлом заходе, — 30 дней). Продление по ссылке не считается
 const REF_TTL = 30 * 864e5;
 const cleanRef = s => String(s || "").toUpperCase().replace(/[^0-9A-Z]/g, "").slice(0, 16);
@@ -240,43 +248,56 @@ if (ref) fetch(API + "/v1/ref/check?code=" + encodeURIComponent(ref)).then(r => 
   if (d && d.ok && !d.known) { try { localStorage.removeItem("md_ref"); } catch (e) { /* пусть */ } }
   paint();
 }).catch(() => {});
-let L = T[lang], PRICES = {week: 150, month: 350, quarter: 750, year: 2500, lifetime: 5000}, starsOn = true;
+let L = T[lang], PRICES = {week: 150, month: 350, quarter: 750, year: 2500, lifetime: 5000}, starsOn = true, cardOn = false, byCardNow = false;
 const USD = {week: "1.99", month: "4.99", quarter: "11.99", year: "29.99", lifetime: "69.99"};
 const ORDER = ["week", "month", "quarter", "year", "lifetime"];
 // плитки на главной ведут сюда с выбранным сроком: ?plan=month
 let chosen = ORDER.includes(q.get("plan")) ? q.get("plan") : null;
 
+const wayOn = w => w === "stars" ? starsOn : w === "card" ? cardOn : true;
+function way() {
+  const order = want === "other" ? ["card", "crypto"] : [want, ...(lang === "ru" ? ["stars", "card"] : ["card", "stars"]), "crypto"];
+  return order.find(w => w && wayOn(w));
+}
 function paint() {
+  const w = way(), P = PAY[T[lang] ? lang : "en"];
   L = T[lang]; document.documentElement.lang = lang;
-  $("#t_h1").textContent = renew ? L.renew : L.h1; $("#t_lead").textContent = L.lead; $("#t_pay").textContent = other ? L.payOther : L.pay;
+  $("#t_h1").textContent = renew ? L.renew : L.h1; $("#t_lead").textContent = L.lead; $("#t_pay").textContent = P[w] || L.payOther;
   $("#refbox").textContent = L.ref; $("#refbox").classList.toggle("hide", !(ref && refOk));
-  $("#t_wait").textContent = L.wait; $("#t_wait2").textContent = L.wait2; $("#paylink").textContent = L.open;
+  $("#t_wait").textContent = L.wait; $("#t_wait2").textContent = byCardNow ? L.cards.wait : L.wait2; $("#paylink").textContent = L.open;
+  { const a = LEGAL[lang].split("|"); $("#lnkTerms").textContent = a[0]; $("#lnkPriv").textContent = a[1]; }
   $("#t_done").textContent = L.done; $("#copy").textContent = L.copy;
   $("#t_steps").innerHTML = L.steps.map(s => "<li>" + s.replace(/[<>&]/g, c => ({"<": "&lt;", ">": "&gt;", "&": "&amp;"}[c])) + "</li>").join("");
   $("#plans").innerHTML = ORDER.filter(id => !(renew && id === "lifetime") || true).map(id =>
-    `<button class="plan${id === "lifetime" ? " best" : ""}${id === chosen ? " on" : ""}" data-p="${id}"><span>${L[id]}${id === "lifetime" ? `<i class="tag">${L.best}</i>` : ""}</span><b>${other ? "$" + USD[id] : PRICES[id] + " ⭐"}</b></button>`).join("");
-  document.querySelectorAll("[data-p]").forEach(b => b.onclick = () => { chosen = b.dataset.p; paint(); if (other) { buy(chosen, "crypto"); return; } $("#method").scrollIntoView({behavior: "smooth", block: "nearest"}); });
-  $("#method").classList.toggle("hide", !chosen || other);
-  $("#otherBtn").textContent = other ? "⭐ " + L.stars : "🌐 " + L.otherWays; $("#otherBtn").classList.toggle("hide", other && !starsOn);
-  $("#t_how").textContent = L.how; $("#t_payNote").textContent = L.payNote;
+    `<button class="plan${id === "lifetime" ? " best" : ""}${id === chosen ? " on" : ""}" data-p="${id}"><span>${L[id]}${id === "lifetime" ? `<i class="tag">${L.best}</i>` : ""}</span><b>${w === "stars" ? PRICES[id] + " ⭐" : "$" + USD[id]}</b></button>`).join("");
+  document.querySelectorAll("[data-p]").forEach(b => b.onclick = () => { chosen = b.dataset.p; paint(); buy(chosen, way()); });
+  $("#method").classList.toggle("hide", !chosen || buying);
+  const sign = {stars: "⭐ " + P.bStars, card: "💳 " + P.bCard, crypto: P.bCrypto};
+  $("#payNow").textContent = sign[w] + (chosen ? " · " + L[chosen] + " · " + (w === "stars" ? PRICES[chosen] : "$" + USD[chosen]) : "");
+  for (const [id, x] of [["#swStars", "stars"], ["#swCard", "card"], ["#swCrypto", "crypto"]]) { $(id).textContent = sign[x]; $(id).classList.toggle("hide", x === w || !wayOn(x)); }
   $("#t_starTip").innerHTML = L.starTip.replace("@PremiumBot", '<a href="https://t.me/PremiumBot" target="_blank" rel="noopener">@PremiumBot</a>');
-  $("#t_starTip").classList.toggle("hide", !starsOn);
-  $("#byStars").textContent = "⭐ " + L.stars + (chosen ? " · " + PRICES[chosen] : ""); $("#byCrypto").textContent = L.crypto;
-  $("#byStars").classList.toggle("hide", !starsOn);
+  $("#t_starTip").classList.toggle("hide", w !== "stars");
+  $("#t_cardNote").textContent = L.cards.note; $("#t_cardNote").classList.toggle("hide", !cardOn || !(w === "card" || lang === "ru"));
+  $("#t_app").textContent = P.app; $("#appdone").classList.toggle("hide", !window.cardApp);
+  // оплату начали в программе: ключ ждёт она, здесь покупать нечего
+  if (window.cardApp) for (const id of ["#t_lead", "#plans", "#t_pay", "#swStars", "#swCard", "#swCrypto", "#t_starTip", "#t_cardNote", "#method"]) $(id).classList.add("hide");
 }
-$("#otherBtn").onclick = () => {
-  other = !other; chosen = null; $("#err").textContent = "";
-  try { const u = new URL(location.href); u.searchParams.delete("plan"); if (other) u.searchParams.set("pay", "other"); else u.searchParams.delete("pay"); history.replaceState(null, "", u); } catch (e) { /* старый браузер */ }
+let buying = false;
+function pick(x) {
+  want = x; $("#err").textContent = "";
+  try { const u = new URL(location.href); u.searchParams.set("pay", x); history.replaceState(null, "", u); } catch (e) { /* старый браузер */ }
   paint();
-};
-$("#byStars").onclick = () => chosen && buy(chosen, "stars");
-$("#byCrypto").onclick = () => chosen && buy(chosen, "crypto");
+}
+$("#swStars").onclick = () => pick("stars");
+$("#swCard").onclick = () => pick("card");
+$("#swCrypto").onclick = () => pick("crypto");
+$("#payNow").onclick = () => chosen && buy(chosen, way());
 const sel = $("#lang");
 sel.innerHTML = Object.entries(LANGS).map(([k, v]) => `<option value="${k}"${k === lang ? " selected" : ""}>${v}</option>`).join("");
 sel.onchange = () => { lang = sel.value; paint(); metricsLabel(); };
 paint();
 if (chosen) $("#method").scrollIntoView({block: "nearest"});
-fetch(API + "/").then(r => r.json()).then(d => { if (d && d.ok) { starsOn = !!d.stars; for (const k of ORDER) { if (d.stars && d.stars[k]) PRICES[k] = d.stars[k]; if (d.plans && d.plans[k]) USD[k] = d.plans[k].usd; } paint(); } }).catch(() => {});
+fetch(API + "/").then(r => r.json()).then(d => { if (d && d.ok) { starsOn = !!d.stars; cardOn = d.card === true; for (const k of ORDER) { if (d.stars && d.stars[k]) PRICES[k] = d.stars[k]; if (d.plans && d.plans[k]) USD[k] = d.plans[k].usd; } paint(); } }).catch(() => {});
 
 function metricsLabel(){ $("#metricsText").textContent = ({"ru": "Корзина хранит счета в этом браузере до часа. Номер последнего неоплаченного заказа остаётся в браузере, пока сервер не ответит, оплачен ли он. По её случайному номеру мы считаем попытки оплаты, возврат на вкладку, показ и копирование ключа.", "en": "This browser keeps invoices in a cart for up to an hour. The number of the last unpaid order stays in the browser until the server confirms whether it was paid. Its random ID links checkout attempts, tab returns, key display and copying.", "pt": "O carrinho guarda faturas neste navegador por até uma hora. O número do último pedido não pago fica no navegador até o servidor responder se ele foi pago. Seu ID aleatório associa tentativas, retorno à aba, exibição e cópia da chave.", "es": "El carrito guarda facturas en este navegador hasta una hora. El número del último pedido sin pagar queda en el navegador hasta que el servidor responda si se pagó. Su ID aleatorio vincula intentos, vuelta a la pestaña, visualización y copia de la clave.", "de": "Der Warenkorb speichert Rechnungen bis zu einer Stunde im Browser. Die Nummer der letzten unbezahlten Bestellung bleibt im Browser, bis der Server antwortet, ob sie bezahlt wurde. Seine Zufalls-ID verknüpft Versuche, Rückkehr zum Tab, Anzeige und Kopieren des Schlüssels.", "fr": "Le panier garde les factures une heure maximum dans ce navigateur. Le numéro de la dernière commande non payée reste dans le navigateur jusqu’à ce que le serveur réponde si elle a été payée. Son identifiant aléatoire relie les tentatives, le retour à l’onglet, l’affichage et la copie de la clé.", "pl": "Koszyk przechowuje rachunki do godziny w przeglądarce. Numer ostatniego nieopłaconego zamówienia zostaje w przeglądarce, dopóki serwer nie odpowie, czy je opłacono. Losowy identyfikator łączy próby, powroty do karty, wyświetlenie i kopiowanie klucza.", "it": "Il carrello conserva le fatture nel browser fino a un’ora. Il numero dell’ultimo ordine non pagato resta nel browser finché il server non risponde se è stato pagato. Un ID casuale collega tentativi, ritorno alla scheda, visualizzazione e copia della chiave.", "uk": "Кошик зберігає рахунки в цьому браузері до години. Номер останнього неоплаченого замовлення лишається в браузері, доки сервер не відповість, чи його оплачено. За випадковим номером рахуємо спроби оплати, повернення на вкладку, показ і копіювання ключа.", "zh": "购物车在此浏览器中保留账单最多一小时。最后一个未付款订单的编号会保留在浏览器中，直到服务器确认是否已付款。随机编号用于关联付款尝试、返回标签页、显示和复制密钥。"})[lang]; }
 metricsLabel();
@@ -322,15 +343,15 @@ document.addEventListener("visibilitychange",()=>{
 });
 function bindLink(d) {
   const a = $("#paylink");
-  a.hidden = !["https://t.me/","https://app.cr.bot/","https://testnet-app.cr.bot/"].some(prefix=>String(d.pay_url).startsWith(prefix));
+  a.hidden = !/^https:\/\/([a-z0-9-]+\.)?creem\.io\//.test(String(d.pay_url)) && !["https://t.me/","https://app.cr.bot/","https://testnet-app.cr.bot/"].some(prefix=>String(d.pay_url).startsWith(prefix));
   if (a.hidden) return false;
+  byCardNow = /^https:\/\/([a-z0-9-]+\.)?creem\.io\//.test(d.pay_url); $("#t_wait2").textContent = byCardNow ? L.cards.wait : L.wait2;
   a.href = d.pay_url;
   currentInvoice=d;departed=document.hidden;
   signal(d,"ready");
   a.onclick = () => signal(d,"manual");
   return true;
 }
-let buying = false;
 let poll = 0;
 async function buy(plan, method) {
   if (buying) return;
@@ -342,7 +363,7 @@ async function buy(plan, method) {
   try {
     // Reopen an existing invoice only after confirming it is still pending.
     const cart=getCart();
-    const slot=plan+"_"+ref+(method==="stars"?"_stars":"");
+    const slot=plan+"_"+ref+(method==="stars"?"_stars":method==="card"?"_card":"");
     const previous=cart.orders[slot];
     if(!renew && previous?.plan===plan && previous.ref===ref && Date.now()-previous.t<3600000){
       const {order,secret}=previous;
@@ -361,7 +382,7 @@ async function buy(plan, method) {
       }
       if(!status.ok && status.code!=="not_found")throw new Error(L.err);
     }
-    const payload = {plan,method,funnel_source:"site",...(renew ? {key:renew} : ref ? {ref} : {})};
+    const payload = {plan,method,lang,funnel_source:"site",...(renew ? {key:renew} : ref ? {ref} : {})};
     payload.cart_id=cart.id;
     const r = await fetch(API + "/v1/buy", {method: "POST", headers: {"content-type": "application/json"}, body: JSON.stringify(payload)});
     const d = await r.json();
@@ -402,6 +423,8 @@ function watch(order, secret, old) {
         if(d.key&&!document.hidden)signal(paidOrder,"shown");
         if (d.renewed) { $("#t_steps").innerHTML = "<li>" + L.renewed + "</li>"; }
         clearOrder(order);
+        // после карты покупатель возвращается сюда в другой вкладке — пусть и она покажет ключ
+        if(byCardNow)try{localStorage.setItem("md_paid",JSON.stringify({order,secret,t:Date.now()}));}catch{}
       } else if (d.status === "expired") { currentInvoice=null;clearInterval(poll); forgetOrder(order); $("#wait").classList.add("hide"); if (!old) $("#err").textContent = L.expired; }
     } catch (e) { if(poll===timer && ++failed===2)signal({order,secret},"poll_error"); }
   };
@@ -410,7 +433,9 @@ function watch(order, secret, old) {
 }
 $("#copy").onclick = async () => { try { await navigator.clipboard.writeText($("#key").textContent); if(paidOrder)signal(paidOrder,"copied");$("#copy").textContent = L.copied; } catch (e) { /* выдели вручную */ } };
 // незаконченная покупка (страницу перезагрузили) — продолжаю ждать
-try { const o = JSON.parse(localStorage.getItem("md_order") || "null"); if (o && Date.now() - o.t < 3600e3) { $("#wait").classList.remove("hide"); bindLink(o); watch(o.order, o.secret); } else if (o) watch(o.order, o.secret, true); } catch (e) { /* пусть */ }
+try { const paid = JSON.parse(localStorage.getItem("md_paid") || "null"); if (paid && !(window.cardDone && Date.now() - paid.t < 6e5)) localStorage.removeItem("md_paid");
+  const o = JSON.parse(localStorage.getItem("md_order") || "null");
+  if (!o && window.cardDone && paid && Date.now() - paid.t < 6e5) watch(paid.order, paid.secret, true); if (o && Date.now() - o.t < 3600e3) { $("#wait").classList.remove("hide"); bindLink(o); watch(o.order, o.secret); } else if (o) watch(o.order, o.secret, true); } catch (e) { /* пусть */ }
 })();
 </script>
 </body>

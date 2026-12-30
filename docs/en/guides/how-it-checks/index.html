@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How Mod Doctor Checks Sims 4 Mods and Where It Gets Things Wrong</title>
-<meta name="description" content="What Sims 4 Mod Doctor reads inside .package and .ts4script files, when it relies on names and dates, why a working mod gets quarantined and how to restore it.">
+<meta name="description" content="What Mod Doctor reads inside .package and .ts4script files, when it relies on names and dates, why a working mod gets quarantined and how to restore it.">
 <meta property="og:title" content="How Mod Doctor Checks Sims 4 Mods and Where It Gets Things Wrong">
-<meta property="og:description" content="What Sims 4 Mod Doctor reads inside .package and .ts4script files, when it relies on names and dates, why a working mod gets quarantined and how to restore it.">
+<meta property="og:description" content="What Mod Doctor reads inside .package and .ts4script files, when it relies on names and dates, why a working mod gets quarantined and how to restore it.">
 <meta property="og:image" content="https://sims4moddoctor.com/img/en/home.webp">
 <meta property="og:url" content="https://sims4moddoctor.com/en/guides/how-it-checks/">
 <meta property="og:type" content="article">
@@ -72,7 +72,7 @@ article figcaption{font-size:14px;color:var(--ink2);margin-top:6px}
 .langs{font-size:15px;color:var(--ink2);margin:26px 0}
 footer{padding:40px 0 60px;color:var(--ink2);font-size:14px;text-align:center}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"How Mod Doctor checks your mods","description":"What Sims 4 Mod Doctor reads inside .package and .ts4script files, when it relies on names and dates, why a working mod gets quarantined and how to restore it.","inLanguage":"en","datePublished":"2026-12-28","dateModified":"2026-12-28","image":"https://sims4moddoctor.com/img/en/home.webp","mainEntityOfPage":"https://sims4moddoctor.com/en/guides/how-it-checks/","author":{"@type":"Organization","@id":"https://sims4moddoctor.com/#org","name":"Sims 4 Mod Doctor","url":"https://sims4moddoctor.com/"},"publisher":{"@type":"Organization","@id":"https://sims4moddoctor.com/#org","name":"Sims 4 Mod Doctor","url":"https://sims4moddoctor.com/","logo":{"@type":"ImageObject","url":"https://sims4moddoctor.com/img/favicon.png"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://sims4moddoctor.com/en/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://sims4moddoctor.com/en/guides/"},{"@type":"ListItem","position":3,"name":"How Mod Doctor checks your mods"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"How Mod Doctor checks your mods","description":"What Mod Doctor reads inside .package and .ts4script files, when it relies on names and dates, why a working mod gets quarantined and how to restore it.","inLanguage":"en","datePublished":"2026-12-28","dateModified":"2026-12-30","image":"https://sims4moddoctor.com/img/en/home.webp","mainEntityOfPage":"https://sims4moddoctor.com/en/guides/how-it-checks/","author":{"@type":"Organization","@id":"https://sims4moddoctor.com/#org","name":"Mod Doctor","url":"https://sims4moddoctor.com/"},"publisher":{"@type":"Organization","@id":"https://sims4moddoctor.com/#org","name":"Mod Doctor","url":"https://sims4moddoctor.com/","logo":{"@type":"ImageObject","url":"https://sims4moddoctor.com/img/favicon.png"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://sims4moddoctor.com/en/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://sims4moddoctor.com/en/guides/"},{"@type":"ListItem","position":3,"name":"How Mod Doctor checks your mods"}]}]}</script>
 <!-- Yandex.Metrika counter -->
 <script>
 (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();
@@ -90,7 +90,7 @@ else if(h.indexOf('t.me/')>=0)ym(114937918,'reachGoal','telegram');},true);
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <a class="logo" href="/en/"><img src="/img/avatar_channel.webp" alt="">Sims 4 Mod Doctor</a>
+  <a class="logo" href="/en/"><img src="/img/avatar_channel.webp" alt="">Mod Doctor</a>
   <nav><a class="lnk" href="/en/guides/">All guides</a><a class="btn sm" href="https://apps.microsoft.com/detail/9NVDN0L32K43?cid=site-guide">⬇ Download</a></nav>
 </div></header>
 <main class="wrap">
@@ -98,7 +98,7 @@ else if(h.indexOf('t.me/')>=0)ym(114937918,'reachGoal','telegram');},true);
 <article>
 <h1>How Mod Doctor checks your mods</h1>
 <p class="lead">What the app reads inside files, when it relies on a name or a date, what it can't know, and what to do when it's wrong.</p>
-<div class="meta">Updated: December 28, 2026</div>
+<div class="meta">Updated: December 30, 2026</div>
 <div class="tip"><p><b>In short:</b> the app reads the files themselves, but in a few cases it looks at the name, date or size. Those cases are listed below. The check itself doesn't move or change your mods. Only actions you start do that.</p></div>
 
 <h2>What the app reads inside files</h2>
@@ -121,12 +121,12 @@ else if(h.indexOf('t.me/')>=0)ym(114937918,'reachGoal','telegram');},true);
 <li><b>Unfinished download</b><br>What the app looks at: a size of 0 bytes or an ending such as <code>.part</code> or <code>.crdownload</code>.<br>What it does: ticks it for quarantine.</li>
 <li><b>File for The Sims 2 or 3</b><br>What the app looks at: the file extension or header.<br>What it does: ticks it for quarantine.</li>
 <li><b>Exact copy</b><br>What the app looks at: size helps find a pair, then the content is compared.<br>What it does: ticks the extra copy.</li>
-<li><b>Two versions of a script mod</b><br>What the app looks at: names of the files and of the modules inside, without comparing the code itself. The higher number in the name is newer. With no number, the later date is newer.<br>What it does: ticks the old one. If the number is ambiguous, you choose.</li>
+<li><b>Two versions of a script mod</b><br>What the app looks at: names of the files and of the modules inside, then the code itself. The higher number in the name is newer.<br>What it does: ticks the old one only if the version number is clear. Otherwise it shows a separate card with no tick, and you choose.</li>
 <li><b>Two versions of a <code>.package</code></b><br>What the app looks at: content, then the number in the name, then the date.<br>What it does: leaves the box empty if only the date decides.</li>
 <li><b>Interface mod older than the game update</b><br>What the app looks at: screen files inside and the file date.<br>What it does: only warns you.</li>
 <li><b>“Patch Day” (PRO)</b><br>What the app looks at: the kind of mod, the code comparison and the file date.<br>What it does: after a new patch, ticks risky mods even if nothing is proven broken. Doesn't tick files newer than the patch.</li>
 </ul>
-<div class="warn"><p><b>The weakest spot:</b> script mods with no version number. A file date can be the day it was copied, not the day it was released. Look inside that card before fixing, and clear the tick if you're not sure.</p></div>
+<div class="warn"><p><b>The weakest spot:</b> script mods with no version number. The app can't tell which of the two is newer, so it ticks nothing in advance and asks you.</p></div>
 
 <h2>What the app doesn't know</h2>
 <ul>
@@ -141,8 +141,8 @@ else if(h.indexOf('t.me/')>=0)ym(114937918,'reachGoal','telegram');},true);
 <h2>Why a working mod can end up in quarantine</h2>
 <ul>
 <li>A script starts another program or calls Windows directly. An honest mod can have a reason for that, but the app will still flag it as dangerous.</li>
-<li>Two different mods have almost the same file names inside, and the app took them for versions of one mod.</li>
-<li>The file date pointed to the wrong version.</li>
+<li>Two different mods share both the file names inside and a noticeable part of the code, and the number in the name looks like a version.</li>
+<li>The number in the file name pointed to the wrong version.</li>
 <li>Better Exceptions named the mod as the likely cause of an error, but the cause was something else.</li>
 </ul>
 <p>If a script uses something your game version no longer has, the app shows it but doesn't tick it for you.</p>
@@ -187,7 +187,7 @@ else if(h.indexOf('t.me/')>=0)ym(114937918,'reachGoal','telegram');},true);
 <p>Write to <a href="mailto:sims4moddoctor@gmail.com">sims4moddoctor@gmail.com</a>. It helps to include the mod's name and version, a link to its page, the text of the card from the app, and a few words on why the result is wrong.</p>
 </article>
 <div class="cta"><img src="/img/avatar_channel.webp" alt=""><div>
-  <h2>Let Doctor Moddi check it for you</h2><p>Sims 4 Mod Doctor scans your Mods folder for free, finds broken, outdated and duplicate files and moves them to quarantine. Anything removed comes back with one click.</p>
+  <h2>Let Doctor Moddi check it for you</h2><p>Mod Doctor scans your Mods folder for free, finds broken, outdated and duplicate files and moves them to quarantine. Anything removed comes back with one click.</p>
   <a class="btn" href="https://apps.microsoft.com/detail/9NVDN0L32K43?cid=site-guide">⬇ Download free</a>
   <p class="note">Windows 10/11 · from the Microsoft Store · mod checks are free forever</p>
 </div></div>
@@ -196,8 +196,8 @@ else if(h.indexOf('t.me/')>=0)ym(114937918,'reachGoal','telegram');},true);
 <div class="langs">This guide in other languages: <a href="/guides/how-it-checks/" hreflang="ru">Русский</a> · <a href="/pt/guides/how-it-checks/" hreflang="pt-BR">Português</a> · <a href="/es/guides/how-it-checks/" hreflang="es">Español</a> · <a href="/de/guides/how-it-checks/" hreflang="de">Deutsch</a> · <a href="/fr/guides/how-it-checks/" hreflang="fr">Français</a> · <a href="/pl/guides/how-it-checks/" hreflang="pl">Polski</a> · <a href="/it/guides/how-it-checks/" hreflang="it">Italiano</a> · <a href="/uk/guides/how-it-checks/" hreflang="uk">Українська</a> · <a href="/zh/guides/how-it-checks/" hreflang="zh-Hans">简体中文</a></div>
 </main>
 <footer><div class="wrap">
-  © Sims 4 Mod Doctor · <a href="/en/">Home</a> · <a href="/en/guides/">Guides</a> · <a href="https://github.com/leva000111/Sims4ModDoctor-App">App on GitHub</a> · <a href="https://t.me/sims4moddoctor">Channel</a> · <a href="https://t.me/sims4moddoctor_chat">Community</a><br>
-  Sims 4 Mod Doctor is an independent app and is not affiliated with Electronic Arts. The Sims is a trademark of Electronic Arts Inc.
+  © Mod Doctor · <a href="/en/">Home</a> · <a href="/en/guides/">Guides</a> · <a href="https://github.com/leva000111/Sims4ModDoctor-App">App on GitHub</a> · <a href="https://t.me/sims4moddoctor">Channel</a> · <a href="https://t.me/sims4moddoctor_chat">Community</a> · <a href="/terms/">Terms</a> · <a href="/privacy/">Privacy</a> · <a href="mailto:support@sims4moddoctor.com">support@sims4moddoctor.com</a><br>
+  Mod Doctor is an independent app and is not affiliated with Electronic Arts. The Sims is a trademark of Electronic Arts Inc.
 </div></footer>
 </body>
 </html>
