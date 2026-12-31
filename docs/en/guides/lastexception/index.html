@@ -72,7 +72,7 @@ article figcaption{font-size:14px;color:var(--ink2);margin-top:6px}
 .langs{font-size:15px;color:var(--ink2);margin:26px 0}
 footer{padding:40px 0 60px;color:var(--ink2);font-size:14px;text-align:center}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"LastException files: what they are and how to use them to find a broken mod","description":"Seeing lastException.txt files in your The Sims 4 folder? What they are, how to read them without any coding, and how to use them to find a broken mod.","inLanguage":"en","datePublished":"2026-11-25","dateModified":"2026-12-27","image":"https://sims4moddoctor.com/img/en/home.webp","mainEntityOfPage":"https://sims4moddoctor.com/en/guides/lastexception/","author":{"@type":"Organization","@id":"https://sims4moddoctor.com/#org","name":"Mod Doctor","url":"https://sims4moddoctor.com/"},"publisher":{"@type":"Organization","@id":"https://sims4moddoctor.com/#org","name":"Mod Doctor","url":"https://sims4moddoctor.com/","logo":{"@type":"ImageObject","url":"https://sims4moddoctor.com/img/favicon.png"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://sims4moddoctor.com/en/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://sims4moddoctor.com/en/guides/"},{"@type":"ListItem","position":3,"name":"LastException files: what they are and how to use them to find a broken mod"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"LastException files: what they are and how to use them to find a broken mod","description":"Seeing lastException.txt files in your The Sims 4 folder? What they are, how to read them without any coding, and how to use them to find a broken mod.","inLanguage":"en","datePublished":"2026-11-25","dateModified":"2027-01-01","image":"https://sims4moddoctor.com/img/en/home.webp","mainEntityOfPage":"https://sims4moddoctor.com/en/guides/lastexception/","author":{"@type":"Organization","@id":"https://sims4moddoctor.com/#org","name":"Mod Doctor","url":"https://sims4moddoctor.com/"},"publisher":{"@type":"Organization","@id":"https://sims4moddoctor.com/#org","name":"Mod Doctor","url":"https://sims4moddoctor.com/","logo":{"@type":"ImageObject","url":"https://sims4moddoctor.com/img/favicon.png"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://sims4moddoctor.com/en/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://sims4moddoctor.com/en/guides/"},{"@type":"ListItem","position":3,"name":"LastException files: what they are and how to use them to find a broken mod"}]}]}</script>
 <!-- Yandex.Metrika counter -->
 <script>
 (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();
@@ -98,7 +98,8 @@ else if(h.indexOf('t.me/')>=0)ym(114937918,'reachGoal','telegram');},true);
 <article>
 <h1>LastException files: what they are and how to use them to find a broken mod</h1>
 <p class="lead">If files named lastException show up in your game folder, the game has caught an error. No need to panic — it's not a virus and your PC isn't broken. In fact, a file like this often points straight at the mod to blame.</p>
-<div class="meta">Updated: December 27, 2026</div>
+<div class="meta">Updated: January 1, 2027</div>
+<!--ai-->
 <!--reader--><div class="tip"><p>Don't want to read the file by hand? <a href="../crash-report-reader/">Check it online</a>: the page shows which mod the error mentions. The file isn't sent anywhere.</p></div><!--/reader-->
 
 <div class="tip"><p><b>Quick answer:</b> open the newest <code>lastException</code> file from <code>Documents\Electronic Arts\The Sims 4</code> in Notepad and look for the word <code>Mods</code> or a <code>.ts4script</code> file name. The mod next to it is your main suspect: take it out and test the game.</p></div>
@@ -124,6 +125,15 @@ else if(h.indexOf('t.me/')>=0)ym(114937918,'reachGoal','telegram');},true);
 </ol>
 <div class="tip"><p>If the text only mentions the game's own internal files and no mods, that doesn't mean mods are off the hook. A mod may have broken something "through someone else's hands". In that case, the <a href="../find-broken-mod-50-50/">50/50 method</a> will help.</p></div>
 
+<h2>Examples of real lines and what they mean</h2>
+<p>Players posted the first two errors on the EA forum; the third line shows what a path to a mod generally looks like.</p>
+<table>
+<tr><th>Line in the file</th><th>What it tells you</th></tr>
+<tr><td><code>'NoneType' object is not iterable</code><br><code>…\Scripts\Server\interactions\base\picker_interaction.py</code></td><td>The path leads to the game's own code and no mod is named. The player who posted it fixed the problem by updating the Better Exceptions mod and removing animation mods.</td></tr>
+<tr><td><code>AttributeError: 'NoneType' object has no attribute 'is_affordance_available'</code><br><code>…\Scripts\Server\objects\script_object.py</code></td><td>Also game code. A line like this alone can't tell you whether a mod is to blame: test the game without the <code>Mods</code> folder.</td></tr>
+<tr><td><code>…\Mods\CreatorName\mod.ts4script\…</code></td><td>A mod file is named. Start with it: update it or take it out.</td></tr>
+</table>
+
 <h2>How to get a fresh, clear file</h2>
 <ol>
 <li>Close the game.</li>
@@ -142,6 +152,8 @@ else if(h.indexOf('t.me/')>=0)ym(114937918,'reachGoal','telegram');},true);
 <h2>How to ask for help the right way</h2>
 <p>Helpers in chats usually need a few things at once: the error file, your mod list, and your game version. <b>Mod Doctor</b> has a free <b>Help report</b>: one zip with everything the support chat needs, with your Windows user name hidden. And the free <b>Game error codes</b> feature explains cryptic codes like <code>123:4a5b6c7d</code> in plain English.</p>
 <p>Even easier: start with the free mod check. It finds outdated and broken files before they start throwing errors. In the <b>PRO version</b>, auto search launches the game itself, reads the errors and hunts down the culprit.</p>
+
+<p><b>Sources:</b> <a href="https://forums.ea.com/discussions/the-sims-4-mods-and-custom-content-en/last-exception-interpretation/12137622">EA Forums: Last Exception interpretation</a>, <a href="https://forums.ea.com/discussions/the-sims-4-mods-and-custom-content-en/script-object-py1653/9221055">EA Forums: script_object.py:1653</a>.</p>
 </article>
 <div class="cta"><img src="/img/avatar_channel.webp" alt=""><div>
   <h2>Let Doctor Moddi check it for you</h2><p>Mod Doctor scans your Mods folder for free, finds broken, outdated and duplicate files and moves them to quarantine. Anything removed comes back with one click.</p>

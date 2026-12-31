@@ -72,7 +72,7 @@ article figcaption{font-size:14px;color:var(--ink2);margin-top:6px}
 .langs{font-size:15px;color:var(--ink2);margin:26px 0}
 footer{padding:40px 0 60px;color:var(--ink2);font-size:14px;text-align:center}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"LastException 文件是什么，怎样用它找出损坏的模组","description":"模拟人生4文件夹里出现了 lastException.txt 文件？它们是什么、不会编程也能看懂的读法，以及如何借它找出损坏的模组。","inLanguage":"zh-Hans","datePublished":"2026-11-25","dateModified":"2026-12-27","image":"https://sims4moddoctor.com/img/home.webp","mainEntityOfPage":"https://sims4moddoctor.com/zh/guides/lastexception/","author":{"@type":"Organization","@id":"https://sims4moddoctor.com/#org","name":"Mod Doctor","url":"https://sims4moddoctor.com/"},"publisher":{"@type":"Organization","@id":"https://sims4moddoctor.com/#org","name":"Mod Doctor","url":"https://sims4moddoctor.com/","logo":{"@type":"ImageObject","url":"https://sims4moddoctor.com/img/favicon.png"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://sims4moddoctor.com/zh/"},{"@type":"ListItem","position":2,"name":"教程","item":"https://sims4moddoctor.com/zh/guides/"},{"@type":"ListItem","position":3,"name":"LastException 文件是什么，怎样用它找出损坏的模组"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"LastException 文件是什么，怎样用它找出损坏的模组","description":"模拟人生4文件夹里出现了 lastException.txt 文件？它们是什么、不会编程也能看懂的读法，以及如何借它找出损坏的模组。","inLanguage":"zh-Hans","datePublished":"2026-11-25","dateModified":"2027-01-01","image":"https://sims4moddoctor.com/img/home.webp","mainEntityOfPage":"https://sims4moddoctor.com/zh/guides/lastexception/","author":{"@type":"Organization","@id":"https://sims4moddoctor.com/#org","name":"Mod Doctor","url":"https://sims4moddoctor.com/"},"publisher":{"@type":"Organization","@id":"https://sims4moddoctor.com/#org","name":"Mod Doctor","url":"https://sims4moddoctor.com/","logo":{"@type":"ImageObject","url":"https://sims4moddoctor.com/img/favicon.png"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://sims4moddoctor.com/zh/"},{"@type":"ListItem","position":2,"name":"教程","item":"https://sims4moddoctor.com/zh/guides/"},{"@type":"ListItem","position":3,"name":"LastException 文件是什么，怎样用它找出损坏的模组"}]}]}</script>
 <!-- Yandex.Metrika counter -->
 <script>
 (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();
@@ -98,7 +98,8 @@ else if(h.indexOf('t.me/')>=0)ym(114937918,'reachGoal','telegram');},true);
 <article>
 <h1>LastException 文件是什么，怎样用它找出损坏的模组</h1>
 <p class="lead">如果游戏文件夹里冒出了名为 lastException 的文件，说明游戏捕捉到了一个错误。不用慌——它不是病毒，你的电脑也没坏。其实这种文件往往能直接指出该怪哪个模组。</p>
-<div class="meta">更新于: 2026年12月27日</div>
+<div class="meta">更新于: 2027年1月1日</div>
+<!--ai-->
 <!--reader--><div class="tip"><p>不想自己看文件？<a href="../crash-report-reader/">在线检查</a>：页面会显示错误中提到了哪个模组。文件不会发送到任何地方。</p></div><!--/reader-->
 
 <div class="tip"><p><b>简单来说：</b> 用记事本打开游戏文件夹（“文档”里的 <code>Electronic Arts\The Sims 4</code>）中最新的 <code>lastException</code> 文件，查找 <code>Mods</code> 或 <code>.ts4script</code> 文件名。旁边的模组就是头号嫌疑：把它移出去，再测试游戏。</p></div>
@@ -124,6 +125,15 @@ else if(h.indexOf('t.me/')>=0)ym(114937918,'reachGoal','telegram');},true);
 </ol>
 <div class="tip"><p>如果文本里只提到游戏自己的内部文件，没有提到任何模组，也不代表模组没有嫌疑。模组可能“借别人的手”弄坏了东西。这种情况下，<a href="../find-broken-mod-50-50/">50/50 排查</a>能帮上忙。</p></div>
 
+<h2>真实错误行示例及含义</h2>
+<p>前两个错误来自玩家在 EA 论坛上的帖子，第三行展示的是模组路径的一般样子。</p>
+<table>
+<tr><th>文件中的内容</th><th>说明了什么</th></tr>
+<tr><td><code>'NoneType' object is not iterable</code><br><code>…\Scripts\Server\interactions\base\picker_interaction.py</code></td><td>路径指向游戏自身的代码，没有提到任何模组。发帖的玩家更新了 Better Exceptions 模组并移除了一些动画模组，问题就解决了。</td></tr>
+<tr><td><code>AttributeError: 'NoneType' object has no attribute 'is_affordance_available'</code><br><code>…\Scripts\Server\objects\script_object.py</code></td><td>同样是游戏代码。只凭这样一行无法判断是不是模组的问题：请在没有 <code>Mods</code> 文件夹的情况下测试游戏。</td></tr>
+<tr><td><code>…\Mods\CreatorName\mod.ts4script\…</code></td><td>提到了模组文件。先从它入手：更新或移除。</td></tr>
+</table>
+
 <h2>怎样得到一份干净清晰的新文件</h2>
 <ol>
 <li>关闭游戏。</li>
@@ -142,6 +152,8 @@ else if(h.indexOf('t.me/')>=0)ym(114937918,'reachGoal','telegram');},true);
 <h2>怎样正确地求助</h2>
 <p>群里的热心人通常需要几样东西一起看：错误文件、你的模组列表和游戏版本。<b>Mod Doctor</b> 有一个免费的<b>求助报告</b>：一个 zip 压缩包，装着求助群需要的所有内容，并且隐藏了你的 Windows 用户名。免费的<b>游戏错误代码</b>功能还能用大白话解释 <code>123:4a5b6c7d</code> 这类难懂的代码。</p>
 <p>更省事的做法：先用免费的模组检查。它能在过时和损坏的文件开始报错之前就把它们找出来。在 <b>PRO 版</b>里，自动排查会自己启动游戏，读取错误并找出元凶。</p>
+
+<p><b>资料来源：</b> <a href="https://forums.ea.com/discussions/the-sims-4-mods-and-custom-content-en/last-exception-interpretation/12137622">EA Forums: Last Exception interpretation</a>, <a href="https://forums.ea.com/discussions/the-sims-4-mods-and-custom-content-en/script-object-py1653/9221055">EA Forums: script_object.py:1653</a>.</p>
 </article>
 <div class="cta"><img src="/img/avatar_channel.webp" alt=""><div>
   <h2>让莫迪医生帮你检查</h2><p>Mod Doctor 免费检查你的 Mods 文件夹，找出损坏、过时和重复的文件，并把它们移入隔离区。移走的文件一键就能还原。</p>

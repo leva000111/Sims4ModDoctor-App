@@ -72,7 +72,7 @@ article figcaption{font-size:14px;color:var(--ink2);margin-top:6px}
 .langs{font-size:15px;color:var(--ink2);margin:26px 0}
 footer{padding:40px 0 60px;color:var(--ink2);font-size:14px;text-align:center}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Vider le cache des Sims 4 sans rien casser","description":"Icônes vides, vieilles miniatures de CC, erreurs après un patch ? Pas à pas : quels fichiers de cache des Sims 4 supprimer sans risque et lesquels garder.","inLanguage":"fr","datePublished":"2026-11-25","dateModified":"2026-11-25","image":"https://sims4moddoctor.com/img/fr/home.webp","mainEntityOfPage":"https://sims4moddoctor.com/fr/guides/clear-cache/","author":{"@type":"Organization","@id":"https://sims4moddoctor.com/#org","name":"Mod Doctor","url":"https://sims4moddoctor.com/"},"publisher":{"@type":"Organization","@id":"https://sims4moddoctor.com/#org","name":"Mod Doctor","url":"https://sims4moddoctor.com/","logo":{"@type":"ImageObject","url":"https://sims4moddoctor.com/img/favicon.png"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://sims4moddoctor.com/fr/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://sims4moddoctor.com/fr/guides/"},{"@type":"ListItem","position":3,"name":"Vider le cache des Sims 4 sans rien casser"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Vider le cache des Sims 4 sans rien casser","description":"Icônes vides, vieilles miniatures de CC, erreurs après un patch ? Pas à pas : quels fichiers de cache des Sims 4 supprimer sans risque et lesquels garder.","inLanguage":"fr","datePublished":"2026-11-25","dateModified":"2027-01-01","image":"https://sims4moddoctor.com/img/fr/home.webp","mainEntityOfPage":"https://sims4moddoctor.com/fr/guides/clear-cache/","author":{"@type":"Organization","@id":"https://sims4moddoctor.com/#org","name":"Mod Doctor","url":"https://sims4moddoctor.com/"},"publisher":{"@type":"Organization","@id":"https://sims4moddoctor.com/#org","name":"Mod Doctor","url":"https://sims4moddoctor.com/","logo":{"@type":"ImageObject","url":"https://sims4moddoctor.com/img/favicon.png"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://sims4moddoctor.com/fr/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://sims4moddoctor.com/fr/guides/"},{"@type":"ListItem","position":3,"name":"Vider le cache des Sims 4 sans rien casser"}]}]}</script>
 <!-- Yandex.Metrika counter -->
 <script>
 (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();
@@ -98,7 +98,9 @@ else if(h.indexOf('t.me/')>=0)ym(114937918,'reachGoal','telegram');},true);
 <article>
 <h1>Vider le cache des Sims 4 sans rien casser</h1>
 <p class="lead">Le cache, ce sont des fichiers temporaires que le jeu crée pour afficher plus vite les images et les données. Parfois, il devient obsolète et se met à gêner. Le vider prend une minute, et le jeu recrée ensuite tout lui-même.</p>
-<div class="meta">Mis à jour le: 25 novembre 2026</div>
+<div class="meta">Mis à jour le: 1 janvier 2027</div>
+<!--ai-->
+<div class="tip"><p><b>En bref :</b> ferme le jeu et supprime <code>localthumbcache.package</code> du dossier <code>Documents\Electronic Arts\Les Sims 4</code>. Tes sauvegardes et tes mods ne sont pas touchés, et le jeu recrée le fichier au prochain lancement.</p></div>
 <h2>Quand vider le cache</h2>
 <ul>
 <li>après une mise à jour du jeu ;</li>
@@ -116,6 +118,18 @@ else if(h.indexOf('t.me/')>=0)ym(114937918,'reachGoal','telegram');},true);
 <li>Lance le jeu. Le premier chargement sera un peu plus long que d'habitude : le jeu reconstruit le cache.</li>
 </ol>
 
+<h2>Ce qu'on peut supprimer ou non</h2>
+<table>
+<tr><th>Fichier ou dossier</th><th>Contenu</th><th>Supprimer ?</th></tr>
+<tr><td><code>localthumbcache.package</code></td><td>miniatures</td><td>oui</td></tr>
+<tr><td><code>cache, cachestr</code></td><td>fichiers temporaires du jeu</td><td>oui, le contenu</td></tr>
+<tr><td><code>onlinethumbnailcache</code></td><td>miniatures de la Galerie</td><td>oui, le contenu</td></tr>
+<tr><td><code>Options.ini</code></td><td>réglages du jeu</td><td>mieux vaut éviter</td></tr>
+<tr><td><code>Saves</code></td><td>tes sauvegardes</td><td>non</td></tr>
+<tr><td><code>Tray</code></td><td>ta bibliothèque de foyers et de terrains</td><td>non</td></tr>
+<tr><td><code>Mods</code></td><td>mods et CC</td><td>non</td></tr>
+</table>
+
 <h2>Ce qu'il ne faut pas supprimer</h2>
 <div class="warn"><p>Ne touche pas aux dossiers <code>Saves</code> (tes sauvegardes), <code>Tray</code> (ta bibliothèque : familles, maisons et pièces), <code>Mods</code> et <code>Screenshots</code>. Ce n'est pas du cache, ce sont tes données, et elles ne reviendront pas toutes seules.</p></div>
 <p>Mieux vaut aussi ne pas supprimer le fichier <code>Options.ini</code> sans raison : il contient les réglages du jeu, y compris l'activation des mods. Si tu le supprimes, le jeu en créera un nouveau, mais tous tes réglages (graphismes, son, cases des mods) seront réinitialisés.</p>
@@ -130,6 +144,8 @@ else if(h.indexOf('t.me/')>=0)ym(114937918,'reachGoal','telegram');},true);
 
 <h2>Le faire en deux clics</h2>
 <p><b>Mod Doctor</b> vérifie gratuitement ton dossier Mods : il trouve les fichiers cassés, les doublons et les anciennes versions, et les met en quarantaine — tout revient d'un seul clic. Avant toute modification, le logiciel peut faire une copie de ton dossier Mods et de tes sauvegardes.</p>
+
+<p><b>Sources :</b> <a href="https://forums.ea.com/discussions/the-sims-4-mods-and-custom-content-en/info-how-to-use-mods-and-cc/9360653">EA Forums: How to Use Mods and CC</a>, <a href="https://www.carls-sims-4-guide.com/help/cache.php">Carl's Sims 4 Guide: cache</a>.</p>
 </article>
 <div class="cta"><img src="/img/avatar_channel.webp" alt=""><div>
   <h2>Laisse Docteur Moddi vérifier pour toi</h2><p>Mod Doctor analyse gratuitement ton dossier Mods, trouve les fichiers cassés, obsolètes et en double et les met en quarantaine. Tout ce qui a été retiré revient en un clic.</p>

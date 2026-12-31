@@ -72,7 +72,7 @@ article figcaption{font-size:14px;color:var(--ink2);margin-top:6px}
 .langs{font-size:15px;color:var(--ink2);margin:26px 0}
 footer{padding:40px 0 60px;color:var(--ink2);font-size:14px;text-align:center}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Як очистити кеш Sims 4 і нічого не зламати","description":"Порожні іконки, старі картинки CC, дивні помилки після патча? Покроково: які файли кешу Sims 4 можна видалити без шкоди, а які чіпати не можна.","inLanguage":"uk","datePublished":"2026-11-25","dateModified":"2026-11-25","image":"https://sims4moddoctor.com/img/uk/home.webp","mainEntityOfPage":"https://sims4moddoctor.com/uk/guides/clear-cache/","author":{"@type":"Organization","@id":"https://sims4moddoctor.com/#org","name":"Mod Doctor","url":"https://sims4moddoctor.com/"},"publisher":{"@type":"Organization","@id":"https://sims4moddoctor.com/#org","name":"Mod Doctor","url":"https://sims4moddoctor.com/","logo":{"@type":"ImageObject","url":"https://sims4moddoctor.com/img/favicon.png"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Головна","item":"https://sims4moddoctor.com/uk/"},{"@type":"ListItem","position":2,"name":"Інструкції","item":"https://sims4moddoctor.com/uk/guides/"},{"@type":"ListItem","position":3,"name":"Як очистити кеш Sims 4 і нічого не зламати"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Як очистити кеш Sims 4 і нічого не зламати","description":"Порожні іконки, старі картинки CC, дивні помилки після патча? Покроково: які файли кешу Sims 4 можна видалити без шкоди, а які чіпати не можна.","inLanguage":"uk","datePublished":"2026-11-25","dateModified":"2027-01-01","image":"https://sims4moddoctor.com/img/uk/home.webp","mainEntityOfPage":"https://sims4moddoctor.com/uk/guides/clear-cache/","author":{"@type":"Organization","@id":"https://sims4moddoctor.com/#org","name":"Mod Doctor","url":"https://sims4moddoctor.com/"},"publisher":{"@type":"Organization","@id":"https://sims4moddoctor.com/#org","name":"Mod Doctor","url":"https://sims4moddoctor.com/","logo":{"@type":"ImageObject","url":"https://sims4moddoctor.com/img/favicon.png"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Головна","item":"https://sims4moddoctor.com/uk/"},{"@type":"ListItem","position":2,"name":"Інструкції","item":"https://sims4moddoctor.com/uk/guides/"},{"@type":"ListItem","position":3,"name":"Як очистити кеш Sims 4 і нічого не зламати"}]}]}</script>
 <!-- Yandex.Metrika counter -->
 <script>
 (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();
@@ -98,7 +98,9 @@ else if(h.indexOf('t.me/')>=0)ym(114937918,'reachGoal','telegram');},true);
 <article>
 <h1>Як очистити кеш Sims 4 і нічого не зламати</h1>
 <p class="lead">Кеш — це тимчасові файли, які гра створює, щоб швидше показувати картинки й дані. Іноді він застаріває й починає заважати. Очищення займає хвилину, а потім гра сама створює все заново.</p>
-<div class="meta">Оновлено: 25 листопада 2026</div>
+<div class="meta">Оновлено: 1 січня 2027</div>
+<!--ai-->
+<div class="tip"><p><b>Коротко:</b> закрий гру й видали <code>localthumbcache.package</code> з папки <code>Документи\Electronic Arts\The Sims 4</code>. Збереження й моди це не зачепить, а файл гра створить заново під час наступного запуску.</p></div>
 <h2>Коли варто чистити кеш</h2>
 <ul>
 <li>після оновлення гри;</li>
@@ -116,6 +118,18 @@ else if(h.indexOf('t.me/')>=0)ym(114937918,'reachGoal','telegram');},true);
 <li>Запусти гру. Перше завантаження буде трохи довшим, ніж зазвичай, — гра збирає кеш заново.</li>
 </ol>
 
+<h2>Що можна видалити, а що ні</h2>
+<table>
+<tr><th>Файл або папка</th><th>Що всередині</th><th>Видаляти?</th></tr>
+<tr><td><code>localthumbcache.package</code></td><td>мініатюри</td><td>так</td></tr>
+<tr><td><code>cache, cachestr</code></td><td>тимчасові файли гри</td><td>так, вміст</td></tr>
+<tr><td><code>onlinethumbnailcache</code></td><td>мініатюри з Галереї</td><td>так, вміст</td></tr>
+<tr><td><code>Options.ini</code></td><td>налаштування гри</td><td>краще не треба</td></tr>
+<tr><td><code>Saves</code></td><td>збереження</td><td>ні</td></tr>
+<tr><td><code>Tray</code></td><td>твоя бібліотека родин і ділянок</td><td>ні</td></tr>
+<tr><td><code>Mods</code></td><td>моди й CC</td><td>ні</td></tr>
+</table>
+
 <h2>Що видаляти не можна</h2>
 <div class="warn"><p>Не чіпай папки <code>Saves</code> (збереження), <code>Tray</code> (твоя бібліотека: родини, будинки й кімнати), <code>Mods</code> і <code>Screenshots</code>. Це не кеш — це твої дані, і самі вони не відновляться.</p></div>
 <p>Файл <code>Options.ini</code> теж краще не видаляти без причини: у ньому зберігаються налаштування гри, зокрема ввімкнені моди. Якщо його видалити, гра створить його заново, але всі налаштування (графіка, звук, галочки модів) скинуться.</p>
@@ -130,6 +144,8 @@ else if(h.indexOf('t.me/')>=0)ym(114937918,'reachGoal','telegram');},true);
 
 <h2>Зробити це за кілька кліків</h2>
 <p><b>Mod Doctor</b> безкоштовно перевірить папку Mods: знайде зламані файли, дублікати й старі версії та прибере їх у карантин — усе повертається однією кнопкою. Перед будь-якими змінами програма може зробити копію папки Mods і збережень.</p>
+
+<p><b>Джерела:</b> <a href="https://forums.ea.com/discussions/the-sims-4-mods-and-custom-content-en/info-how-to-use-mods-and-cc/9360653">EA Forums: How to Use Mods and CC</a>, <a href="https://www.carls-sims-4-guide.com/help/cache.php">Carl's Sims 4 Guide: cache</a>.</p>
 </article>
 <div class="cta"><img src="/img/avatar_channel.webp" alt=""><div>
   <h2>Нехай Доктор Модді перевірить за тебе</h2><p>Mod Doctor безкоштовно огляне папку Mods, знайде зламані, застарілі й зайві файли та прибере їх у карантин. Усе прибране повертається однією кнопкою.</p>

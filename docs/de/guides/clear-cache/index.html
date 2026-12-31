@@ -72,7 +72,7 @@ article figcaption{font-size:14px;color:var(--ink2);margin-top:6px}
 .langs{font-size:15px;color:var(--ink2);margin:26px 0}
 footer{padding:40px 0 60px;color:var(--ink2);font-size:14px;text-align:center}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Cache in Die Sims 4 leeren, ohne etwas kaputtzumachen","description":"Leere Symbole, alte CC-Bilder, Fehler nach einem Patch? Schritt für Schritt: welche Cache-Dateien von Die Sims 4 du löschen darfst und welche tabu sind.","inLanguage":"de","datePublished":"2026-11-25","dateModified":"2026-11-25","image":"https://sims4moddoctor.com/img/de/home.webp","mainEntityOfPage":"https://sims4moddoctor.com/de/guides/clear-cache/","author":{"@type":"Organization","@id":"https://sims4moddoctor.com/#org","name":"Mod Doctor","url":"https://sims4moddoctor.com/"},"publisher":{"@type":"Organization","@id":"https://sims4moddoctor.com/#org","name":"Mod Doctor","url":"https://sims4moddoctor.com/","logo":{"@type":"ImageObject","url":"https://sims4moddoctor.com/img/favicon.png"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://sims4moddoctor.com/de/"},{"@type":"ListItem","position":2,"name":"Anleitungen","item":"https://sims4moddoctor.com/de/guides/"},{"@type":"ListItem","position":3,"name":"Cache in Die Sims 4 leeren, ohne etwas kaputtzumachen"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Cache in Die Sims 4 leeren, ohne etwas kaputtzumachen","description":"Leere Symbole, alte CC-Bilder, Fehler nach einem Patch? Schritt für Schritt: welche Cache-Dateien von Die Sims 4 du löschen darfst und welche tabu sind.","inLanguage":"de","datePublished":"2026-11-25","dateModified":"2027-01-01","image":"https://sims4moddoctor.com/img/de/home.webp","mainEntityOfPage":"https://sims4moddoctor.com/de/guides/clear-cache/","author":{"@type":"Organization","@id":"https://sims4moddoctor.com/#org","name":"Mod Doctor","url":"https://sims4moddoctor.com/"},"publisher":{"@type":"Organization","@id":"https://sims4moddoctor.com/#org","name":"Mod Doctor","url":"https://sims4moddoctor.com/","logo":{"@type":"ImageObject","url":"https://sims4moddoctor.com/img/favicon.png"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://sims4moddoctor.com/de/"},{"@type":"ListItem","position":2,"name":"Anleitungen","item":"https://sims4moddoctor.com/de/guides/"},{"@type":"ListItem","position":3,"name":"Cache in Die Sims 4 leeren, ohne etwas kaputtzumachen"}]}]}</script>
 <!-- Yandex.Metrika counter -->
 <script>
 (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();
@@ -98,7 +98,9 @@ else if(h.indexOf('t.me/')>=0)ym(114937918,'reachGoal','telegram');},true);
 <article>
 <h1>Cache in Die Sims 4 leeren, ohne etwas kaputtzumachen</h1>
 <p class="lead">Der Cache besteht aus temporären Dateien, die das Spiel anlegt, um Bilder und Daten schneller anzuzeigen. Manchmal veraltet er und fängt an zu stören. Das Leeren dauert eine Minute, und danach legt das Spiel alles von selbst neu an.</p>
-<div class="meta">Aktualisiert am: 25. November 2026</div>
+<div class="meta">Aktualisiert am: 1. Januar 2027</div>
+<!--ai-->
+<div class="tip"><p><b>Kurz gesagt:</b> Schließ das Spiel und lösche <code>localthumbcache.package</code> aus <code>Dokumente\Electronic Arts\Die Sims 4</code>. Spielstände und Mods bleiben unberührt, und das Spiel legt die Datei beim nächsten Start neu an.</p></div>
 <h2>Wann du den Cache leeren solltest</h2>
 <ul>
 <li>nach einem Update des Spiels;</li>
@@ -116,6 +118,18 @@ else if(h.indexOf('t.me/')>=0)ym(114937918,'reachGoal','telegram');},true);
 <li>Starte das Spiel. Das erste Laden dauert etwas länger als sonst – das Spiel baut den Cache neu auf.</li>
 </ol>
 
+<h2>Was du löschen darfst und was nicht</h2>
+<table>
+<tr><th>Datei oder Ordner</th><th>Was drin ist</th><th>Löschen?</th></tr>
+<tr><td><code>localthumbcache.package</code></td><td>Vorschaubilder</td><td>ja</td></tr>
+<tr><td><code>cache, cachestr</code></td><td>temporäre Spieldateien</td><td>ja, den Inhalt</td></tr>
+<tr><td><code>onlinethumbnailcache</code></td><td>Vorschaubilder aus der Galerie</td><td>ja, den Inhalt</td></tr>
+<tr><td><code>Options.ini</code></td><td>Spieleinstellungen</td><td>besser nicht</td></tr>
+<tr><td><code>Saves</code></td><td>deine Spielstände</td><td>nein</td></tr>
+<tr><td><code>Tray</code></td><td>deine Bibliothek mit Haushalten und Grundstücken</td><td>nein</td></tr>
+<tr><td><code>Mods</code></td><td>Mods und CC</td><td>nein</td></tr>
+</table>
+
 <h2>Was du nicht löschen darfst</h2>
 <div class="warn"><p>Finger weg von den Ordnern <code>Saves</code> (deine Spielstände), <code>Tray</code> (deine Bibliothek: Haushalte, Häuser und Räume), <code>Mods</code> und <code>Screenshots</code>. Das ist kein Cache – das sind deine Daten, und die kommen nicht von selbst zurück.</p></div>
 <p>Auch die Datei <code>Options.ini</code> löschst du besser nicht ohne Grund: Darin stehen deine Spieleinstellungen, auch ob Mods eingeschaltet sind. Löschst du sie, legt das Spiel sie neu an, aber alle Einstellungen (Grafik, Sound, Häkchen für Mods) werden zurückgesetzt.</p>
@@ -130,6 +144,8 @@ else if(h.indexOf('t.me/')>=0)ym(114937918,'reachGoal','telegram');},true);
 
 <h2>Mit ein paar Klicks erledigt</h2>
 <p><b>Mod Doctor</b> prüft deinen Mods-Ordner kostenlos: Es findet kaputte Dateien, Duplikate und alte Versionen und legt sie in Quarantäne – alles kommt mit einem Klick zurück. Vor jeder Änderung kann das Programm eine Sicherung deines Mods-Ordners und deiner Spielstände anlegen.</p>
+
+<p><b>Quellen:</b> <a href="https://forums.ea.com/discussions/the-sims-4-mods-and-custom-content-en/info-how-to-use-mods-and-cc/9360653">EA Forums: How to Use Mods and CC</a>, <a href="https://www.carls-sims-4-guide.com/help/cache.php">Carl's Sims 4 Guide: cache</a>.</p>
 </article>
 <div class="cta"><img src="/img/avatar_channel.webp" alt=""><div>
   <h2>Lass Doktor Moddi für dich nachsehen</h2><p>Mod Doctor prüft deinen Mods-Ordner kostenlos, findet kaputte, veraltete und doppelte Dateien und verschiebt sie in die Quarantäne. Alles Entfernte holst du mit einem Klick zurück.</p>

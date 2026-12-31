@@ -72,7 +72,7 @@ article figcaption{font-size:14px;color:var(--ink2);margin-top:6px}
 .langs{font-size:15px;color:var(--ink2);margin:26px 0}
 footer{padding:40px 0 60px;color:var(--ink2);font-size:14px;text-align:center}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Come svuotare la cache di The Sims 4 senza rompere niente","description":"Icone vuote, anteprime CC vecchie, errori dopo una patch? Passo passo: quali file della cache di The Sims 4 cancellare senza danni e quali non toccare.","inLanguage":"it","datePublished":"2026-11-25","dateModified":"2026-11-25","image":"https://sims4moddoctor.com/img/it/home.webp","mainEntityOfPage":"https://sims4moddoctor.com/it/guides/clear-cache/","author":{"@type":"Organization","@id":"https://sims4moddoctor.com/#org","name":"Mod Doctor","url":"https://sims4moddoctor.com/"},"publisher":{"@type":"Organization","@id":"https://sims4moddoctor.com/#org","name":"Mod Doctor","url":"https://sims4moddoctor.com/","logo":{"@type":"ImageObject","url":"https://sims4moddoctor.com/img/favicon.png"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://sims4moddoctor.com/it/"},{"@type":"ListItem","position":2,"name":"Guide","item":"https://sims4moddoctor.com/it/guides/"},{"@type":"ListItem","position":3,"name":"Come svuotare la cache di The Sims 4 senza rompere niente"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Come svuotare la cache di The Sims 4 senza rompere niente","description":"Icone vuote, anteprime CC vecchie, errori dopo una patch? Passo passo: quali file della cache di The Sims 4 cancellare senza danni e quali non toccare.","inLanguage":"it","datePublished":"2026-11-25","dateModified":"2027-01-01","image":"https://sims4moddoctor.com/img/it/home.webp","mainEntityOfPage":"https://sims4moddoctor.com/it/guides/clear-cache/","author":{"@type":"Organization","@id":"https://sims4moddoctor.com/#org","name":"Mod Doctor","url":"https://sims4moddoctor.com/"},"publisher":{"@type":"Organization","@id":"https://sims4moddoctor.com/#org","name":"Mod Doctor","url":"https://sims4moddoctor.com/","logo":{"@type":"ImageObject","url":"https://sims4moddoctor.com/img/favicon.png"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://sims4moddoctor.com/it/"},{"@type":"ListItem","position":2,"name":"Guide","item":"https://sims4moddoctor.com/it/guides/"},{"@type":"ListItem","position":3,"name":"Come svuotare la cache di The Sims 4 senza rompere niente"}]}]}</script>
 <!-- Yandex.Metrika counter -->
 <script>
 (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();
@@ -98,7 +98,9 @@ else if(h.indexOf('t.me/')>=0)ym(114937918,'reachGoal','telegram');},true);
 <article>
 <h1>Come svuotare la cache di The Sims 4 senza rompere niente</h1>
 <p class="lead">La cache è un insieme di file temporanei che il gioco crea per mostrare più in fretta immagini e dati. A volte invecchia e inizia a dare fastidio. Svuotarla richiede un minuto, e poi il gioco ricrea tutto da solo.</p>
-<div class="meta">Aggiornato il: 25 novembre 2026</div>
+<div class="meta">Aggiornato il: 1 gennaio 2027</div>
+<!--ai-->
+<div class="tip"><p><b>In breve:</b> chiudi il gioco ed elimina <code>localthumbcache.package</code> dalla cartella <code>Documenti\Electronic Arts\The Sims 4</code>. Salvataggi e mod non vengono toccati e il gioco ricrea il file al prossimo avvio.</p></div>
 <h2>Quando conviene svuotare la cache</h2>
 <ul>
 <li>dopo un aggiornamento del gioco;</li>
@@ -116,6 +118,18 @@ else if(h.indexOf('t.me/')>=0)ym(114937918,'reachGoal','telegram');},true);
 <li>Avvia il gioco. Il primo caricamento sarà un po' più lungo del solito: il gioco ricostruisce la cache.</li>
 </ol>
 
+<h2>Cosa si può eliminare e cosa no</h2>
+<table>
+<tr><th>File o cartella</th><th>Cosa contiene</th><th>Eliminare?</th></tr>
+<tr><td><code>localthumbcache.package</code></td><td>miniature</td><td>sì</td></tr>
+<tr><td><code>cache, cachestr</code></td><td>file temporanei del gioco</td><td>sì, il contenuto</td></tr>
+<tr><td><code>onlinethumbnailcache</code></td><td>miniature della Galleria</td><td>sì, il contenuto</td></tr>
+<tr><td><code>Options.ini</code></td><td>impostazioni del gioco</td><td>meglio di no</td></tr>
+<tr><td><code>Saves</code></td><td>i tuoi salvataggi</td><td>no</td></tr>
+<tr><td><code>Tray</code></td><td>la tua raccolta di famiglie e lotti</td><td>no</td></tr>
+<tr><td><code>Mods</code></td><td>mod e CC</td><td>no</td></tr>
+</table>
+
 <h2>Cosa non cancellare</h2>
 <div class="warn"><p>Non toccare le cartelle <code>Saves</code> (i salvataggi), <code>Tray</code> (la tua libreria: famiglie, lotti e stanze), <code>Mods</code> e <code>Screenshots</code>. Non sono cache: sono i tuoi dati, e da soli non tornano.</p></div>
 <p>Anche il file <code>Options.ini</code> è meglio non cancellarlo senza motivo: contiene le impostazioni del gioco, comprese le mod attive. Se lo cancelli, il gioco ne crea uno nuovo, ma tutte le impostazioni (grafica, audio, caselle delle mod) tornano come all'inizio.</p>
@@ -130,6 +144,8 @@ else if(h.indexOf('t.me/')>=0)ym(114937918,'reachGoal','telegram');},true);
 
 <h2>Fallo in un paio di clic</h2>
 <p><b>Mod Doctor</b> controlla gratis la cartella Mods: trova file rotti, doppioni e versioni vecchie e li sposta in quarantena, e tutto torna indietro con un solo pulsante. Prima di qualsiasi modifica il programma può fare una copia della cartella Mods e dei salvataggi.</p>
+
+<p><b>Fonti:</b> <a href="https://forums.ea.com/discussions/the-sims-4-mods-and-custom-content-en/info-how-to-use-mods-and-cc/9360653">EA Forums: How to Use Mods and CC</a>, <a href="https://www.carls-sims-4-guide.com/help/cache.php">Carl's Sims 4 Guide: cache</a>.</p>
 </article>
 <div class="cta"><img src="/img/avatar_channel.webp" alt=""><div>
   <h2>Lascia che il Dottor Moddi controlli per te</h2><p>Mod Doctor controlla gratis la tua cartella Mods, trova file rotti, obsoleti e doppi e li mette in quarantena. Tutto ciò che viene tolto torna con un clic.</p>
