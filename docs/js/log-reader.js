@@ -231,10 +231,13 @@ function classify(type, msg, text, hasMod, ui) {
     if ((sig && hit(r.exc, sig)) || (r.text.length && hit(r.text, text + "\n" + sig))) id = r.id;
   }
   if (!id) id = ui ? (hasMod ? "ui_mod" : "ui_game") : hasMod ? "mod_generic" : "game_only";
+  // «занят другой программой» Windows называет прямо; остальное — просто отказ в доступе, причина неизвестна
+  if (id === "file_locked" && !LOCKED.test(sig)) id = "file_access";
   var ctx = [];
   DATA.contexts.forEach(function (p, i) { if (new RegExp(p, "i").test(text || "") && !(id === "zone_load" && i === 0)) ctx.push(i); });
   return { id: id, lib: DATA.ruleById[id].lib && lib ? lib.name : "", module: module, ctx: ctx };
 }
+var LOCKED = /WinError (?:32|33)\b|being used by another process|another process has locked/i;
 function uiWindow(text) {
   for (var i = 0; i < DATA.windows.length; i++) if (new RegExp(DATA.windows[i], "i").test(text)) return i;
   return -1;
@@ -281,6 +284,21 @@ function beReport(raw) {
   return out;
 }
 
+/* ---------- какой это отчёт ---------- */
+// Имя файла говорит это прямо. У вставленного текста (и переименованного файла) имени нет — смотрим содержимое:
+// "ui" — ошибка окна, "game" — обычная, "" — по тексту не определить
+var HOOK = /ui[\s_\-]?cheats|uicheats/i;
+function reportKind(low, raw) {
+  if (low.indexOf("lastuiexception") === 0) return "ui";
+  if (/^(?:lastexception|mc_lastexception|lastcrash|be[-_ ])/.test(low) || /MC Command Center Last Exception/i.test(raw)) return "game";
+  if (/lastUIException/i.test(raw) || /\bError #\d{4}\b/.test(raw) || /^\s*at [\w.$]+(?:::[\w.$]+)?\/[\w.$:<>]+\(\)/m.test(raw)) return "ui";
+  var hooked = raw.split(TB).slice(1).some(function (s) {
+    var f = all(/File ["'](?:&quot;)?([^"'&]+)/g, s.replace(/&quot;/g, '"')).map(function (m) { return m[1]; });
+    return f.some(function (p) { return HOOK.test(p); }) && f.some(function (p) { return /(?:^|[\\/])server[\\/]ui[\\/]/i.test(p); });
+  });
+  return hooked ? "ui" : "";
+}
+
 /* ---------- коды ошибок ---------- */
 function codes(text, strict) {
   var TAIL = "[0-9a-fx]{2,16}(?::[0-9a-fx]{2,16})*", out = [], known = DATA.codes, m;
@@ -291,6 +309,8 @@ function codes(text, strict) {
     if (!out.some(function (o) { return o[0] === b && (o[1] === t || !t || !o[1]); })) out.push([b, t]);
   }
   all(new RegExp("(?<![0-9a-z])(135dec40|de4ee14f|ed35e0ea)(?:\\s*:\\s*(" + TAIL + "))?(?![0-9a-z])", "gi"), text).forEach(function (m) { add(m[1], m[2]); });
+  // «данные игры отсутствуют или повреждены»: 85262c58:29f00e76:00000000:184e6e3d, с двоеточиями или слитно
+  all(/(?<![0-9a-z])(85262c58)((?::?[0-9a-f]{8}){0,3})(?![0-9a-z])/gi, text).forEach(function (m) { add(m[1], (m[2].match(/[0-9a-f]{8}/gi) || []).join(":")); });
   if (/error\s+on\s+our\s+end/i.test(text)) add("error on our end");
   var whole = /^\s*0x[0-9a-f]{4,8}\s*$/i.test(text);
   all(/(?<![0-9a-z])0x([0-9a-f]{4,8})(?![0-9a-z])/gi, text).forEach(function (m) {
@@ -311,7 +331,7 @@ function codes(text, strict) {
 
 /* ---------- главное ---------- */
 function analyze(raw, name, mtime, pasted) {
-  var low = base(name || "").toLowerCase(), isUi = low.indexOf("lastuiexception") === 0, isCrash = low.indexOf("lastcrash") === 0;
+  var low = base(name || "").toLowerCase(), kind = reportKind(low, raw), isUi = kind === "ui", isCrash = low.indexOf("lastcrash") === 0;
   var res = { groups: [], harmless: null, be: null, codes: [], crash: isCrash, errors: 0, kind: "ok" };
   if (!raw.trim()) { res.kind = "empty"; return res; }
   var isHtml = /\.html?$/.test(low) || (!name && /<(html|table|td|br|div)\b/i.test(raw));
@@ -368,11 +388,18 @@ function analyze(raw, name, mtime, pasted) {
         pairs = [];
       }
       if (isUi && pairs.length) {
-        var hooks = pairs.filter(function (p) { return /ui[\s_\-]?cheats|uicheats/i.test(p[0].name); });
+        var hooks = pairs.filter(function (p) { return HOOK.test(p[0].name); });
         if (hooks.length) {
           wraps = wraps.concat(hooks.map(function (p) { return p[0].name; }));
           pairs = pairs.filter(function (p) { return hooks.indexOf(p) < 0; });
         }
+      }
+      // тип отчёта неизвестен: UI Cheats мог лишь передать чужую ошибку окна — обвиняем его в последнюю очередь
+      var unsure = false;
+      if (!kind && pairs.some(function (p) { return HOOK.test(p[0].name); })) {
+        var rest = pairs.filter(function (p) { return !HOOK.test(p[0].name); });
+        unsure = !rest.length;
+        pairs = pairs.filter(function (p) { return HOOK.test(p[0].name); }).concat(rest);
       }
       var owners = pairs.map(function (p) { return p[0]; }), cul = owners[owners.length - 1] || null, via = "", inLib = "", sig = "";
       if (cul && cul.lib) {
@@ -384,7 +411,7 @@ function analyze(raw, name, mtime, pasted) {
       } else if (cul && looksCore(cul.name)) inLib = cul.name;
       var names = uniq(owners.map(function (o) { return o.name; }));
       var others = cul ? names.filter(function (x) { return x !== cul.name; }) : [];
-      var conf = !cul ? "" : names.length === 1 && !via && !cul.guess ? "high" : "medium";
+      var conf = !cul ? "" : unsure ? "low" : names.length === 1 && !via && !cul.guess ? "high" : "medium";
       var ctx = t.header + "\n" + tr.block, exp = classify(tr.type, tr.msg, ctx, owners.length > 0, isUi);
       var tn = uniq(tuningIn(tr.msg).concat(tuningCtx(t.header)));
       var g = add(exp, tr.type, (tr.type ? tr.type + ": " + tr.msg : "").slice(0, 240), cul, others, conf, via, rep, owners.length > 0,
@@ -445,6 +472,8 @@ function modName(n) {
   var a = Array.from(m[1]), max = 60 - m[2].length;
   return (a.length > max ? a.slice(0, max - 1).join("").trim() + "…" : m[1]) + m[2];
 }
+// файл не открылся — это не вина мода, даже если в ошибке назван только он
+function sure(g) { return /^file_(?:access|locked)$/.test(g.id) ? "low" : g.conf; }
 function shareText(res, T) {
   // первая карточка с названным модом; совет — тот же, что на странице, но без вставок из файла
   var g = res && res.groups.filter(function (x) { return x.name; })[0], be = res && res.be && res.be.cause;
@@ -453,7 +482,7 @@ function shareText(res, T) {
   else if (g && g.libBug) { m = modName(g.via) || plain(g.via); head = T.v_lib; todo = fill(T.w_libbug, { lib: m, n: g.callers }); }
   else if (g) {
     m = modName(g.name);
-    head = g.isLib ? T.v_lib : g.conf === "high" ? T.v_high : g.conf === "medium" ? T.v_med : T.v_low;
+    head = g.isLib ? T.v_lib : sure(g) === "high" ? T.v_high : sure(g) === "medium" ? T.v_med : T.v_low;
     var tip = T.rules[g.id][2].replace(/\{lib\}/g, function () { return plain(g.exp.lib); });
     todo = g.isLib ? fill(T.w_lib, { m: m }) : T.todo + " " + (/\{\w+\}/.test(tip) ? T.a_upd : tip);
   }
@@ -461,7 +490,7 @@ function shareText(res, T) {
 }
 
 var core = { analyze: analyze, shareText: shareText, modName: modName, decode: decode, looksBinary: looksBinary, MAX_READ: MAX_READ, codes: codes, setData: function (d) { DATA = d; prep(); } };
-function prep() { DATA.ruleById = {}; DATA.rules.concat(DATA.uiRules).forEach(function (r) { DATA.ruleById[r.id] = r; }); }
+function prep() { DATA.ruleById = {}; DATA.rules.concat(DATA.uiRules).forEach(function (r) { DATA.ruleById[r.id] = r; }); DATA.ruleById.file_access = DATA.ruleById.file_locked; }
 if (DATA) prep();
 if (typeof module !== "undefined" && module.exports) { module.exports = core; return; }
 
@@ -486,7 +515,7 @@ function details(p, rows) {
 function card(g) {
   var c = el("div", "lr-card" + (g.name && g.hasMod && g.warn ? " hot" : "")), r = T.rules[g.id];
   var v = { lib: plain(g.exp.lib), module: g.exp.module || "?", m: g.name, o: short(g.others, 3), t: short(g.tnames, 2), n: g.callers };
-  var head = !g.name ? T.v_none : g.isLib ? T.v_lib : g.libBug ? T.v_lib : g.conf === "high" ? T.v_high : g.conf === "medium" ? T.v_med : T.v_low;
+  var head = !g.name ? T.v_none : g.isLib ? T.v_lib : g.libBug ? T.v_lib : sure(g) === "high" ? T.v_high : sure(g) === "medium" ? T.v_med : T.v_low;
   c.appendChild(el("div", "lr-tag", head));
   c.appendChild(el("h3", "", g.libBug ? g.via : g.name || r[0]));
   if (g.name) c.appendChild(el("p", "lr-sub", r[0]));
@@ -496,7 +525,7 @@ function card(g) {
     if (g.isLib) para(c, fill(T.w_lib, v));
     else if (g.libBug) para(c, fill(T.w_libbug, { lib: g.via, n: g.callers }));
     else if (g.via) para(c, fill(T.w_via, { lib: g.via, m: g.name }));
-    else if (g.conf === "low") para(c, T.w_low);
+    else if (sure(g) === "low") para(c, T.w_low);
     else if (g.others.length) para(c, fill(T.w_med, v));
     else if (!g.guess) para(c, T.w_high);
     if (g.guess && !g.isLib) para(c, fill(T.w_guess, v));
@@ -508,6 +537,8 @@ function card(g) {
   details(c, [[T.d_exc, g.line], [T.d_where, g.where], [T.d_count, g.count > 1 ? String(g.count) : ""], [T.d_when, g.last ? when(g.last) : ""], [T.d_ver, g.versions.join(", ")]]);
   return c;
 }
+var EA = ["https://www.ea.com/games/the-sims/the-sims-4/news/update-12-16-2026",
+  "https://forums.ea.com/idea/the-sims-4-bug-reports-en/pcmac-game-data-missing-or-damaged-85262c58---corrupt-marketplace-data/13908494"];
 function note(text, cls) { out.appendChild(el("p", cls || "lr-note", text)); }
 function list(title, names) {
   var c = el("div", "lr-card"), ul = el("ul");
@@ -565,9 +596,18 @@ function show(res, name, cut) {
     if (res.harmless.names.length) para(h, short(res.harmless.names, 6));
     out.appendChild(h);
   }
-  if (res.codes.length) {
+  var market = res.codes.filter(function (x) { return /^85262c58/.test(x.code); })[0], others = res.codes.filter(function (x) { return !/^85262c58/.test(x.code); });
+  if (market) {
+    var mk = el("div", "lr-card hot");
+    mk.appendChild(el("h3", "", market.code)); para(mk, T.mk[0]);
+    var what = el("p"); what.appendChild(el("b", "", T.todo + " ")); what.appendChild(el("span", "", T.mk[1])); mk.appendChild(what);
+    para(mk, T.mk[2]);
+    EA.forEach(function (u, i) { var p = el("p"), a = el("a", "", T.mk[3 + i]); a.href = u; a.target = "_blank"; a.rel = "noopener noreferrer"; p.appendChild(a); mk.appendChild(p); });
+    out.appendChild(mk);
+  }
+  if (others.length) {
     var k = el("div", "lr-card"); k.appendChild(el("h3", "", T.codes));
-    res.codes.forEach(function (x) { var p = el("p"), a = el("a", "", x.code); a.href = "../" + (x.slug || "error-codes") + "/"; p.appendChild(a); k.appendChild(p); });
+    others.forEach(function (x) { var p = el("p"), a = el("a", "", x.code); a.href = "../" + (x.slug || "error-codes") + "/"; p.appendChild(a); k.appendChild(p); });
     out.appendChild(k);
   }
   document.getElementById("lr-next").hidden = false;
