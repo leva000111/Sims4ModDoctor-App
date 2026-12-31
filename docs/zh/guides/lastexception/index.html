@@ -129,7 +129,7 @@ else if(h.indexOf('t.me/')>=0)ym(114937918,'reachGoal','telegram');},true);
 <p>前两个错误来自玩家在 EA 论坛上的帖子，第三行展示的是模组路径的一般样子。</p>
 <table>
 <tr><th>文件中的内容</th><th>说明了什么</th></tr>
-<tr><td><code>'NoneType' object is not iterable</code><br><code>…\Scripts\Server\interactions\base\picker_interaction.py</code></td><td>路径指向游戏自身的代码，没有提到任何模组。发帖的玩家更新了 Better Exceptions 模组并移除了一些动画模组，问题就解决了。</td></tr>
+<tr><td><code>'NoneType' object is not iterable</code><br><code>…\Scripts\Server\interactions\base\picker_interaction.py</code></td><td>路径指向游戏自身的代码，没有提到任何模组。同一帖子里的另一位玩家说，更新 Better Exceptions 模组并移除一些动画模组后，自己的问题解决了。</td></tr>
 <tr><td><code>AttributeError: 'NoneType' object has no attribute 'is_affordance_available'</code><br><code>…\Scripts\Server\objects\script_object.py</code></td><td>同样是游戏代码。只凭这样一行无法判断是不是模组的问题：请在没有 <code>Mods</code> 文件夹的情况下测试游戏。</td></tr>
 <tr><td><code>…\Mods\CreatorName\mod.ts4script\…</code></td><td>提到了模组文件。先从它入手：更新或移除。</td></tr>
 </table>
