@@ -274,7 +274,7 @@ function paint() {
   $("#method").classList.toggle("hide", !chosen || buying);
   const sign = {stars: "⭐ " + P.bStars, card: "💳 " + P.bCard, crypto: P.bCrypto};
   $("#payNow").textContent = sign[w] + (chosen ? " · " + L[chosen] + " · " + (w === "stars" ? PRICES[chosen] : "$" + USD[chosen]) : "");
-  for (const [id, x] of [["#swStars", "stars"], ["#swCard", "card"], ["#swCrypto", "crypto"]]) { $(id).textContent = sign[x]; $(id).classList.toggle("hide", x === w || !wayOn(x)); }
+  for (const [id, x] of [["#swStars", "stars"], ["#swCard", "card"], ["#swCrypto", "crypto"]]) { $(id).textContent = sign[x] + (x === "card" && lang === "ru" ? " (кроме карт РФ)" : ""); $(id).classList.toggle("hide", x === w || !wayOn(x)); }
   $("#t_starTip").innerHTML = L.starTip.replace("@PremiumBot", '<a href="https://t.me/PremiumBot" target="_blank" rel="noopener">@PremiumBot</a>');
   $("#t_starTip").classList.toggle("hide", w !== "stars");
   $("#t_cardNote").textContent = L.cards.note; $("#t_cardNote").classList.toggle("hide", !cardOn || !(w === "card" || lang === "ru"));
