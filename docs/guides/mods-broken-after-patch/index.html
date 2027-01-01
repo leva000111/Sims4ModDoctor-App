@@ -72,7 +72,7 @@ article figcaption{font-size:14px;color:var(--ink2);margin-top:6px}
 .langs{font-size:15px;color:var(--ink2);margin:26px 0}
 footer{padding:40px 0 60px;color:var(--ink2);font-size:14px;text-align:center}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Вышел патч, и моды сломались: что делать","description":"Вышел патч, и игра вылетает или моды не работают? Пошаговая инструкция: что проверить, какие моды убрать первыми и как вернуть всё без потерь.","inLanguage":"ru","datePublished":"2026-11-25","dateModified":"2026-12-27","image":"https://sims4moddoctor.com/img/home.webp","mainEntityOfPage":"https://sims4moddoctor.com/guides/mods-broken-after-patch/","author":{"@type":"Organization","@id":"https://sims4moddoctor.com/#org","name":"Mod Doctor","url":"https://sims4moddoctor.com/"},"publisher":{"@type":"Organization","@id":"https://sims4moddoctor.com/#org","name":"Mod Doctor","url":"https://sims4moddoctor.com/","logo":{"@type":"ImageObject","url":"https://sims4moddoctor.com/img/favicon.png"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://sims4moddoctor.com/"},{"@type":"ListItem","position":2,"name":"Инструкции","item":"https://sims4moddoctor.com/guides/"},{"@type":"ListItem","position":3,"name":"Вышел патч, и моды сломались: что делать"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Вышел патч, и моды сломались: что делать","description":"Вышел патч, и игра вылетает или моды не работают? Пошаговая инструкция: что проверить, какие моды убрать первыми и как вернуть всё без потерь.","inLanguage":"ru","datePublished":"2026-11-25","dateModified":"2027-01-01","image":"https://sims4moddoctor.com/img/home.webp","mainEntityOfPage":"https://sims4moddoctor.com/guides/mods-broken-after-patch/","author":{"@type":"Organization","@id":"https://sims4moddoctor.com/#org","name":"Mod Doctor","url":"https://sims4moddoctor.com/"},"publisher":{"@type":"Organization","@id":"https://sims4moddoctor.com/#org","name":"Mod Doctor","url":"https://sims4moddoctor.com/","logo":{"@type":"ImageObject","url":"https://sims4moddoctor.com/img/favicon.png"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://sims4moddoctor.com/"},{"@type":"ListItem","position":2,"name":"Инструкции","item":"https://sims4moddoctor.com/guides/"},{"@type":"ListItem","position":3,"name":"Вышел патч, и моды сломались: что делать"}]}]}</script>
 <!-- Yandex.Metrika counter -->
 <script>
 (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();
@@ -98,7 +98,7 @@ else if(h.indexOf('t.me/')>=0)ym(114937918,'reachGoal','telegram');},true);
 <article>
 <h1>Вышел патч, и моды сломались: что делать</h1>
 <p class="lead">После обновления игры часть модов почти всегда перестаёт работать. Это нормально и чинится. Вот порядок действий, который возвращает игру в строй и ничего не ломает навсегда.</p>
-<div class="meta">Обновлено: 27 декабря 2026</div>
+<div class="meta">Обновлено: 1 января 2027</div>
 <div class="tip"><p>Нужен список? <a href="../broken-mods/">Какие моды сломал последний патч</a></p></div>
 
 <h2>Почему моды ломаются после патча</h2>
@@ -122,13 +122,18 @@ else if(h.indexOf('t.me/')>=0)ym(114937918,'reachGoal','telegram');},true);
 <p>Скопируй куда-нибудь папки <code>Mods</code> и <code>Saves</code> из <code>Документы\Electronic Arts\The Sims 4</code>. Это пара минут, зато любой эксперимент можно будет отменить.</p>
 <div class="warn"><p>Пока моды не починены, <b>не сохраняй важные семьи</b>. Сломанный мод может записать в сохранение ошибку, которая останется и после того, как мод уберут.</p></div>
 
-<h2>Шаг 3. Убери моды-скрипты и проверь игру</h2>
+<h2>Шаг 3. Проверь игру без модов, затем без модов-скриптов</h2>
+<p>Сначала выясни, в модах ли вообще дело. Перенеси всю папку <code>Mods</code> на рабочий стол, запусти игру, повтори то, что ломалось, и выйди без сохранения. Копию из шага 2 не трогай.</p>
+<ul>
+<li><b>Проблема осталась?</b> Значит, вина модов не доказана, и искать методом 50/50 рано. Попробуй новое сохранение, затем <a href="../game-wont-start/">восстанови игру</a>.</li>
+<li><b>Проблема пропала?</b> Верни папку <code>Mods</code> на место и проверь моды-скрипты:</li>
+</ul>
 <ol>
 <li>Создай на рабочем столе папку, например «Отложено после патча».</li>
 <li>Перенеси туда все моды-скрипты: файлы <code>.ts4script</code> и папки модов, в которых они лежат (вместе с их <code>.package</code> — у одного мода обычно оба файла).</li>
-<li>Запусти игру.</li>
+<li>Запусти игру, повтори ту же проверку и выйди без сохранения.</li>
 </ol>
-<p>Если игра заработала — виновник среди отложенных модов-скриптов. Если нет — проблема в обычных файлах <code>.package</code>, переходи к поиску 50/50.</p>
+<p>Если проблема пропала, хотя бы один виновник среди отложенных модов-скриптов. Если нет, причина есть среди модов, которые остались в Mods, — переходи к поиску 50/50.</p>
 
 <h2>Шаг 4. Обнови отложенные моды</h2>
 <p>Авторы популярных модов обычно выпускают обновления в течение нескольких дней после патча. Для каждого отложенного мода:</p>
@@ -143,7 +148,7 @@ else if(h.indexOf('t.me/')>=0)ym(114937918,'reachGoal','telegram');},true);
 <p>Удали файл <code>localthumbcache.package</code> в папке <code>Документы\Electronic Arts\The Sims 4</code>. Это кэш картинок: игра создаст его заново, а старый после патча иногда даёт странные ошибки и «пустые» иконки.</p>
 
 <h2>Шаг 6. Не помогло? Ищи виновника методом 50/50</h2>
-<p>Если игра всё ещё вылетает или зависает на загрузке, значит, сломан какой-то обычный мод. Быстрее всего его находит <a href="../find-broken-mod-50-50/">метод 50/50</a>: прячешь половину модов, проверяешь, сужаешь круг. Даже среди тысяч файлов виновник находится за 10–12 запусков.</p>
+<p>Если без модов всё работает (шаг 3), а с оставшимися модами проблема есть, причина среди них: один мод, несколько или конфликт двух. Быстрее всего её находит <a href="../find-broken-mod-50-50/">метод 50/50</a>: прячешь половину модов, проверяешь, сужаешь круг. Даже среди тысяч файлов один виновник находится примерно за 10–12 запусков. Когда найдёшь его, проверь все остальные моды вместе: сломанных может быть несколько.</p>
 
 <h2>Частые ошибки после патча</h2>
 <ul>

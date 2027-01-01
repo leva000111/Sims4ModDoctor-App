@@ -72,7 +72,7 @@ article figcaption{font-size:14px;color:var(--ink2);margin-top:6px}
 .langs{font-size:15px;color:var(--ink2);margin:26px 0}
 footer{padding:40px 0 60px;color:var(--ink2);font-size:14px;text-align:center}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"È uscita una patch e le mod si sono rotte: cosa fare","description":"È uscita una patch e il gioco crasha o le mod non vanno? Passo passo: cosa controllare, quali mod togliere per prime e come rimettere tutto senza perdite.","inLanguage":"it","datePublished":"2026-11-25","dateModified":"2026-12-27","image":"https://sims4moddoctor.com/img/it/home.webp","mainEntityOfPage":"https://sims4moddoctor.com/it/guides/mods-broken-after-patch/","author":{"@type":"Organization","@id":"https://sims4moddoctor.com/#org","name":"Mod Doctor","url":"https://sims4moddoctor.com/"},"publisher":{"@type":"Organization","@id":"https://sims4moddoctor.com/#org","name":"Mod Doctor","url":"https://sims4moddoctor.com/","logo":{"@type":"ImageObject","url":"https://sims4moddoctor.com/img/favicon.png"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://sims4moddoctor.com/it/"},{"@type":"ListItem","position":2,"name":"Guide","item":"https://sims4moddoctor.com/it/guides/"},{"@type":"ListItem","position":3,"name":"È uscita una patch e le mod si sono rotte: cosa fare"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"È uscita una patch e le mod si sono rotte: cosa fare","description":"È uscita una patch e il gioco crasha o le mod non vanno? Passo passo: cosa controllare, quali mod togliere per prime e come rimettere tutto senza perdite.","inLanguage":"it","datePublished":"2026-11-25","dateModified":"2027-01-01","image":"https://sims4moddoctor.com/img/it/home.webp","mainEntityOfPage":"https://sims4moddoctor.com/it/guides/mods-broken-after-patch/","author":{"@type":"Organization","@id":"https://sims4moddoctor.com/#org","name":"Mod Doctor","url":"https://sims4moddoctor.com/"},"publisher":{"@type":"Organization","@id":"https://sims4moddoctor.com/#org","name":"Mod Doctor","url":"https://sims4moddoctor.com/","logo":{"@type":"ImageObject","url":"https://sims4moddoctor.com/img/favicon.png"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://sims4moddoctor.com/it/"},{"@type":"ListItem","position":2,"name":"Guide","item":"https://sims4moddoctor.com/it/guides/"},{"@type":"ListItem","position":3,"name":"È uscita una patch e le mod si sono rotte: cosa fare"}]}]}</script>
 <!-- Yandex.Metrika counter -->
 <script>
 (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();
@@ -98,7 +98,7 @@ else if(h.indexOf('t.me/')>=0)ym(114937918,'reachGoal','telegram');},true);
 <article>
 <h1>È uscita una patch e le mod si sono rotte: cosa fare</h1>
 <p class="lead">Dopo un aggiornamento del gioco, una parte delle mod smette quasi sempre di funzionare. È normale e si sistema. Ecco l'ordine dei passaggi che rimette in piedi il gioco senza rompere niente per sempre.</p>
-<div class="meta">Aggiornato il: 27 dicembre 2026</div>
+<div class="meta">Aggiornato il: 1 gennaio 2027</div>
 <div class="tip"><p>Cerchi la lista? <a href="../broken-mods/">Le mod rotte dall'ultima patch</a></p></div>
 
 <h2>Perché le mod si rompono dopo una patch</h2>
@@ -122,13 +122,18 @@ else if(h.indexOf('t.me/')>=0)ym(114937918,'reachGoal','telegram');},true);
 <p>Copia da qualche parte le cartelle <code>Mods</code> e <code>Saves</code> da <code>Documenti\Electronic Arts\The Sims 4</code>. Ci vogliono un paio di minuti, ma così ogni esperimento si potrà annullare.</p>
 <div class="warn"><p>Finché le mod non sono sistemate, <b>non salvare le famiglie importanti</b>. Una mod rotta può scrivere nel salvataggio un errore che resta anche dopo aver tolto la mod.</p></div>
 
-<h2>Passo 3. Togli le mod con script e prova il gioco</h2>
+<h2>Passo 3. Prova senza mod, poi senza le mod con script</h2>
+<p>Prima scopri se c'entrano davvero le mod. Sposta tutta la cartella <code>Mods</code> sul desktop, avvia il gioco, ripeti quello che non andava ed esci senza salvare. La copia del passo 2 non si tocca.</p>
+<ul>
+<li><b>Il problema c'è ancora?</b> Allora non è dimostrato che la colpa sia delle mod ed è presto per la ricerca 50/50. Prova con un nuovo salvataggio, poi <a href="../game-wont-start/">ripara il gioco</a>.</li>
+<li><b>Il problema è sparito?</b> Rimetti a posto la cartella <code>Mods</code> e controlla le mod con script:</li>
+</ul>
 <ol>
 <li>Crea sul desktop una cartella, per esempio «Messe da parte dopo la patch».</li>
 <li>Sposta lì tutte le mod con script: i file <code>.ts4script</code> e le cartelle delle mod in cui si trovano (insieme ai loro <code>.package</code>: di solito una mod ha entrambi i file).</li>
-<li>Avvia il gioco.</li>
+<li>Avvia il gioco, ripeti la stessa prova ed esci senza salvare.</li>
 </ol>
-<p>Se il gioco ora funziona, il colpevole è tra le mod con script messe da parte. Se no, il problema è nei normali file <code>.package</code>: passa alla ricerca 50/50.</p>
+<p>Se il problema è sparito, almeno un colpevole è tra le mod con script messe da parte. Se no, c'è una causa tra le mod rimaste in Mods: passa alla ricerca 50/50.</p>
 
 <h2>Passo 4. Aggiorna le mod messe da parte</h2>
 <p>Gli autori delle mod più popolari di solito pubblicano gli aggiornamenti entro pochi giorni dalla patch. Per ogni mod messa da parte:</p>
@@ -143,7 +148,7 @@ else if(h.indexOf('t.me/')>=0)ym(114937918,'reachGoal','telegram');},true);
 <p>Cancella il file <code>localthumbcache.package</code> nella cartella <code>Documenti\Electronic Arts\The Sims 4</code>. È la cache delle immagini: il gioco la ricrea da zero, mentre quella vecchia dopo una patch a volte dà errori strani e icone «vuote».</p>
 
 <h2>Passo 6. Non è servito? Trova il colpevole con il metodo 50/50</h2>
-<p>Se il gioco crasha ancora o si blocca durante il caricamento, vuol dire che si è rotta una mod normale. Il modo più veloce per trovarla è il <a href="../find-broken-mod-50-50/">metodo 50/50</a>: nascondi metà delle mod, provi, restringi il campo. Anche tra migliaia di file il colpevole salta fuori in 10–12 avvii.</p>
+<p>Se senza mod funziona tutto (passo 3), ma con le mod restanti il problema c'è, la causa è tra loro: una mod, più di una o un conflitto tra due. Il modo più veloce per trovarla è il <a href="../find-broken-mod-50-50/">metodo 50/50</a>: nascondi metà delle mod, provi, restringi il campo. Anche tra migliaia di file un colpevole salta fuori in circa 10–12 avvii. Poi prova tutte le altre mod insieme: quelle rotte possono essere più di una.</p>
 
 <h2>Errori comuni dopo una patch</h2>
 <ul>

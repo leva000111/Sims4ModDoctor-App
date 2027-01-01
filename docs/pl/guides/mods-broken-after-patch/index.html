@@ -72,7 +72,7 @@ article figcaption{font-size:14px;color:var(--ink2);margin-top:6px}
 .langs{font-size:15px;color:var(--ink2);margin:26px 0}
 footer{padding:40px 0 60px;color:var(--ink2);font-size:14px;text-align:center}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Wyszedł patch i mody padły: co robić","description":"Wyszedł patch i gra się wywala albo mody nie działają? Krok po kroku: co sprawdzić, które mody odłożyć najpierw i jak wszystko odzyskać bez strat.","inLanguage":"pl","datePublished":"2026-11-25","dateModified":"2026-12-27","image":"https://sims4moddoctor.com/img/pl/home.webp","mainEntityOfPage":"https://sims4moddoctor.com/pl/guides/mods-broken-after-patch/","author":{"@type":"Organization","@id":"https://sims4moddoctor.com/#org","name":"Mod Doctor","url":"https://sims4moddoctor.com/"},"publisher":{"@type":"Organization","@id":"https://sims4moddoctor.com/#org","name":"Mod Doctor","url":"https://sims4moddoctor.com/","logo":{"@type":"ImageObject","url":"https://sims4moddoctor.com/img/favicon.png"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Strona główna","item":"https://sims4moddoctor.com/pl/"},{"@type":"ListItem","position":2,"name":"Poradniki","item":"https://sims4moddoctor.com/pl/guides/"},{"@type":"ListItem","position":3,"name":"Wyszedł patch i mody padły: co robić"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Wyszedł patch i mody padły: co robić","description":"Wyszedł patch i gra się wywala albo mody nie działają? Krok po kroku: co sprawdzić, które mody odłożyć najpierw i jak wszystko odzyskać bez strat.","inLanguage":"pl","datePublished":"2026-11-25","dateModified":"2027-01-01","image":"https://sims4moddoctor.com/img/pl/home.webp","mainEntityOfPage":"https://sims4moddoctor.com/pl/guides/mods-broken-after-patch/","author":{"@type":"Organization","@id":"https://sims4moddoctor.com/#org","name":"Mod Doctor","url":"https://sims4moddoctor.com/"},"publisher":{"@type":"Organization","@id":"https://sims4moddoctor.com/#org","name":"Mod Doctor","url":"https://sims4moddoctor.com/","logo":{"@type":"ImageObject","url":"https://sims4moddoctor.com/img/favicon.png"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Strona główna","item":"https://sims4moddoctor.com/pl/"},{"@type":"ListItem","position":2,"name":"Poradniki","item":"https://sims4moddoctor.com/pl/guides/"},{"@type":"ListItem","position":3,"name":"Wyszedł patch i mody padły: co robić"}]}]}</script>
 <!-- Yandex.Metrika counter -->
 <script>
 (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();
@@ -98,7 +98,7 @@ else if(h.indexOf('t.me/')>=0)ym(114937918,'reachGoal','telegram');},true);
 <article>
 <h1>Wyszedł patch i mody padły: co robić</h1>
 <p class="lead">Po aktualizacji gry część modów prawie zawsze przestaje działać. To normalne i da się naprawić. Oto kolejność kroków, która przywraca grę do działania i niczego nie psuje na zawsze.</p>
-<div class="meta">Zaktualizowano: 27 grudnia 2026</div>
+<div class="meta">Zaktualizowano: 1 stycznia 2027</div>
 <div class="tip"><p>Szukasz listy? <a href="../broken-mods/">Mody zepsute przez ostatni patch</a></p></div>
 
 <h2>Dlaczego mody psują się po patchu</h2>
@@ -122,13 +122,18 @@ else if(h.indexOf('t.me/')>=0)ym(114937918,'reachGoal','telegram');},true);
 <p>Skopiuj gdzieś foldery <code>Mods</code> i <code>Saves</code> z <code>Dokumenty\Electronic Arts\The Sims 4</code>. To kilka minut, a każdy eksperyment da się potem cofnąć.</p>
 <div class="warn"><p>Dopóki mody nie są naprawione, <b>nie zapisuj ważnych rodzin</b>. Zepsuty mod może wpisać do zapisu gry błąd, który zostanie nawet po usunięciu moda.</p></div>
 
-<h2>Krok 3. Odłóż mody skryptowe i sprawdź grę</h2>
+<h2>Krok 3. Sprawdź grę bez modów, potem bez modów skryptowych</h2>
+<p>Najpierw ustal, czy w ogóle chodzi o mody. Przenieś cały folder <code>Mods</code> na pulpit, uruchom grę, powtórz to, co nie działało, i wyjdź bez zapisywania. Kopii z kroku 2 nie ruszaj.</p>
+<ul>
+<li><b>Problem został?</b> Znaczy, wina modów nie jest udowodniona i na szukanie 50/50 jest za wcześnie. Wypróbuj nowy zapis gry, a potem <a href="../game-wont-start/">napraw grę</a>.</li>
+<li><b>Problem zniknął?</b> Przenieś folder <code>Mods</code> z powrotem i sprawdź mody skryptowe:</li>
+</ul>
 <ol>
 <li>Utwórz na pulpicie folder, na przykład „Odłożone po patchu”.</li>
 <li>Przenieś tam wszystkie mody skryptowe: pliki <code>.ts4script</code> i foldery modów, w których leżą (razem z ich <code>.package</code> — jeden mod zwykle ma oba pliki).</li>
-<li>Uruchom grę.</li>
+<li>Uruchom grę, powtórz ten sam test i wyjdź bez zapisywania.</li>
 </ol>
-<p>Jeśli gra działa — winowajca jest wśród odłożonych modów skryptowych. Jeśli nie — problem tkwi w zwykłych plikach <code>.package</code>, przejdź do wyszukiwania 50/50.</p>
+<p>Jeśli problem zniknął, co najmniej jeden winowajca jest wśród odłożonych modów skryptowych. Jeśli nie, przyczyna jest wśród modów, które zostały w Mods — przejdź do wyszukiwania 50/50.</p>
 
 <h2>Krok 4. Zaktualizuj odłożone mody</h2>
 <p>Autorzy popularnych modów zwykle wydają aktualizacje w ciągu kilku dni od patcha. Przy każdym odłożonym modzie:</p>
@@ -143,7 +148,7 @@ else if(h.indexOf('t.me/')>=0)ym(114937918,'reachGoal','telegram');},true);
 <p>Usuń plik <code>localthumbcache.package</code> z folderu <code>Dokumenty\Electronic Arts\The Sims 4</code>. To cache miniatur: gra utworzy go od nowa, a stary po patchu czasem powoduje dziwne błędy i „puste” ikony.</p>
 
 <h2>Krok 6. Nie pomogło? Szukaj winowajcy metodą 50/50</h2>
-<p>Jeśli gra nadal się wywala albo zawiesza na wczytywaniu, to zepsuty jest któryś zwykły mod. Najszybciej znajdzie go <a href="../find-broken-mod-50-50/">metoda 50/50</a>: chowasz połowę modów, sprawdzasz, zawężasz krąg. Nawet wśród tysięcy plików winowajca znajduje się w 10–12 uruchomień.</p>
+<p>Jeśli bez modów wszystko działa (krok 3), a z pozostałymi modami problem jest, przyczyna tkwi wśród nich: jeden mod, kilka albo konflikt dwóch. Najszybciej znajdzie ją <a href="../find-broken-mod-50-50/">metoda 50/50</a>: chowasz połowę modów, sprawdzasz, zawężasz krąg. Nawet wśród tysięcy plików jeden winowajca znajduje się w mniej więcej 10–12 uruchomień. Potem sprawdź wszystkie pozostałe mody razem: zepsutych może być kilka.</p>
 
 <h2>Częste błędy po patchu</h2>
 <ul>

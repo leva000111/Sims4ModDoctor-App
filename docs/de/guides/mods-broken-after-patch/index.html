@@ -72,7 +72,7 @@ article figcaption{font-size:14px;color:var(--ink2);margin-top:6px}
 .langs{font-size:15px;color:var(--ink2);margin:26px 0}
 footer{padding:40px 0 60px;color:var(--ink2);font-size:14px;text-align:center}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Ein Patch ist da und die Mods sind kaputt: was tun","description":"Neuer Patch, und das Spiel stürzt ab oder Mods gehen nicht? Schritt für Schritt: was du prüfst, welche Mods zuerst raus müssen und wie alles heil zurückkommt.","inLanguage":"de","datePublished":"2026-11-25","dateModified":"2026-12-27","image":"https://sims4moddoctor.com/img/de/home.webp","mainEntityOfPage":"https://sims4moddoctor.com/de/guides/mods-broken-after-patch/","author":{"@type":"Organization","@id":"https://sims4moddoctor.com/#org","name":"Mod Doctor","url":"https://sims4moddoctor.com/"},"publisher":{"@type":"Organization","@id":"https://sims4moddoctor.com/#org","name":"Mod Doctor","url":"https://sims4moddoctor.com/","logo":{"@type":"ImageObject","url":"https://sims4moddoctor.com/img/favicon.png"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://sims4moddoctor.com/de/"},{"@type":"ListItem","position":2,"name":"Anleitungen","item":"https://sims4moddoctor.com/de/guides/"},{"@type":"ListItem","position":3,"name":"Ein Patch ist da und die Mods sind kaputt: was tun"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Ein Patch ist da und die Mods sind kaputt: was tun","description":"Neuer Patch, und das Spiel stürzt ab oder Mods gehen nicht? Schritt für Schritt: was du prüfst, welche Mods zuerst raus müssen und wie alles heil zurückkommt.","inLanguage":"de","datePublished":"2026-11-25","dateModified":"2027-01-01","image":"https://sims4moddoctor.com/img/de/home.webp","mainEntityOfPage":"https://sims4moddoctor.com/de/guides/mods-broken-after-patch/","author":{"@type":"Organization","@id":"https://sims4moddoctor.com/#org","name":"Mod Doctor","url":"https://sims4moddoctor.com/"},"publisher":{"@type":"Organization","@id":"https://sims4moddoctor.com/#org","name":"Mod Doctor","url":"https://sims4moddoctor.com/","logo":{"@type":"ImageObject","url":"https://sims4moddoctor.com/img/favicon.png"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://sims4moddoctor.com/de/"},{"@type":"ListItem","position":2,"name":"Anleitungen","item":"https://sims4moddoctor.com/de/guides/"},{"@type":"ListItem","position":3,"name":"Ein Patch ist da und die Mods sind kaputt: was tun"}]}]}</script>
 <!-- Yandex.Metrika counter -->
 <script>
 (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();
@@ -98,7 +98,7 @@ else if(h.indexOf('t.me/')>=0)ym(114937918,'reachGoal','telegram');},true);
 <article>
 <h1>Ein Patch ist da und die Mods sind kaputt: was tun</h1>
 <p class="lead">Nach einem Update des Spiels funktioniert fast immer ein Teil der Mods nicht mehr. Das ist normal und lässt sich reparieren. Hier ist die Reihenfolge, die dein Spiel wieder zum Laufen bringt, ohne etwas endgültig kaputtzumachen.</p>
-<div class="meta">Aktualisiert am: 27. Dezember 2026</div>
+<div class="meta">Aktualisiert am: 1. Januar 2027</div>
 <div class="tip"><p>Du suchst die Liste? <a href="../broken-mods/">Mods, die der letzte Patch kaputtgemacht hat</a></p></div>
 
 <h2>Warum Mods nach einem Patch kaputtgehen</h2>
@@ -122,13 +122,18 @@ else if(h.indexOf('t.me/')>=0)ym(114937918,'reachGoal','telegram');},true);
 <p>Kopiere die Ordner <code>Mods</code> und <code>Saves</code> aus <code>Dokumente\Electronic Arts\Die Sims 4</code> an einen sicheren Ort. Das dauert ein paar Minuten. Dafür lässt sich jedes Experiment rückgängig machen.</p>
 <div class="warn"><p>Solange die Mods nicht repariert sind, <b>speichere keine wichtigen Haushalte</b>. Ein kaputter Mod kann einen Fehler in den Spielstand schreiben, der auch dann bleibt, wenn der Mod schon weg ist.</p></div>
 
-<h2>Schritt 3. Nimm die Skript-Mods raus und teste das Spiel</h2>
+<h2>Schritt 3. Teste ohne Mods, dann ohne Skript-Mods</h2>
+<p>Finde zuerst heraus, ob es überhaupt an den Mods liegt. Verschiebe den ganzen Ordner <code>Mods</code> auf den Desktop, starte das Spiel, wiederhole, was nicht ging, und beende ohne Speichern. Die Sicherung aus Schritt 2 bleibt unberührt.</p>
+<ul>
+<li><b>Problem noch da?</b> Dann ist nicht bewiesen, dass die Mods schuld sind, und für die 50/50-Suche ist es zu früh. Probier einen neuen Spielstand aus und <a href="../game-wont-start/">repariere dann das Spiel</a>.</li>
+<li><b>Problem weg?</b> Leg den Ordner <code>Mods</code> zurück und prüf die Skript-Mods:</li>
+</ul>
 <ol>
 <li>Leg auf dem Desktop einen Ordner an, zum Beispiel „Nach Patch beiseitegelegt“.</li>
 <li>Verschiebe alle Skript-Mods dorthin: die <code>.ts4script</code>-Dateien und die Mod-Ordner, in denen sie liegen (zusammen mit ihren <code>.package</code>-Dateien – ein Mod hat meist beide).</li>
-<li>Starte das Spiel.</li>
+<li>Starte das Spiel, wiederhole denselben Test und beende ohne Speichern.</li>
 </ol>
-<p>Läuft das Spiel jetzt, steckt der Übeltäter unter den beiseitegelegten Skript-Mods. Wenn nicht, liegt das Problem in normalen <code>.package</code>-Dateien. Dann geht’s weiter mit der 50/50-Suche.</p>
+<p>Ist das Problem weg, steckt mindestens ein Übeltäter unter den beiseitegelegten Skript-Mods. Wenn nicht, liegt eine Ursache bei den Mods, die in Mods geblieben sind. Dann geht’s weiter mit der 50/50-Suche.</p>
 
 <h2>Schritt 4. Aktualisiere die beiseitegelegten Mods</h2>
 <p>Die Ersteller beliebter Mods bringen meist innerhalb weniger Tage nach einem Patch Updates heraus. Für jeden beiseitegelegten Mod gilt:</p>
@@ -143,7 +148,7 @@ else if(h.indexOf('t.me/')>=0)ym(114937918,'reachGoal','telegram');},true);
 <p>Lösche die Datei <code>localthumbcache.package</code> im Ordner <code>Dokumente\Electronic Arts\Die Sims 4</code>. Das ist ein Bilder-Cache: Das Spiel legt ihn neu an. Der alte sorgt nach einem Patch manchmal für seltsame Fehler und „leere“ Symbole.</p>
 
 <h2>Schritt 6. Hat nicht geholfen? Finde den Übeltäter mit der 50/50-Methode</h2>
-<p>Stürzt das Spiel immer noch ab oder hängt es beim Laden, ist irgendein normaler Mod kaputt. Am schnellsten findest du ihn mit der <a href="../find-broken-mod-50-50/">50/50-Methode</a>: die Hälfte der Mods verstecken, testen, den Kreis enger ziehen. Selbst unter Tausenden Dateien ist der Übeltäter nach 10–12 Starts gefunden.</p>
+<p>Läuft ohne Mods alles (Schritt 3), aber mit den übrigen Mods ist das Problem da, liegt die Ursache bei ihnen: ein Mod, mehrere oder ein Konflikt zwischen zweien. Am schnellsten findest du sie mit der <a href="../find-broken-mod-50-50/">50/50-Methode</a>: die Hälfte der Mods verstecken, testen, den Kreis enger ziehen. Selbst unter Tausenden Dateien ist ein Übeltäter nach etwa 10–12 Starts gefunden. Teste danach alle übrigen Mods zusammen: Es können mehrere kaputt sein.</p>
 
 <h2>Häufige Fehler nach einem Patch</h2>
 <ul>

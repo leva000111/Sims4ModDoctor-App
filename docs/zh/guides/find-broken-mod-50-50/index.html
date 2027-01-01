@@ -72,7 +72,7 @@ article figcaption{font-size:14px;color:var(--ink2);margin-top:6px}
 .langs{font-size:15px;color:var(--ink2);margin:26px 0}
 footer{padding:40px 0 60px;color:var(--ink2);font-size:14px;text-align:center}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"如何用 50/50 排查法找出损坏的模组","description":"游戏闪退，却不知道是哪个模组的问题？50/50 排查法能在 10–12 次启动内，从成千上万个文件里找出损坏的模组。分步教程。","inLanguage":"zh-Hans","datePublished":"2026-11-25","dateModified":"2026-11-25","image":"https://sims4moddoctor.com/img/home.webp","mainEntityOfPage":"https://sims4moddoctor.com/zh/guides/find-broken-mod-50-50/","author":{"@type":"Organization","@id":"https://sims4moddoctor.com/#org","name":"Mod Doctor","url":"https://sims4moddoctor.com/"},"publisher":{"@type":"Organization","@id":"https://sims4moddoctor.com/#org","name":"Mod Doctor","url":"https://sims4moddoctor.com/","logo":{"@type":"ImageObject","url":"https://sims4moddoctor.com/img/favicon.png"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://sims4moddoctor.com/zh/"},{"@type":"ListItem","position":2,"name":"教程","item":"https://sims4moddoctor.com/zh/guides/"},{"@type":"ListItem","position":3,"name":"如何用 50/50 排查法找出损坏的模组"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"如何用 50/50 排查法找出损坏的模组","description":"游戏闪退，却不知道是哪个模组的问题？50/50 排查法能在 10–12 次启动内，从成千上万个文件里找出损坏的模组。分步教程。","inLanguage":"zh-Hans","datePublished":"2026-11-25","dateModified":"2027-01-01","image":"https://sims4moddoctor.com/img/home.webp","mainEntityOfPage":"https://sims4moddoctor.com/zh/guides/find-broken-mod-50-50/","author":{"@type":"Organization","@id":"https://sims4moddoctor.com/#org","name":"Mod Doctor","url":"https://sims4moddoctor.com/"},"publisher":{"@type":"Organization","@id":"https://sims4moddoctor.com/#org","name":"Mod Doctor","url":"https://sims4moddoctor.com/","logo":{"@type":"ImageObject","url":"https://sims4moddoctor.com/img/favicon.png"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://sims4moddoctor.com/zh/"},{"@type":"ListItem","position":2,"name":"教程","item":"https://sims4moddoctor.com/zh/guides/"},{"@type":"ListItem","position":3,"name":"如何用 50/50 排查法找出损坏的模组"}]}]}</script>
 <!-- Yandex.Metrika counter -->
 <script>
 (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();
@@ -98,7 +98,7 @@ else if(h.indexOf('t.me/')>=0)ym(114937918,'reachGoal','telegram');},true);
 <article>
 <h1>如何用 50/50 排查法找出损坏的模组</h1>
 <p class="lead">当游戏闪退、一直卡在加载或者表现奇怪，而且从文件名看不出是谁的问题时，有一个古老又可靠的办法：把你的模组分成两半，一直分到只剩一个。</p>
-<div class="meta">更新于: 2026年11月25日</div>
+<div class="meta">更新于: 2027年1月1日</div>
 <h2>什么时候需要这个方法</h2>
 <ul>
 <li>游戏在加载时或某个特定时刻闪退；</li>
@@ -108,9 +108,9 @@ else if(h.indexOf('t.me/')>=0)ym(114937918,'reachGoal','telegram');},true);
 </ul>
 
 <h2>为什么这么快</h2>
-<p>每一轮都能排除一半的嫌疑对象，所以启动次数增长得非常慢：</p>
+<p>每一轮都能把排查范围缩小到一半的文件，所以启动次数增长得非常慢：</p>
 <table>
-<tr><th>Mods 里的文件数</th><th>找出问题模组所需的游戏启动次数</th></tr>
+<tr><th>Mods 里的文件数</th><th>找出一个问题模组所需的游戏启动次数</th></tr>
 <tr><td>100</td><td>约 7 次</td></tr>
 <tr><td>1,000</td><td>约 10 次</td></tr>
 <tr><td>5,000</td><td>约 13 次</td></tr>
@@ -120,7 +120,8 @@ else if(h.indexOf('t.me/')>=0)ym(114937918,'reachGoal','telegram');},true);
 <ol>
 <li><b>备份</b> <code>Documents\Electronic Arts\The Sims 4</code> 里的 <code>Mods</code> 和 <code>Saves</code> 文件夹（中文版游戏中这个文件夹可能叫 <code>模拟人生4</code>）。</li>
 <li><b>记下问题的复现方法</b>：“加载史密斯家庭时闪退”“手机打不开”。每次都用同样的方式测试。</li>
-<li>在桌面上创建两个文件夹：<b>“先放一边”</b>和<b>“已检查”</b>。</li>
+<li><b>先在没有模组的情况下测试。</b>把整个 <code>Mods</code> 文件夹移到桌面，启动游戏，重复同样的测试，然后不保存直接退出。第 1 条里的备份不要动。<b>问题还在？</b>那就不能证明是模组造成的，也没必要开始 50/50 排查：先试试新存档，再<a href="../game-wont-start/">修复游戏</a>。<b>问题消失了？</b>把 <code>Mods</code> 文件夹放回原处，继续往下做。</li>
+<li>在桌面上创建两个文件夹：<b>“先放一边”</b>和<b>“稍后再查”</b>。</li>
 </ol>
 <div class="warn"><p>排查期间<b>不要保存游戏</b>。加载家庭，测试，然后不保存直接退出——否则你有一半模组会从存档里“消失”。</p></div>
 
@@ -128,12 +129,13 @@ else if(h.indexOf('t.me/')>=0)ym(114937918,'reachGoal','telegram');},true);
 <ol>
 <li>把 <code>Mods</code> 里的内容挪走<b>一半</b>，放进“先放一边”。模组要整体移动：一个模组的文件夹，或者同一位作者的 <code>.package</code> + <code>.ts4script</code> 配对——不要拆开。</li>
 <li>启动游戏并测试。</li>
-<li><b>问题还在？</b>那问题模组就在还留在 Mods 里的这些当中。放一边的那些是没问题的——把它们移到“已检查”。</li>
-<li><b>问题消失了？</b>那问题模组就在你放一边的这些当中。把 Mods 里剩下的移到“已检查”，再把放一边的模组放回 Mods。</li>
+<li><b>问题还在？</b>那至少有一个问题模组在还留在 Mods 里的这些当中。放一边的那些还没有测试过，不要当作没问题——把它们移到“稍后再查”。</li>
+<li><b>问题消失了？</b>那说明留在 Mods 里的这些单独不会引起问题，继续在你放一边的那些当中找。把 Mods 里剩下的移到“稍后再查”，再把放一边的模组放回 Mods。</li>
 <li>对剩下的嫌疑对象重复上述步骤：对半分，再测试。</li>
-<li>只剩下一个嫌疑对象时，你就找到问题模组了。把“已检查”里的所有东西移回 Mods。</li>
+<li>只剩下一个嫌疑对象时，只把它留在 Mods 里测试。<b>问题出现了？</b>你找到了一个问题模组。<b>没有出现？</b>很可能是冲突——见下文。</li>
+<li>拿出问题模组，把“稍后再查”里的所有东西移回 Mods，重复同样的测试。<b>问题消失了？</b>完成。<b>问题还在？</b>剩下的模组里还有别的原因：找到的那个不要放回去，重新排查一遍。</li>
 </ol>
-<div class="tip"><p>有时问题是由<b>两个模组一起</b>引起的——也就是冲突。这时不管你去掉哪一半，问题都会消失。遇到这种情况，保持前一半不动，只拆分后一半：只要问题还在，这一对里的第二个模组就还在游戏里。找到它之后，让它留在游戏里，再用同样的方法在另一半里找出它的搭档。</p></div>
+<div class="tip"><p>有时问题是由<b>两个模组一起</b>引起的——也就是冲突。这时不管你去掉哪一半，问题都会消失，而最后剩下的嫌疑对象单独也不会引起问题。遇到这种情况，把除了已找到的问题模组以外的所有模组放回 Mods，对半分，分别测试每一半。如果其中一半出现问题，就继续拆分那一半。等到两半单独都不出现问题时，保持前一半不动，只拆分后一半：只要问题还在，这一对里的第二个模组就还在游戏里。找到它之后，让它留在游戏里，再用同样的方法在另一半里找出它的搭档。然后拿出这两个中的一个，把其余所有模组放在一起再测试一次。</p></div>
 
 <h2>找到问题模组之后怎么办</h2>
 <ul>

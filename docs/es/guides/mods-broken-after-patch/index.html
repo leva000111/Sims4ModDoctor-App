@@ -72,7 +72,7 @@ article figcaption{font-size:14px;color:var(--ink2);margin-top:6px}
 .langs{font-size:15px;color:var(--ink2);margin:26px 0}
 footer{padding:40px 0 60px;color:var(--ink2);font-size:14px;text-align:center}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Un parche rompió tus mods: qué hacer","description":"¿Salió un parche y el juego se cierra o los mods no funcionan? Qué revisar, qué mods apartar primero y cómo recuperarlo todo sin perder nada.","inLanguage":"es","datePublished":"2026-11-25","dateModified":"2026-12-27","image":"https://sims4moddoctor.com/img/es/home.webp","mainEntityOfPage":"https://sims4moddoctor.com/es/guides/mods-broken-after-patch/","author":{"@type":"Organization","@id":"https://sims4moddoctor.com/#org","name":"Mod Doctor","url":"https://sims4moddoctor.com/"},"publisher":{"@type":"Organization","@id":"https://sims4moddoctor.com/#org","name":"Mod Doctor","url":"https://sims4moddoctor.com/","logo":{"@type":"ImageObject","url":"https://sims4moddoctor.com/img/favicon.png"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://sims4moddoctor.com/es/"},{"@type":"ListItem","position":2,"name":"Guías","item":"https://sims4moddoctor.com/es/guides/"},{"@type":"ListItem","position":3,"name":"Un parche rompió tus mods: qué hacer"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Un parche rompió tus mods: qué hacer","description":"¿Salió un parche y el juego se cierra o los mods no funcionan? Qué revisar, qué mods apartar primero y cómo recuperarlo todo sin perder nada.","inLanguage":"es","datePublished":"2026-11-25","dateModified":"2027-01-01","image":"https://sims4moddoctor.com/img/es/home.webp","mainEntityOfPage":"https://sims4moddoctor.com/es/guides/mods-broken-after-patch/","author":{"@type":"Organization","@id":"https://sims4moddoctor.com/#org","name":"Mod Doctor","url":"https://sims4moddoctor.com/"},"publisher":{"@type":"Organization","@id":"https://sims4moddoctor.com/#org","name":"Mod Doctor","url":"https://sims4moddoctor.com/","logo":{"@type":"ImageObject","url":"https://sims4moddoctor.com/img/favicon.png"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://sims4moddoctor.com/es/"},{"@type":"ListItem","position":2,"name":"Guías","item":"https://sims4moddoctor.com/es/guides/"},{"@type":"ListItem","position":3,"name":"Un parche rompió tus mods: qué hacer"}]}]}</script>
 <!-- Yandex.Metrika counter -->
 <script>
 (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();
@@ -98,7 +98,7 @@ else if(h.indexOf('t.me/')>=0)ym(114937918,'reachGoal','telegram');},true);
 <article>
 <h1>Un parche rompió tus mods: qué hacer</h1>
 <p class="lead">Después de una actualización del juego, casi siempre algunos mods dejan de funcionar. Es normal y tiene arreglo. Este es el orden de pasos que vuelve a poner el juego en marcha sin romper nada para siempre.</p>
-<div class="meta">Actualizado el: 27 de diciembre de 2026</div>
+<div class="meta">Actualizado el: 1 de enero de 2027</div>
 <div class="tip"><p>¿Buscas la lista? <a href="../broken-mods/">Mods rotos por el último parche</a></p></div>
 
 <h2>Por qué se rompen los mods tras un parche</h2>
@@ -122,13 +122,18 @@ else if(h.indexOf('t.me/')>=0)ym(114937918,'reachGoal','telegram');},true);
 <p>Copia las carpetas <code>Mods</code> y <code>Saves</code> de <code>Documentos\Electronic Arts\Los Sims 4</code> (si el juego está en inglés, la carpeta se llama <code>The Sims 4</code>) a un lugar seguro. Son un par de minutos, y así cualquier experimento se puede deshacer.</p>
 <div class="warn"><p>Mientras tus mods no estén arreglados, <b>no guardes hogares importantes</b>. Un mod roto puede dejar un error en tu partida guardada que sigue ahí incluso después de quitar el mod.</p></div>
 
-<h2>Paso 3. Aparta los mods de script y prueba</h2>
+<h2>Paso 3. Prueba sin mods y luego sin mods de script</h2>
+<p>Primero averigua si el problema viene de los mods. Mueve toda la carpeta <code>Mods</code> al escritorio, abre el juego, repite lo que fallaba y sal sin guardar. La copia del paso 2 no se toca.</p>
+<ul>
+<li><b>¿El problema sigue?</b> Entonces no está demostrado que la culpa sea de los mods y es pronto para la búsqueda 50/50. Prueba con una partida nueva y después <a href="../game-wont-start/">repara el juego</a>.</li>
+<li><b>¿El problema desapareció?</b> Devuelve la carpeta <code>Mods</code> a su sitio y revisa los mods de script:</li>
+</ul>
 <ol>
 <li>Crea una carpeta en el escritorio, por ejemplo «Apartado tras el parche».</li>
 <li>Mueve allí todos los mods de script: los archivos <code>.ts4script</code> y las carpetas de mods donde están (junto con sus archivos <code>.package</code>, porque un mod suele tener los dos).</li>
-<li>Abre el juego.</li>
+<li>Abre el juego, repite la misma prueba y sal sin guardar.</li>
 </ol>
-<p>Si ahora el juego funciona, el culpable es uno de los mods de script que apartaste. Si no, el problema está en un archivo <code>.package</code> normal: pasa directamente a la búsqueda 50/50.</p>
+<p>Si el problema desapareció, al menos un culpable está entre los mods de script que apartaste. Si no, hay una causa entre los mods que siguen en Mods: pasa directamente a la búsqueda 50/50.</p>
 
 <h2>Paso 4. Actualiza los mods que apartaste</h2>
 <p>Los autores de mods populares suelen sacar actualizaciones pocos días después de un parche. Con cada mod apartado:</p>
@@ -143,7 +148,7 @@ else if(h.indexOf('t.me/')>=0)ym(114937918,'reachGoal','telegram');},true);
 <p>Borra <code>localthumbcache.package</code> en <code>Documentos\Electronic Arts\Los Sims 4</code>. Es una caché de miniaturas: el juego la vuelve a crear, y la antigua a veces provoca errores raros e iconos en blanco después de un parche.</p>
 
 <h2>Paso 6. ¿Sigue sin funcionar? Encuentra al culpable con el método 50/50</h2>
-<p>Si el juego todavía se cierra o se queda colgado en la pantalla de carga, hay un mod normal roto. La forma más rápida de encontrarlo es el <a href="../find-broken-mod-50-50/">método 50/50</a>: escondes la mitad de tus mods, pruebas y vas acotando. Incluso entre miles de archivos, encontrarás al culpable en 10–12 arranques.</p>
+<p>Si sin mods todo funciona (paso 3), pero con los mods restantes el problema sigue, la causa está entre ellos: un mod, varios o un conflicto entre dos. La forma más rápida de encontrarla es el <a href="../find-broken-mod-50-50/">método 50/50</a>: escondes la mitad de tus mods, pruebas y vas acotando. Incluso entre miles de archivos, encontrarás a un culpable en unos 10–12 arranques. Después prueba todos los demás mods juntos: puede haber más de uno roto.</p>
 
 <h2>Errores frecuentes tras un parche</h2>
 <ul>

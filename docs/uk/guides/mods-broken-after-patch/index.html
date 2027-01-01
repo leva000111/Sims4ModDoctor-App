@@ -72,7 +72,7 @@ article figcaption{font-size:14px;color:var(--ink2);margin-top:6px}
 .langs{font-size:15px;color:var(--ink2);margin:26px 0}
 footer{padding:40px 0 60px;color:var(--ink2);font-size:14px;text-align:center}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Вийшов патч, і моди зламалися: що робити","description":"Вийшов патч, і гра вилітає або моди не працюють? Покрокова інструкція: що перевірити, які моди прибрати першими і як усе повернути без втрат.","inLanguage":"uk","datePublished":"2026-11-25","dateModified":"2026-12-27","image":"https://sims4moddoctor.com/img/uk/home.webp","mainEntityOfPage":"https://sims4moddoctor.com/uk/guides/mods-broken-after-patch/","author":{"@type":"Organization","@id":"https://sims4moddoctor.com/#org","name":"Mod Doctor","url":"https://sims4moddoctor.com/"},"publisher":{"@type":"Organization","@id":"https://sims4moddoctor.com/#org","name":"Mod Doctor","url":"https://sims4moddoctor.com/","logo":{"@type":"ImageObject","url":"https://sims4moddoctor.com/img/favicon.png"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Головна","item":"https://sims4moddoctor.com/uk/"},{"@type":"ListItem","position":2,"name":"Інструкції","item":"https://sims4moddoctor.com/uk/guides/"},{"@type":"ListItem","position":3,"name":"Вийшов патч, і моди зламалися: що робити"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Вийшов патч, і моди зламалися: що робити","description":"Вийшов патч, і гра вилітає або моди не працюють? Покрокова інструкція: що перевірити, які моди прибрати першими і як усе повернути без втрат.","inLanguage":"uk","datePublished":"2026-11-25","dateModified":"2027-01-01","image":"https://sims4moddoctor.com/img/uk/home.webp","mainEntityOfPage":"https://sims4moddoctor.com/uk/guides/mods-broken-after-patch/","author":{"@type":"Organization","@id":"https://sims4moddoctor.com/#org","name":"Mod Doctor","url":"https://sims4moddoctor.com/"},"publisher":{"@type":"Organization","@id":"https://sims4moddoctor.com/#org","name":"Mod Doctor","url":"https://sims4moddoctor.com/","logo":{"@type":"ImageObject","url":"https://sims4moddoctor.com/img/favicon.png"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Головна","item":"https://sims4moddoctor.com/uk/"},{"@type":"ListItem","position":2,"name":"Інструкції","item":"https://sims4moddoctor.com/uk/guides/"},{"@type":"ListItem","position":3,"name":"Вийшов патч, і моди зламалися: що робити"}]}]}</script>
 <!-- Yandex.Metrika counter -->
 <script>
 (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();
@@ -98,7 +98,7 @@ else if(h.indexOf('t.me/')>=0)ym(114937918,'reachGoal','telegram');},true);
 <article>
 <h1>Вийшов патч, і моди зламалися: що робити</h1>
 <p class="lead">Після оновлення гри частина модів майже завжди перестає працювати. Це нормально, і це лагодиться. Ось порядок дій, який повертає гру до ладу й нічого не ламає назавжди.</p>
-<div class="meta">Оновлено: 27 грудня 2026</div>
+<div class="meta">Оновлено: 1 січня 2027</div>
 <div class="tip"><p>Потрібен список? <a href="../broken-mods/">Які моди зламав останній патч</a></p></div>
 
 <h2>Чому моди ламаються після патча</h2>
@@ -122,13 +122,18 @@ else if(h.indexOf('t.me/')>=0)ym(114937918,'reachGoal','telegram');},true);
 <p>Скопіюй кудись папки <code>Mods</code> і <code>Saves</code> з <code>Документи\Electronic Arts\The Sims 4</code>. Це кілька хвилин, зате будь-який експеримент можна буде скасувати.</p>
 <div class="warn"><p>Поки моди не полагоджено, <b>не зберігай важливі родини</b>. Зламаний мод може записати в збереження помилку, яка лишиться й після того, як мод приберуть.</p></div>
 
-<h2>Крок 3. Прибери моди-скрипти й перевір гру</h2>
+<h2>Крок 3. Перевір гру без модів, потім без модів-скриптів</h2>
+<p>Спершу з’ясуй, чи взагалі річ у модах. Перенеси всю папку <code>Mods</code> на робочий стіл, запусти гру, повтори те, що ламалося, і вийди без збереження. Копію з кроку 2 не чіпай.</p>
+<ul>
+<li><b>Проблема лишилася?</b> Отже, провину модів не доведено, і шукати методом 50/50 зарано. Спробуй нове збереження, потім <a href="../game-wont-start/">віднови гру</a>.</li>
+<li><b>Проблема зникла?</b> Поверни папку <code>Mods</code> на місце й перевір моди-скрипти:</li>
+</ul>
 <ol>
 <li>Створи на робочому столі папку, наприклад «Відкладено після патча».</li>
 <li>Перенеси туди всі моди-скрипти: файли <code>.ts4script</code> і папки модів, у яких вони лежать (разом з їхніми <code>.package</code> — в одного мода зазвичай обидва файли).</li>
-<li>Запусти гру.</li>
+<li>Запусти гру, повтори ту саму перевірку й вийди без збереження.</li>
 </ol>
-<p>Якщо гра запрацювала — винуватець серед відкладених модів-скриптів. Якщо ні — проблема у звичайних файлах <code>.package</code>, переходь до пошуку 50/50.</p>
+<p>Якщо проблема зникла, принаймні один винуватець серед відкладених модів-скриптів. Якщо ні, причина є серед модів, що лишилися в Mods, — переходь до пошуку 50/50.</p>
 
 <h2>Крок 4. Онови відкладені моди</h2>
 <p>Автори популярних модів зазвичай випускають оновлення за кілька днів після патча. Для кожного відкладеного мода:</p>
@@ -143,7 +148,7 @@ else if(h.indexOf('t.me/')>=0)ym(114937918,'reachGoal','telegram');},true);
 <p>Видали файл <code>localthumbcache.package</code> у папці <code>Документи\Electronic Arts\The Sims 4</code>. Це кеш картинок: гра створить його заново, а старий після патча іноді дає дивні помилки й «порожні» іконки.</p>
 
 <h2>Крок 6. Не допомогло? Шукай винуватця методом 50/50</h2>
-<p>Якщо гра досі вилітає або зависає на завантаженні, значить, зламався якийсь звичайний мод. Найшвидше його знаходить <a href="../find-broken-mod-50-50/">метод 50/50</a>: ховаєш половину модів, перевіряєш, звужуєш коло. Навіть серед тисяч файлів винуватець знаходиться за 10–12 запусків.</p>
+<p>Якщо без модів усе працює (крок 3), а з рештою модів проблема є, причина серед них: один мод, кілька або конфлікт двох. Найшвидше її знаходить <a href="../find-broken-mod-50-50/">метод 50/50</a>: ховаєш половину модів, перевіряєш, звужуєш коло. Навіть серед тисяч файлів один винуватець знаходиться приблизно за 10–12 запусків. Коли знайдеш його, перевір усі інші моди разом: зламаних може бути кілька.</p>
 
 <h2>Часті помилки після патча</h2>
 <ul>

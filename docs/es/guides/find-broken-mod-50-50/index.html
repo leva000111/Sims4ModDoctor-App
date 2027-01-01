@@ -72,7 +72,7 @@ article figcaption{font-size:14px;color:var(--ink2);margin-top:6px}
 .langs{font-size:15px;color:var(--ink2);margin:26px 0}
 footer{padding:40px 0 60px;color:var(--ink2);font-size:14px;text-align:center}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Cómo encontrar un mod roto con el método 50/50","description":"¿El juego se cierra y no sabes qué mod tiene la culpa? El método 50/50 encuentra el mod roto entre miles de archivos en 10–12 arranques. Paso a paso.","inLanguage":"es","datePublished":"2026-11-25","dateModified":"2026-11-25","image":"https://sims4moddoctor.com/img/es/home.webp","mainEntityOfPage":"https://sims4moddoctor.com/es/guides/find-broken-mod-50-50/","author":{"@type":"Organization","@id":"https://sims4moddoctor.com/#org","name":"Mod Doctor","url":"https://sims4moddoctor.com/"},"publisher":{"@type":"Organization","@id":"https://sims4moddoctor.com/#org","name":"Mod Doctor","url":"https://sims4moddoctor.com/","logo":{"@type":"ImageObject","url":"https://sims4moddoctor.com/img/favicon.png"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://sims4moddoctor.com/es/"},{"@type":"ListItem","position":2,"name":"Guías","item":"https://sims4moddoctor.com/es/guides/"},{"@type":"ListItem","position":3,"name":"Cómo encontrar un mod roto con el método 50/50"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Cómo encontrar un mod roto con el método 50/50","description":"¿El juego se cierra y no sabes qué mod tiene la culpa? El método 50/50 encuentra el mod roto entre miles de archivos en 10–12 arranques. Paso a paso.","inLanguage":"es","datePublished":"2026-11-25","dateModified":"2027-01-01","image":"https://sims4moddoctor.com/img/es/home.webp","mainEntityOfPage":"https://sims4moddoctor.com/es/guides/find-broken-mod-50-50/","author":{"@type":"Organization","@id":"https://sims4moddoctor.com/#org","name":"Mod Doctor","url":"https://sims4moddoctor.com/"},"publisher":{"@type":"Organization","@id":"https://sims4moddoctor.com/#org","name":"Mod Doctor","url":"https://sims4moddoctor.com/","logo":{"@type":"ImageObject","url":"https://sims4moddoctor.com/img/favicon.png"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://sims4moddoctor.com/es/"},{"@type":"ListItem","position":2,"name":"Guías","item":"https://sims4moddoctor.com/es/guides/"},{"@type":"ListItem","position":3,"name":"Cómo encontrar un mod roto con el método 50/50"}]}]}</script>
 <!-- Yandex.Metrika counter -->
 <script>
 (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();
@@ -98,7 +98,7 @@ else if(h.indexOf('t.me/')>=0)ym(114937918,'reachGoal','telegram');},true);
 <article>
 <h1>Cómo encontrar un mod roto con el método 50/50</h1>
 <p class="lead">Cuando el juego se cierra, carga sin parar o hace cosas raras y los nombres de los archivos no delatan al culpable, hay un truco viejo y fiable: dividir tus mods por la mitad hasta que solo quede uno.</p>
-<div class="meta">Actualizado el: 25 de noviembre de 2026</div>
+<div class="meta">Actualizado el: 1 de enero de 2027</div>
 <h2>Cuándo necesitas este método</h2>
 <ul>
 <li>el juego se cierra al cargar o en un momento concreto;</li>
@@ -108,9 +108,9 @@ else if(h.indexOf('t.me/')>=0)ym(114937918,'reachGoal','telegram');},true);
 </ul>
 
 <h2>Por qué es rápido</h2>
-<p>Cada ronda descarta a la mitad de los sospechosos, así que el número de arranques crece muy despacio:</p>
+<p>Cada ronda reduce la búsqueda a la mitad de los archivos, así que el número de arranques crece muy despacio:</p>
 <table>
-<tr><th>Archivos en Mods</th><th>Arranques del juego hasta el culpable</th></tr>
+<tr><th>Archivos en Mods</th><th>Arranques del juego hasta un culpable</th></tr>
 <tr><td>100</td><td>unos 7</td></tr>
 <tr><td>1000</td><td>unos 10</td></tr>
 <tr><td>5000</td><td>unos 13</td></tr>
@@ -120,7 +120,8 @@ else if(h.indexOf('t.me/')>=0)ym(114937918,'reachGoal','telegram');},true);
 <ol>
 <li><b>Haz una copia</b> de las carpetas <code>Mods</code> y <code>Saves</code> de <code>Documentos\Electronic Arts\Los Sims 4</code> (si el juego está en inglés, la carpeta se llama <code>The Sims 4</code>).</li>
 <li><b>Apunta cómo reproducir el problema</b>: «se cierra al cargar el hogar de los García», «el móvil no se abre». Prueba siempre de la misma manera.</li>
-<li>Crea dos carpetas en el escritorio: <b>«Apartado»</b> y <b>«Revisado»</b>.</li>
+<li><b>Prueba primero sin mods.</b> Mueve toda la carpeta <code>Mods</code> al escritorio, abre el juego, repite la misma prueba y sal sin guardar. La copia del punto 1 no se toca. <b>¿El problema sigue?</b> Entonces no está demostrado que la culpa sea de los mods y no tiene sentido empezar la búsqueda 50/50: prueba con una partida nueva y después <a href="../game-wont-start/">repara el juego</a>. <b>¿El problema desapareció?</b> Devuelve la carpeta <code>Mods</code> a su sitio y continúa.</li>
+<li>Crea dos carpetas en el escritorio: <b>«Apartado»</b> y <b>«Para después»</b>.</li>
 </ol>
 <div class="warn"><p>Mientras buscas, <b>no guardes la partida</b>. Carga el hogar, prueba y sal sin guardar: si no, la mitad de tus mods «desaparecerá» de la partida guardada.</p></div>
 
@@ -128,12 +129,13 @@ else if(h.indexOf('t.me/')>=0)ym(114937918,'reachGoal','telegram');},true);
 <ol>
 <li>Mueve <b>la mitad</b> de lo que hay en <code>Mods</code> a «Apartado». Mueve los mods enteros: la carpeta de un mod o la pareja <code>.package</code> + <code>.ts4script</code> de un mismo autor; no los separes.</li>
 <li>Abre el juego y prueba.</li>
-<li><b>¿El problema sigue?</b> El culpable está entre los mods que siguen en Mods. Los que apartaste están limpios: muévelos a «Revisado».</li>
-<li><b>¿El problema desapareció?</b> El culpable está entre los que apartaste. Mueve lo que hay en Mods a «Revisado» y devuelve los mods apartados a Mods.</li>
+<li><b>¿El problema sigue?</b> Al menos un culpable está entre los mods que siguen en Mods. Los que apartaste aún no están probados, así que no los des por limpios: muévelos a «Para después».</li>
+<li><b>¿El problema desapareció?</b> Los que quedaron en Mods no lo causan por sí solos, así que sigue buscando entre los que apartaste. Mueve lo que hay en Mods a «Para después» y devuelve los mods apartados a Mods.</li>
 <li>Repite con los sospechosos que quedan: divide por la mitad y vuelve a probar.</li>
-<li>Cuando quede un solo sospechoso, ya tienes al culpable. Devuelve todo lo de «Revisado» a Mods.</li>
+<li>Cuando quede un solo sospechoso, prueba el juego solo con ese mod en Mods. <b>¿Aparece el problema?</b> Ya tienes a un culpable. <b>¿No aparece?</b> Probablemente es un conflicto: mira más abajo.</li>
+<li>Quita al culpable, devuelve todo lo de «Para después» a Mods y repite la misma prueba. <b>¿El problema desapareció?</b> Listo. <b>¿Sigue ahí?</b> Hay otra causa entre los mods restantes: deja fuera el que encontraste y busca de nuevo.</li>
 </ol>
-<div class="tip"><p>A veces el problema lo causan <b>dos mods juntos</b>: un conflicto. Entonces desaparece quites la mitad que quites. En ese caso deja la primera mitad entera y divide solo la segunda: mientras el problema siga, el segundo mod de la pareja sigue en el juego. Cuando lo encuentres, déjalo puesto y busca a su pareja en la otra mitad de la misma manera.</p></div>
+<div class="tip"><p>A veces el problema lo causan <b>dos mods juntos</b>: un conflicto. Entonces desaparece quites la mitad que quites, y el último sospechoso no causa nada por sí solo. En ese caso devuelve a Mods todo menos los culpables que ya encontraste, divide los mods por la mitad y prueba cada mitad por separado. Si una de ellas da el problema, sigue dividiendo esa. Cuando ninguna lo dé por separado, deja la primera mitad entera y divide solo la segunda: mientras el problema siga, el segundo mod de la pareja sigue en el juego. Cuando lo encuentres, déjalo puesto y busca a su pareja en la otra mitad de la misma manera. Después quita uno de los dos y prueba todos los demás mods juntos.</p></div>
 
 <h2>Qué hacer con el mod que encontraste</h2>
 <ul>

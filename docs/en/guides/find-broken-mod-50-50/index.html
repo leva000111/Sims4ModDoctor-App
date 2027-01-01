@@ -72,7 +72,7 @@ article figcaption{font-size:14px;color:var(--ink2);margin-top:6px}
 .langs{font-size:15px;color:var(--ink2);margin:26px 0}
 footer{padding:40px 0 60px;color:var(--ink2);font-size:14px;text-align:center}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"How to find a broken mod with the 50/50 method","description":"Game crashing and no idea which mod is to blame? The 50/50 method finds a broken mod among thousands of files in 10–12 launches. Step by step.","inLanguage":"en","datePublished":"2026-11-25","dateModified":"2026-11-25","image":"https://sims4moddoctor.com/img/en/home.webp","mainEntityOfPage":"https://sims4moddoctor.com/en/guides/find-broken-mod-50-50/","author":{"@type":"Organization","@id":"https://sims4moddoctor.com/#org","name":"Mod Doctor","url":"https://sims4moddoctor.com/"},"publisher":{"@type":"Organization","@id":"https://sims4moddoctor.com/#org","name":"Mod Doctor","url":"https://sims4moddoctor.com/","logo":{"@type":"ImageObject","url":"https://sims4moddoctor.com/img/favicon.png"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://sims4moddoctor.com/en/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://sims4moddoctor.com/en/guides/"},{"@type":"ListItem","position":3,"name":"How to find a broken mod with the 50/50 method"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"How to find a broken mod with the 50/50 method","description":"Game crashing and no idea which mod is to blame? The 50/50 method finds a broken mod among thousands of files in 10–12 launches. Step by step.","inLanguage":"en","datePublished":"2026-11-25","dateModified":"2027-01-01","image":"https://sims4moddoctor.com/img/en/home.webp","mainEntityOfPage":"https://sims4moddoctor.com/en/guides/find-broken-mod-50-50/","author":{"@type":"Organization","@id":"https://sims4moddoctor.com/#org","name":"Mod Doctor","url":"https://sims4moddoctor.com/"},"publisher":{"@type":"Organization","@id":"https://sims4moddoctor.com/#org","name":"Mod Doctor","url":"https://sims4moddoctor.com/","logo":{"@type":"ImageObject","url":"https://sims4moddoctor.com/img/favicon.png"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://sims4moddoctor.com/en/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://sims4moddoctor.com/en/guides/"},{"@type":"ListItem","position":3,"name":"How to find a broken mod with the 50/50 method"}]}]}</script>
 <!-- Yandex.Metrika counter -->
 <script>
 (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();
@@ -98,7 +98,7 @@ else if(h.indexOf('t.me/')>=0)ym(114937918,'reachGoal','telegram');},true);
 <article>
 <h1>How to find a broken mod with the 50/50 method</h1>
 <p class="lead">When the game crashes, loads forever or acts strange and file names don't give the culprit away, there's an old, reliable trick: split your mods in half until only one is left.</p>
-<div class="meta">Updated: November 25, 2026</div>
+<div class="meta">Updated: January 1, 2027</div>
 <h2>When you need this method</h2>
 <ul>
 <li>the game crashes while loading or at a specific moment;</li>
@@ -108,9 +108,9 @@ else if(h.indexOf('t.me/')>=0)ym(114937918,'reachGoal','telegram');},true);
 </ul>
 
 <h2>Why it's fast</h2>
-<p>Each round rules out half the suspects, so the number of launches grows very slowly:</p>
+<p>Each round narrows the search to half the files, so the number of launches grows very slowly:</p>
 <table>
-<tr><th>Files in Mods</th><th>Game launches to find the culprit</th></tr>
+<tr><th>Files in Mods</th><th>Game launches to find one culprit</th></tr>
 <tr><td>100</td><td>about 7</td></tr>
 <tr><td>1,000</td><td>about 10</td></tr>
 <tr><td>5,000</td><td>about 13</td></tr>
@@ -120,7 +120,8 @@ else if(h.indexOf('t.me/')>=0)ym(114937918,'reachGoal','telegram');},true);
 <ol>
 <li><b>Back up</b> the <code>Mods</code> and <code>Saves</code> folders from <code>Documents\Electronic Arts\The Sims 4</code>.</li>
 <li><b>Write down how to reproduce the problem</b>: "crashes when loading the Smith household", "the phone won't open". Test the same way every time.</li>
-<li>Create two folders on your desktop: <b>"Set aside"</b> and <b>"Checked"</b>.</li>
+<li><b>Test without mods first.</b> Move the whole <code>Mods</code> folder to your desktop, launch the game, repeat the same test and quit without saving. Your backup from step 1 stays untouched. <b>Problem still there?</b> Then mods aren't proven to be the cause, and there's no point starting a 50/50 search: try a new save, then <a href="../game-wont-start/">repair the game</a>. <b>Problem gone?</b> Put the <code>Mods</code> folder back and carry on.</li>
+<li>Create two folders on your desktop: <b>"Set aside"</b> and <b>"For later"</b>.</li>
 </ol>
 <div class="warn"><p>While searching, <b>don't save the game</b>. Load the household, test, and quit without saving — otherwise half your mods will "go missing" from the save.</p></div>
 
@@ -128,12 +129,13 @@ else if(h.indexOf('t.me/')>=0)ym(114937918,'reachGoal','telegram');},true);
 <ol>
 <li>Move <b>half</b> of what's in <code>Mods</code> to "Set aside". Move mods as a whole: a mod's folder, or a creator's <code>.package</code> + <code>.ts4script</code> pair — don't split them up.</li>
 <li>Launch the game and test.</li>
-<li><b>Problem still there?</b> The culprit is among the mods still in Mods. The ones you set aside are clean — move them to "Checked".</li>
-<li><b>Problem gone?</b> The culprit is among the ones you set aside. Move what's in Mods to "Checked" and put the set-aside mods back into Mods.</li>
+<li><b>Problem still there?</b> At least one culprit is among the mods still in Mods. The ones you set aside haven't been tested yet, so don't count them as clean — move them to "For later".</li>
+<li><b>Problem gone?</b> The mods left in Mods don't cause it on their own, so keep looking among the ones you set aside. Move what's in Mods to "For later" and put the set-aside mods back into Mods.</li>
 <li>Repeat with the remaining suspects: split in half, test again.</li>
-<li>When one suspect is left, you've found the culprit. Move everything from "Checked" back into Mods.</li>
+<li>When one suspect is left, test with only that mod in Mods. <b>Problem there?</b> You've found a culprit. <b>No problem?</b> It's probably a conflict — see below.</li>
+<li>Take the culprit out, move everything from "For later" back into Mods and repeat the same test. <b>Problem gone?</b> You're done. <b>Still there?</b> There's another cause among the remaining mods: leave the one you found out and search again.</li>
 </ol>
-<div class="tip"><p>Sometimes the problem is caused by <b>two mods together</b> — a conflict. Then it disappears whichever half you remove. In that case keep the first half in place and split only the second: while the problem persists, the second mod of the pair is still in the game. Once you find it, keep it in and find its partner in the other half the same way.</p></div>
+<div class="tip"><p>Sometimes the problem is caused by <b>two mods together</b> — a conflict. Then it disappears whichever half you remove, and the last suspect causes nothing on its own. In that case put everything back into Mods except culprits you've already found, split the mods in half and test each half separately. If one half shows the problem, keep splitting that one. Once neither half does, keep the first half in place and split only the second: while the problem persists, the second mod of the pair is still in the game. Once you find it, keep it in and find its partner in the other half the same way. Then take one of the two out and test all the remaining mods together.</p></div>
 
 <h2>What to do with the mod you found</h2>
 <ul>

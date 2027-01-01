@@ -72,7 +72,7 @@ article figcaption{font-size:14px;color:var(--ink2);margin-top:6px}
 .langs{font-size:15px;color:var(--ink2);margin:26px 0}
 footer{padding:40px 0 60px;color:var(--ink2);font-size:14px;text-align:center}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Saiu um patch e os mods quebraram: o que fazer","description":"Saiu um patch e o jogo trava ou os mods pararam de funcionar? Veja o passo a passo: o que conferir, quais mods tirar primeiro e como recuperar tudo sem perdas.","inLanguage":"pt-BR","datePublished":"2026-11-25","dateModified":"2026-12-27","image":"https://sims4moddoctor.com/img/pt/home.webp","mainEntityOfPage":"https://sims4moddoctor.com/pt/guides/mods-broken-after-patch/","author":{"@type":"Organization","@id":"https://sims4moddoctor.com/#org","name":"Mod Doctor","url":"https://sims4moddoctor.com/"},"publisher":{"@type":"Organization","@id":"https://sims4moddoctor.com/#org","name":"Mod Doctor","url":"https://sims4moddoctor.com/","logo":{"@type":"ImageObject","url":"https://sims4moddoctor.com/img/favicon.png"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://sims4moddoctor.com/pt/"},{"@type":"ListItem","position":2,"name":"Guias","item":"https://sims4moddoctor.com/pt/guides/"},{"@type":"ListItem","position":3,"name":"Saiu um patch e os mods quebraram: o que fazer"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Saiu um patch e os mods quebraram: o que fazer","description":"Saiu um patch e o jogo trava ou os mods pararam de funcionar? Veja o passo a passo: o que conferir, quais mods tirar primeiro e como recuperar tudo sem perdas.","inLanguage":"pt-BR","datePublished":"2026-11-25","dateModified":"2027-01-01","image":"https://sims4moddoctor.com/img/pt/home.webp","mainEntityOfPage":"https://sims4moddoctor.com/pt/guides/mods-broken-after-patch/","author":{"@type":"Organization","@id":"https://sims4moddoctor.com/#org","name":"Mod Doctor","url":"https://sims4moddoctor.com/"},"publisher":{"@type":"Organization","@id":"https://sims4moddoctor.com/#org","name":"Mod Doctor","url":"https://sims4moddoctor.com/","logo":{"@type":"ImageObject","url":"https://sims4moddoctor.com/img/favicon.png"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://sims4moddoctor.com/pt/"},{"@type":"ListItem","position":2,"name":"Guias","item":"https://sims4moddoctor.com/pt/guides/"},{"@type":"ListItem","position":3,"name":"Saiu um patch e os mods quebraram: o que fazer"}]}]}</script>
 <!-- Yandex.Metrika counter -->
 <script>
 (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();
@@ -98,7 +98,7 @@ else if(h.indexOf('t.me/')>=0)ym(114937918,'reachGoal','telegram');},true);
 <article>
 <h1>Saiu um patch e os mods quebraram: o que fazer</h1>
 <p class="lead">Depois de uma atualização do jogo, alguns mods quase sempre param de funcionar. Isso é normal e tem conserto. Aqui está a ordem dos passos que faz o jogo voltar a funcionar sem estragar nada para sempre.</p>
-<div class="meta">Atualizado em: 27 de dezembro de 2026</div>
+<div class="meta">Atualizado em: 1 de janeiro de 2027</div>
 <div class="tip"><p>Procura a lista? <a href="../broken-mods/">Mods quebrados pelo último patch</a></p></div>
 
 <h2>Por que os mods quebram depois de um patch</h2>
@@ -122,13 +122,18 @@ else if(h.indexOf('t.me/')>=0)ym(114937918,'reachGoal','telegram');},true);
 <p>Copie as pastas <code>Mods</code> e <code>Saves</code> de <code>Documentos\Electronic Arts\The Sims 4</code> para um lugar seguro. Leva uns dois minutos, e qualquer experimento pode ser desfeito.</p>
 <div class="warn"><p>Enquanto os mods não estiverem consertados, <b>não salve famílias importantes</b>. Um mod quebrado pode gravar um erro no save que continua lá mesmo depois que o mod sai.</p></div>
 
-<h2>Passo 3. Tire os mods de script e teste</h2>
+<h2>Passo 3. Teste sem mods e depois sem os mods de script</h2>
+<p>Primeiro descubra se o problema vem mesmo dos mods. Mova a pasta <code>Mods</code> inteira para a área de trabalho, abra o jogo, repita o que dava errado e saia sem salvar. Não mexa na cópia do passo 2.</p>
+<ul>
+<li><b>O problema continua?</b> Então não está provado que a culpa é dos mods, e é cedo para a busca 50/50. Teste com um save novo e depois <a href="../game-wont-start/">repare o jogo</a>.</li>
+<li><b>O problema sumiu?</b> Coloque a pasta <code>Mods</code> de volta e confira os mods de script:</li>
+</ul>
 <ol>
 <li>Crie uma pasta na área de trabalho, por exemplo "Separados após o patch".</li>
 <li>Mova para lá todos os mods de script: os arquivos <code>.ts4script</code> e as pastas dos mods onde eles estão (junto com os <code>.package</code> deles — um mod normalmente tem os dois).</li>
-<li>Abra o jogo.</li>
+<li>Abra o jogo, repita o mesmo teste e saia sem salvar.</li>
 </ol>
-<p>Se o jogo funcionar agora, o culpado é um dos mods de script que você separou. Se não, o problema está em um arquivo <code>.package</code> comum — pule para a busca 50/50.</p>
+<p>Se o problema sumiu, pelo menos um culpado está entre os mods de script que você separou. Se não, há uma causa entre os mods que ficaram em Mods — pule para a busca 50/50.</p>
 
 <h2>Passo 4. Atualize os mods separados</h2>
 <p>Os criadores de mods populares costumam lançar atualizações poucos dias depois de um patch. Para cada mod separado:</p>
@@ -143,7 +148,7 @@ else if(h.indexOf('t.me/')>=0)ym(114937918,'reachGoal','telegram');},true);
 <p>Apague o arquivo <code>localthumbcache.package</code> em <code>Documentos\Electronic Arts\The Sims 4</code>. É um cache de miniaturas: o jogo cria outro sozinho, e o antigo às vezes causa erros estranhos e ícones em branco depois de um patch.</p>
 
 <h2>Passo 6. Não resolveu? Ache o culpado com o método 50/50</h2>
-<p>Se o jogo ainda trava ou fica preso no carregamento, algum mod comum está quebrado. O jeito mais rápido de achá-lo é o <a href="../find-broken-mod-50-50/">método 50/50</a>: você esconde metade dos mods, testa e vai fechando o cerco. Mesmo entre milhares de arquivos, o culpado aparece em 10–12 testes.</p>
+<p>Se sem mods tudo funciona (passo 3), mas com os mods restantes o problema continua, a causa está entre eles: um mod, vários ou um conflito entre dois. O jeito mais rápido de achá-la é o <a href="../find-broken-mod-50-50/">método 50/50</a>: você esconde metade dos mods, testa e vai fechando o cerco. Mesmo entre milhares de arquivos, um culpado aparece em uns 10–12 testes. Depois teste todos os outros mods juntos: pode haver mais de um quebrado.</p>
 
 <h2>Erros comuns depois de um patch</h2>
 <ul>
