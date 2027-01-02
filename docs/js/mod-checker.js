@@ -14,14 +14,15 @@ function base(p) { return p.split("/").pop(); }
 function depth(p) { return p.split("/").length - 1; }
 function ext(p) { var m = /\.(package|ts4script)$/i.exec(p); return m ? m[1].toLowerCase() : ""; }
 
-/* Какая папка выбрана. files: [{path, file}], path — внутри выбранной папки, без её имени.
+/* Какая папка выбрана. files: [{path, file}], path — внутри выбранной папки, без её имени. Недоступный файл —
+   file: null, папка — путь со «/» на конце (bad, если не открылась): так соседние с Mods папки отсекаются одинаково.
    Глубину можно судить, только если точно знаем, где корень Mods. */
 function locate(files, name) {
   var has = function (rx) { return files.some(function (f) { return rx.test(f.path); }); };
   if (/^mods$/i.test(name) || has(/^resource\.cfg$/i)) return { files: files, known: true };
   var rx = [/^mods\//i, /^[^/]*sims 4\/mods\//i].find(has);
   if (rx) return { known: true, files: files.filter(function (f) { return rx.test(f.path); })
-    .map(function (f) { return { path: f.path.replace(rx, ""), file: f.file }; }) };
+    .map(function (f) { return { path: f.path.replace(rx, ""), file: f.file, bad: f.bad }; }) };
   return { files: files, known: false };
 }
 
@@ -99,23 +100,22 @@ function listed(path, rows) {
 }
 
 async function check(all, name, data, tick) {
-  var loc = locate(all, name), files = loc.files, out = { known: loc.known, groups: {}, unread: [] };
+  var loc = locate(all, name), files = loc.files, out = { known: loc.known, groups: {} }, unread = new Set();
   var g = function (k, x) { (out.groups[k] = out.groups[k] || []).push(x); };
   files = files.filter(function (f) { return !/(^|\/)(__MACOSX\/|\._)/.test(f.path); });
+  out.dirs = files.filter(function (f) { return f.bad; }).map(function (f) { return f.path || "Mods/"; }).sort();
+  files = files.filter(function (f) { return f.path && !/\/$/.test(f.path); });
   var mods = files.filter(function (f) { return ext(f.path); });
-  out.packages = mods.filter(function (f) { return ext(f.path) === "package"; }).length;
-  out.scripts = mods.length - out.packages;
-  out.total = files.length;
 
   var cfg = files.find(function (f) { return /^resource\.cfg$/i.test(f.path); }), pd = -1;
-  if (loc.known && cfg) { try { pd = cfgDepth(await cfg.file.text()); } catch (e) { pd = -1; } }
+  if (loc.known && cfg) { try { pd = cfgDepth(await cfg.file.text()); } catch (e) { unread.add(cfg.path); } }
 
   var good = [];
   await pool(mods, async function (f) {
     try {
       var why = await (ext(f.path) === "package" ? checkPackage : checkScript)(f.file);
       if (why) g("damaged", { path: f.path, why: why }); else good.push(f);
-    } catch (e) { out.unread.push(f.path); }
+    } catch (e) { unread.add(f.path); }
   }, function (d, n) { tick && tick("read", d, n); });
 
   mods.forEach(function (f) {
@@ -123,11 +123,11 @@ async function check(all, name, data, tick) {
     if (pd >= 0 && ext(f.path) === "package" && depth(f.path) > pd) g("deepPackage", { path: f.path });
     var b = listed(f.path, data.broken), u = !b && listed(f.path, data.updated);
     if (b) g("listed", { path: f.path, mod: b });
-    if (u && f.file.lastModified < Date.parse(u.date)) g("update", { path: f.path, mod: u, mtime: f.file.lastModified });
+    if (u && f.file && f.file.lastModified < Date.parse(u.date)) g("update", { path: f.path, mod: u, mtime: f.file.lastModified });
   });
   for (var f of files) {
     var why = ARCH.test(f.path) ? "arch" : PART.test(f.path) ? "part" : TRAY.test(f.path) ? "tray" : S3.test(f.path) ? "s3" : "";
-    if (why === "arch") { try { if (await zipScript(f)) why = ""; } catch (e) { /* не прочитался — остаётся архивом */ } }
+    if (why === "arch") { try { if (await zipScript(f)) why = ""; } catch (e) { unread.add(f.path); continue; } }
     if (why) g("other", { path: f.path, why: why });
   }
 
@@ -137,18 +137,26 @@ async function check(all, name, data, tick) {
   var byHash = new Map();
   await pool(same, async function (f) {
     try { var k = ext(f.path) + await digest(f.file); byHash.has(k) ? byHash.get(k).push(f.path) : byHash.set(k, [f.path]); }
-    catch (e) { out.unread.push(f.path); }
+    catch (e) { unread.add(f.path); }
   }, function (d, n) { tick && tick("compare", d, n); });
   var twin = new Map();
   byHash.forEach(function (a) { if (a.length > 1) { a.sort(); a.forEach(function (p) { twin.set(p, a[0]); }); g("dupes", { paths: a, shared: ext(a[0]) === "package" && !a.every(function (p) { return related(a[0], p); }) }); } });
 
   var byName = new Map();
-  good.filter(function (f) { return ext(f.path) === "ts4script"; }).forEach(function (f) {
+  good.filter(function (f) { return ext(f.path) === "ts4script" && !unread.has(f.path); }).forEach(function (f) {
     var k = base(f.path).toLowerCase(); byName.has(k) ? byName.get(k).push(f.path) : byName.set(k, [f.path]); });
   byName.forEach(function (a) {
     var kinds = new Set(a.map(function (p) { return twin.get(p) || p; }));
     if (kinds.size > 1) g("versions", { paths: a.sort() });
   });
+  /* Проверенным считаем только мод, который удалось прочитать до конца. */
+  var read = mods.filter(function (f) { return !unread.has(f.path); });
+  out.packages = read.filter(function (f) { return ext(f.path) === "package"; }).length;
+  out.scripts = read.length - out.packages;
+  out.unread = Array.from(unread).sort();
+  /* Непрочитанный .zip может быть старым скрипт-модом, поэтому с ним папка не «без модов». */
+  var maybe = mods.length || out.unread.some(function (p) { return /\.zip$/i.test(p); });
+  out.status = !maybe && !out.dirs.length ? "empty" : !out.unread.length && !out.dirs.length ? "full" : read.length ? "partial" : "none";
   Object.keys(out.groups).forEach(function (k) {
     out.groups[k].sort(function (x, y) { var a = x.path || x.paths[0], b = y.path || y.paths[0]; return a < b ? -1 : a > b ? 1 : 0; }); });
   return out;
@@ -180,11 +188,16 @@ function row(k, x) {
 function show(r) {
   var frag = document.createDocumentFragment(), text = [];
   var n = ORDER.reduce(function (a, k) { return a + (r.groups[k] || []).length; }, 0);
+  if (r.status === "empty" && !(r.known && n)) return say(T.nomods, "mc-warn");
   var sum = fill(T.sum, { p: r.packages, s: r.scripts });
-  frag.append(el("h2", "", n ? fill(T.h_found, { n: n }) : T.h_clean), el("p", "mc-note", sum));
-  if (!n) frag.append(el("p", "", T.clean));
-  if (!r.known) frag.append(el("p", "mc-warn", T.unknown));
-  text.push(sum);
+  var head = n ? fill(T.h_found, { n: n }) : { full: T.h_clean, partial: T.h_partial, none: T.h_none }[r.status];
+  frag.append(el("h2", "", head), el("p", "mc-note", sum)); text.push(head, sum);
+  var warn = function (s) { frag.append(el("p", "mc-warn", s)); text.push(s); };
+  if (r.status === "none") warn(T.none);
+  else if (!n) { if (r.status === "partial") warn(T.partial); else frag.append(el("p", "", T.clean)); }
+  if (r.unread.length) warn(fill(T.unread, { n: r.unread.length }));
+  if (r.dirs.length) warn(fill(T.unread_dirs, { n: r.dirs.length }));
+  if (!r.known) warn(T.unknown);
   ORDER.forEach(function (k) {
     var items = r.groups[k]; if (!items) return;
     var c = el("section", "mc-card" + (HOT[k] ? " hot" : ""));
@@ -200,11 +213,9 @@ function show(r) {
     frag.append(c);
     text.push("", T["h_" + k] + ": " + items.length, rows.join("\n"));
   });
-  if (r.unread.length) {
-    frag.append(el("p", "mc-warn", fill(T.unread, { n: r.unread.length })));
-    text.push("", fill(T.unread, { n: r.unread.length }), r.unread.join("\n"));
-  }
-  if (n) {
+  if (r.unread.length) text.push("", fill(T.unread, { n: r.unread.length }), r.unread.join("\n"));
+  if (r.dirs.length) text.push("", fill(T.unread_dirs, { n: r.dirs.length }), r.dirs.join("\n"));
+  if (n || r.status !== "full") {
     var w = el("div", "mc-row"), cp = el("button", "btn sm mc-ghost", T.copy), ok = el("span", "mc-ok"); cp.type = "button"; ok.setAttribute("role", "status");
     cp.onclick = function () { navigator.clipboard.writeText(text.join("\n")).then(function () { ok.textContent = T.copied; }, function () { ok.textContent = T.nocopy; }); };
     w.append(cp, ok); frag.append(w);
@@ -214,11 +225,20 @@ function show(r) {
   out.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth", block: "start" });
 }
 
+/* Обход папки. Что не открылось, остаётся в списке с пометкой, чтобы не пропасть из результата молча. */
+function add(acc, path, file) {
+  acc.push({ path: path, file: file });
+  if (++acc.n % 200 === 0) say(fill(T.listing, { n: acc.n }));
+}
+async function sub(acc, path, walk) {
+  var d = { path: path, file: null, bad: false }; acc.push(d);
+  try { await walk(); } catch (e) { d.bad = true; }
+}
 async function walkHandle(dir, pre, acc) {
   for await (var h of dir.values()) {
-    if (h.kind === "directory") await walkHandle(h, pre + h.name + "/", acc);
-    else { try { acc.push({ path: pre + h.name, file: await h.getFile() }); } catch (e) { acc.lost.push(pre + h.name); } }
-    if (acc.length % 200 === 0) say(fill(T.listing, { n: acc.length }));
+    var p = pre + h.name;
+    if (h.kind === "directory") await sub(acc, p + "/", walkHandle.bind(null, h, p + "/", acc));
+    else { var f = null; try { f = await h.getFile(); } catch (e) { /* недоступен */ } add(acc, p, f); }
   }
 }
 function entryFiles(dir) {
@@ -230,24 +250,22 @@ function entryFiles(dir) {
 async function walkEntry(dir, pre, acc) {
   var list = await entryFiles(dir);
   for (var e of list) {
-    if (e.isDirectory) await walkEntry(e, pre + e.name + "/", acc);
-    else { try { acc.push({ path: pre + e.name, file: await new Promise(e.file.bind(e)) }); } catch (x) { acc.lost.push(pre + e.name); } }
-    if (acc.length % 200 === 0) say(fill(T.listing, { n: acc.length }));
+    var p = pre + e.name;
+    if (e.isDirectory) await sub(acc, p + "/", walkEntry.bind(null, e, p + "/", acc));
+    else { var f = null; try { f = await new Promise(e.file.bind(e)); } catch (x) { /* недоступен */ } add(acc, p, f); }
   }
 }
 async function run(name, collect) {
   if (busy) return; busy = true; $("mc-next").hidden = true;
   try {
     say(fill(T.listing, { n: 0 }));
-    var acc = []; acc.lost = [];
+    var acc = []; acc.n = 0;
     await collect(acc);
-    if (!acc.some(function (f) { return ext(f.path); })) return say(T.nomods, "mc-warn");
     var last = 0;
     var r = await check(acc, name, DATA, function (k, d, n) {
       var now = Date.now(); if (now - last > 120) { last = now; say(fill(T[k], { d: d, n: n })); } });
-    r.unread = r.unread.concat(acc.lost.filter(ext));
     show(r);
-    try { if (window.ym) window.ym(+box.dataset.ym, "reachGoal", "mod_check"); } catch (e) { /* счётчик заблокирован */ }
+    try { if (window.ym && r.packages + r.scripts) window.ym(+box.dataset.ym, "reachGoal", "mod_check"); } catch (e) { /* счётчик заблокирован */ }
   } catch (e) { say(T.fail, "mc-warn"); }
   finally { busy = false; }
 }
